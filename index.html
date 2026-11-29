@@ -11437,6 +11437,13 @@
 /* GVQ : la carte des maquettes Figma, le cadre prend toute la place qui reste. */
 #doc-gvq .uc__figma { display: flex !important; flex-direction: column; }
 #doc-gvq .uc__figma-cadre[class] { display: block; width: 100% !important; max-width: none !important; align-self: stretch; flex: 1 1 auto; min-height: 320px; margin-top: 16px; border: 1px solid rgba(28, 25, 23, .1); border-radius: 12px; background: #F2F1EF; }
+
+/* La nav « Menu » quitte le centre : en haut à droite, alignée sur la marge (24 px), comme ma photo à gauche. */
+@media (min-width: 1024px) {
+  html body .stage.stage .menubar .nav-index.nav-index { left: auto !important; right: 8px !important; margin-left: 0 !important; }
+  /* Le panneau déborde de 16 px à droite de « Menu », qui reste à 24 px du bord. */
+  html body .stage.stage .menubar .nav-index.nav-index .nav-index__liste { justify-content: flex-end !important; padding-right: 16px !important; }
+}
 </style>
 </head>
 <body>
