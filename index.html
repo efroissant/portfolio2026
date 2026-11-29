@@ -11444,6 +11444,96 @@
   /* Le panneau déborde de 16 px à droite de « Menu », qui reste à 24 px du bord. */
   html body .stage.stage .menubar .nav-index.nav-index .nav-index__liste { justify-content: flex-end !important; padding-right: 16px !important; }
 }
+
+  /* ===== Groupe Voyage Québec : le système de cartes de Shoppers et Roche (copie des règles de Roche). ===== */
+  /* Roche : carte d'ouverture comme Pharmaprix (tags, nom du client, fiche). */
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro { display: flex !important; flex-direction: column; justify-content: space-between; gap: 16px; box-sizing: border-box; padding: 24px !important; border: 0 !important; outline: 0 !important; border-radius: var(--r-carte) !important; overflow: hidden; background: var(--cobalt) !important; color: #FFFFFF; font-family: "Geist", "Helvetica Neue", Arial, sans-serif; }
+  html body .stage #doc-gvq.doc .uc__intro :is(h2, p, li, dt, dd) { margin: 0 !important; padding: 0; color: #FFFFFF !important; text-transform: none !important; }
+  html body .stage #doc-gvq.doc .uc__intro .uc__intro-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  html body .stage #doc-gvq.doc .uc__intro .uc__intro-tags li { padding: 4px 12px !important; border: 1px solid #FFFFFF; border-radius: var(--r-rond); font-size: 20px !important; line-height: 28px !important; letter-spacing: 0 !important; white-space: nowrap; }
+  html body .stage #doc-gvq.doc .uc__intro .uc__intro-contenu { display: flex; flex-direction: column; gap: 8px; }
+  html body .stage #doc-gvq.doc .uc__intro :is(.uc__intro-titre, .uc__intro-texte) { text-align: right; }
+  html body .stage #doc-gvq.doc .uc__intro .uc__intro-titre { font-family: "Instrument Serif", Georgia, serif !important; font-weight: 400 !important; font-size: 56px !important; line-height: 52px !important; letter-spacing: -0.8px !important; }
+  html body .stage #doc-gvq.doc .uc__intro .uc__intro-texte { font-size: 20px !important; line-height: 28px !important; letter-spacing: 0 !important; }
+  html body .stage #doc-gvq.doc .uc__intro .uc__intro-fiche { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px !important; margin: 0 !important; padding: 16px 0 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.5) !important; }
+  html body .stage #doc-gvq.doc .uc__intro .uc__intro-fiche :is(dt, dd) { font-size: 20px !important; line-height: 28px !important; letter-spacing: 0 !important; }
+  html body .stage #doc-gvq.doc .uc__intro .uc__intro-fiche dt { margin-bottom: 4px !important; font-weight: 500 !important; }
+  @media (max-width: 1023px) {
+    html body .stage #doc-gvq.doc .uc__intro .uc__intro-titre { font-size: 48px !important; line-height: 48px !important; letter-spacing: -0.5px !important; }
+    html body .stage #doc-gvq.doc .uc__intro .uc__intro-fiche :is(dt, dd) { font-size: 16px !important; line-height: 24px !important; }
+  }
+  @media (min-width: 1024px) {
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro { position: absolute !important; margin: 0 !important; }
+  }
+  @media (max-width: 767px) {
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro { width: 100% !important; min-height: 520px; margin: 0 !important; }
+  }
+  /* La question passe en carte blanche : une seule carte cobalt en ouverture. */
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__tete { background: var(--blanc) !important; outline: 1px solid rgba(28, 25, 23, 0.4) !important; outline-offset: -1px !important; }
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__tete :is(.uc__titre, .uc__enonce, .uc__corps) { color: var(--encre) !important; }
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__tete .uc__surtitre { color: var(--gris-texte) !important; }
+  
+  /* GVQ (ordinateur) : le même parcours que Shoppers — plan réduit à 80 %,
+     fil entre les cartes, numéros d'étape, flèches, titres en Geist 44, texte en 20. */
+  @media (min-width: 1024px) {
+    html body .stage #doc-gvq.doc.doc.doc { left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; --cobalt: #1C1917 !important; }
+    html body .stage #doc-gvq.doc .parcours-rail { transform: translateX(calc(24px + 3 * (max(94px, (100vw - 48px - 11 * 24px) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
+    html body .stage #doc-gvq.doc .doc__win.doc__win { -webkit-mask-image: none !important; mask-image: none !important; }
+    html body .stage #doc-gvq.doc .panneaux-voile, html body .stage #doc-gvq.doc .panneaux-curseur { display: none !important; }
+    html body .stage #doc-gvq.doc .doc__page.doc__page > svg.uc__fil { display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; z-index: 0 !important; pointer-events: none; overflow: visible !important; fill: none; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; width: auto; height: auto; }
+    html body .stage #doc-gvq.doc .uc__fil-fond { stroke: rgba(28, 25, 23, .14); stroke-width: 1.5; stroke-dasharray: 4 6; }
+    html body .stage #doc-gvq.doc .uc__fil-trace { stroke: #B5B2AE; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s linear; }
+    html body .stage #doc-gvq.doc .doc__page > :not(.uc__fil) { z-index: 1; }
+    html body .stage #doc-gvq.doc .doc__page.doc__page > .uc__etape-num { display: block !important; position: absolute !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; z-index: 2 !important; width: max-content !important; height: auto !important; white-space: nowrap !important; font: 500 12px/16px "Geist", Arial, sans-serif !important; letter-spacing: .04em !important; color: rgba(28, 25, 23, .5) !important; background: none !important; pointer-events: none; }
+    html body .stage #doc-gvq.doc .uc__guide { display: flex; align-items: center; gap: 16px; position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20; font: 500 14px/20px "Geist", Arial, sans-serif; color: #1C1917; }
+    html body .stage #doc-gvq.doc .uc__guide button { border: 0; background: none; padding: 8px 4px; font: inherit; color: inherit; cursor: pointer; }
+    html body .stage #doc-gvq.doc .uc__guide button:disabled { opacity: .3; cursor: default; }
+    html body .stage #doc-gvq.doc .uc__guide-compte { font-variant-numeric: tabular-nums; color: #666666; }
+    /* Les cartes : blanches, sans contour, 24 px de marge intérieure. */
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :not(.cartep__barre, .uc__bilan, svg, .uc__etape-num), html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__bilan > .uc__bloc { position: absolute !important; margin: 0 !important; box-sizing: border-box !important; padding: 24px !important; background: #FFFFFF !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; border-radius: var(--r-carte) !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; gap: 16px !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > *::before, html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > *::after, html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__bilan > *::before, html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__bilan > *::after { content: none !important; display: none !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc :is(.uc__bloc, .uc__tete) > * { margin: 0 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__tete) > .uc__petit { margin-top: auto !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .uc__label, html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .uc__surtitre { display: none !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc :is(.uc__titre, .uc__fort) { font: 400 44px/48px "Geist", "Helvetica Neue", Arial, sans-serif !important; letter-spacing: -.02em !important; text-transform: none !important; color: #1C1917 !important; max-width: none !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > * :is(p, li, dd, figcaption):not(.uc__fort, .uc__intro-titre, .postit, .don__total) { font-size: 20px !important; line-height: 28px !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc :is(.uc__petit, .uc__enonce, .uc__corps) { font-family: "Geist", "Helvetica Neue", Arial, sans-serif !important; font-weight: 400 !important; color: #666666 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__tete { background: transparent !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__tete .uc__enonce { color: #1C1917 !important; margin-top: auto !important; }
+    /* Carte 1 : les tags en haut, le titre et le sous-titre, la fiche en bas, sur un dégradé gris bleu pâle. */
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro.uc__intro { justify-content: flex-start !important; gap: 0 !important; background: linear-gradient(150deg, #E8EEF7 0%, #F2F5FA 45%, #FFFFFF 100%) !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro > .uc__intro-tags { order: 0 !important; margin: 0 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro .uc__intro-tags li { border-color: rgba(28, 25, 23, .25) !important; background: none !important; color: #1C1917 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro > .uc__intro-contenu { order: 1 !important; margin-top: 24px !important; flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; gap: 8px !important; padding: 0 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro .uc__intro-titre { font: 400 var(--fs-titre, clamp(32px, min(3.2vw, 4.8vh), 56px))/1.1 "Geist", "Helvetica Neue", Arial, sans-serif !important; letter-spacing: -.02em !important; color: #1C1917 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro .uc__intro-texte.uc__intro-texte { white-space: nowrap !important; max-width: none !important; color: #666666 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro > .uc__intro-contenu > .uc__intro-fiche { margin-top: auto !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro .uc__intro-fiche dt { color: #666666 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro .uc__intro-fiche dd { color: #1C1917 !important; }
+    /* Les schémas et écrans prennent la place qui reste dans la carte. */
+  }
+  
+  /* GVQ : les cartes « choix » — le texte à gauche, l'écran à droite. */
+  @media (min-width: 1024px) {
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__choix.uc__choix { display: grid !important; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) !important; grid-template-rows: auto minmax(0, 1fr) !important; column-gap: 32px !important; row-gap: 16px !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__choix > .uc__fort { grid-column: 1; grid-row: 1; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__choix > .uc__petit { grid-column: 1; grid-row: 2; align-self: end; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__choix > .uc__figure { grid-column: 2; grid-row: 1 / -1; display: flex !important; align-items: center; justify-content: center; min-height: 0; height: 100%; margin: 0 !important; padding: 0 !important; background: none !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__choix > .uc__figure img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: contain; object-position: 50% 50%; border-radius: var(--r-detail); }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__choix > .uc__figure figcaption { display: none !important; }
+    /* Les chiffres : trois grandes valeurs, une par ligne. */
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__chiffres.uc__chiffres { list-style: none !important; justify-content: space-between !important; gap: 24px !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__chiffres > li { display: flex !important; flex-direction: column; gap: 4px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__chiffres > li > strong { font: 400 56px/56px "Geist", "Helvetica Neue", Arial, sans-serif !important; letter-spacing: -.02em !important; color: #1C1917 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__chiffres > li > span { font: 400 20px/28px "Geist", "Helvetica Neue", Arial, sans-serif !important; color: #666666 !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__figma > .uc__figma-cadre { margin-top: 0 !important; }
+  }
+
+  @media (min-width: 1024px) {
+  /* GVQ, carte 1 (comme Shoppers) : en forme de dossier, un onglet en haut à gauche (40px de haut), le corps en dessous. */
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro.uc__intro { padding-top: 64px !important; clip-path: polygon(0 0, 40% 0, calc(40% + 32px) 40px, 100% 40px, 100% 100%, 0 100%); }
+    @supports (clip-path: shape(from 0 0, line to 1px 1px)) { html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro.uc__intro { clip-path: shape(from 0 12px, arc to 12px 0 of 12px cw, hline to 40%, curve to calc(40% + 32px) 40px with calc(40% + 16px) 0 / calc(40% + 16px) 40px, hline to calc(100% - 12px), arc to 100% 52px of 12px cw, vline to calc(100% - 12px), arc to calc(100% - 12px) 100% of 12px cw, hline to 12px, arc to 0 calc(100% - 12px) of 12px cw, close); } }
+  }
 </style>
 </head>
 <body>
@@ -12423,17 +12513,23 @@
     <div class="doc__scroll" id="doc-scroll">
       <article class="doc__page uc uc--carte" style="--carte: #F5C044">
         <div class="cartep__barre" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="uc__intro">
+          <ul class="uc__intro-tags" aria-label="Expertises"><li>UX/UI</li><li>MVP</li><li>Réservation</li><li>Événementiel</li></ul>
+          <div class="uc__intro-contenu">
+            <h2 class="uc__intro-titre">Groupe Voyage Québec</h2>
+            <p class="uc__intro-texte">Un MVP de réservation pour congrès, qui devait convaincre avant d’exister.</p>
+            <dl class="uc__intro-fiche">
+              <div><dt>Mon rôle</dt><dd>Designer UX/UI<br>Seul en design</dd></div>
+              <div><dt>Équipe</dt><dd>2 PO<br>Devs délocalisés</dd></div>
+              <div><dt>Durée</dt><dd>8 mois, 2024</dd></div>
+              <div><dt>Outils</dt><dd>Figma, Jira, Miro</dd></div>
+            </dl>
+          </div>
+        </div>
         <header class="uc__tete">
           <p class="uc__surtitre">Groupe Voyage Québec</p>
           <h1 class="uc__titre" id="doc-gvq-titre">Comment vendre un produit qui n’existe pas encore&nbsp;?</h1>
-          <dl class="uc__fiche">
-            <div><dt>Mon rôle</dt><dd>Designer UX/UI<br>Seul en design</dd></div>
-            <div><dt>Équipe</dt><dd>2 PO<br>Devs délocalisés</dd></div>
-            <div><dt>Durée</dt><dd>8 mois, 2024</dd></div>
-            <div><dt>Outils</dt><dd>Figma<br>Jira<br>Miro</dd></div>
-          </dl>
-          <p class="uc__enonce">Un MVP de réservation pour congrès, qui devait convaincre avant d’exister.</p>
-          <p class="uc__corps">Sans produit existant ni recherche terrain. Trois choix ont rendu l’expérience évidente.</p>
+          <p class="uc__enonce">Sans produit existant ni recherche terrain, trois choix ont rendu l’expérience évidente.</p>
         </header>
 
         <ul class="uc__chiffres" aria-label="En bref">
@@ -12442,41 +12538,41 @@
           <li><strong>8&nbsp;mois</strong><span>de l’accueil au paiement</span></li>
         </ul>
 
-        <section class="uc__bloc">
+        <section class="uc__bloc uc__choix uc__charge">
           <h2 class="uc__label">En réduisant la charge</h2>
           <p class="uc__fort">Quarante sessions, c’est trop. Dix à la fois, ça se lit.</p>
           <figure class="uc__figure"><img src="gvq-agenda-920.jpg" srcset="gvq-agenda-1000.jpg 2x" alt="Agenda : un onglet par jour, dix sessions à la fois plutôt que quarante." width="920" height="560" loading="lazy"><figcaption>Agenda : un onglet par jour, dix sessions à la fois plutôt que quarante.</figcaption></figure>
           <p class="uc__petit">Un onglet par jour, et tout se parcourt au clavier.</p>
         </section>
 
-        <section class="uc__bloc">
+        <section class="uc__bloc uc__choix uc__honnete">
           <h2 class="uc__label">En restant honnête</h2>
           <p class="uc__fort">Dire qui paie, et ce qui reste.</p>
           <figure class="uc__figure"><img src="gvq-tags-920.jpg" srcset="gvq-tags-1500.jpg 2x" alt="Les trois tags et ce que chacun annonce au participant." width="920" height="560" loading="lazy"><figcaption>Les trois tags et ce que chacun annonce au participant.</figcaption></figure>
           <p class="uc__petit"><strong>Official Hotel</strong> nomme la relation commerciale. <strong>Almost Gone</strong> et <strong>On Request</strong> montrent la disponibilité. On sert le client sans tromper le participant.</p>
         </section>
 
-        <section class="uc__bloc">
+        <section class="uc__bloc uc__choix uc__reflexes">
           <h2 class="uc__label">En gardant les réflexes</h2>
           <p class="uc__fort">Ne pas réinventer ce que les gens savent déjà faire.</p>
           <figure class="uc__figure"><img src="gvq-resultats-920.jpg" srcset="gvq-resultats-1250.jpg 2x" alt="Résultats de recherche : filtres à gauche, cartes hôtel à droite." width="920" height="560" loading="lazy"><figcaption>Résultats de recherche : filtres à gauche, cartes hôtel à droite.</figcaption></figure>
           <p class="uc__petit">Une mise en page à la Booking ou Expedia&nbsp;: les gens gardent leurs réflexes et se concentrent sur leur choix.</p>
         </section>
 
-        <section class="uc__bloc uc__figma" data-l="9">
+        <section class="uc__bloc uc__figma">
           <h2 class="uc__label">Toute l’interface</h2>
           <p class="uc__fort">Le parcours complet, dans Figma.</p>
           <iframe class="uc__figma-cadre" title="Maquettes complètes de Groupe Voyage Québec dans Figma" src="https://embed.figma.com/design/A8NzHT9zA21W9m2XR4YnAz/GVQ-UI-complet?node-id=4031-26447&amp;code-node-id=4031-26447&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
         </section>
 
         <div class="uc__bilan">
-        <section class="uc__bloc">
+        <section class="uc__bloc uc__obtenu">
           <h2 class="uc__label">Ce qu’on a obtenu</h2>
           <p class="uc__fort">Le MVP a vendu avant d’exister.</p>
           <p class="uc__petit">Groupe Voyage Québec reprend le travail sur la plateforme.</p>
         </section>
 
-        <section class="uc__bloc">
+        <section class="uc__bloc uc__regret">
           <h2 class="uc__label">Ce que je ferais autrement</h2>
           <p class="uc__fort">Tester avec de vrais participants.</p>
           <p class="uc__petit">Et mesurer les pages clés&nbsp;: le produit vend, il reste à prouver qu’il performe.</p>
@@ -20821,11 +20917,54 @@ moteurParcours(document.getElementById('doc-roche'), {
     };
   },
 });
+// Groupe Voyage Québec : les mêmes cartes, un autre chemin — droite, bas, droite.
+moteurParcours(document.getElementById('doc-gvq'), {
+  cartes: (page) => ({
+    intro: page.querySelector(':scope > .uc__intro'),
+    tete: page.querySelector(':scope > .uc__tete'),
+    chiffres: page.querySelector(':scope > .uc__chiffres'),
+    charge: page.querySelector(':scope > .uc__charge'),
+    honnete: page.querySelector(':scope > .uc__honnete'),
+    reflexes: page.querySelector(':scope > .uc__reflexes'),
+    figma: page.querySelector(':scope > .uc__figma'),
+    obtenu: page.querySelector(':scope > .uc__bilan > .uc__obtenu'),
+    regret: page.querySelector(':scope > .uc__bilan > .uc__regret'),
+  }),
+  mesures: (c) => [c.intro && c.intro.querySelector('.uc__intro-texte') ? c.intro.querySelector('.uc__intro-texte').scrollWidth : 0],
+  placer({ c, W, H, haut, L, poser }) {
+    const G = 200, pas = H + 128;
+    let x = 0;
+    // Rangée 1 : l'ouverture, la question, puis les chiffres (carte étroite : le virage s'y fait).
+    const sousTitre = c.intro && c.intro.querySelector('.uc__intro-texte');
+    const lIntro = Math.max(L(5), sousTitre ? Math.ceil(sousTitre.scrollWidth) + 48 + 8 : 0);
+    poser(c.intro, x, haut, lIntro, H); x += lIntro + G;
+    poser(c.tete, x, haut, L(6), H); x += L(6) + G;
+    const cam1 = x;   // la caméra se cale sur cette carte avant de descendre
+    poser(c.chiffres, x, haut, L(4), H);
+    // Rangée 2 : on descend sous les chiffres et on finit vers la droite, choix après choix.
+    const y2 = haut + pas;
+    x = cam1;
+    poser(c.charge, x, y2, L(12), H); x += L(12) + G;
+    poser(c.honnete, x, y2, L(12), H); x += L(12) + G;
+    poser(c.reflexes, x, y2, L(12), H); x += L(12) + G;
+    poser(c.figma, x, y2, L(12), H); x += L(12) + G;
+    poser(c.obtenu, x, y2, L(4), H); x += L(4) + G;
+    const xFin = x;
+    poser(c.regret, x, y2, L(4), H); x += L(4);
+    // La dernière carte vient à gauche, comme sur Shoppers et Roche.
+    const cam2 = Math.max(cam1, x - W, xFin);
+    return {
+      points: [{ x: 0, y: 0 }, { x: cam1, y: 0 }, { x: cam1, y: pas }, { x: cam2, y: pas }],
+      coins: [cam1, cam1 + pas],
+      ordre: [c.intro, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret],
+    };
+  },
+});
 
 // GVQ, Roche et Le démarrage : le même parcours de cartes que Pharmaprix.
 // Droite, bas, droite, haut, droite. La caméra ne suit qu'une seule valeur, la progression.
 (function parcoursEtudes() {
-  const RANGEES = { gvq: [3, 2], demarrage: [4, 3] };
+  const RANGEES = { demarrage: [4, 3] };
   const grand = () => matchMedia('(min-width: 1024px)').matches;
   const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const COTES = ['left', 'top', 'width', 'height'];
