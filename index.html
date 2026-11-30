@@ -20664,6 +20664,8 @@ function moteurParcours(doc, plan) {
     camera();
     raf = requestAnimationFrame(boucle);
   }
+  // Le pied de page ne monte qu'une fois le chemin parcouru jusqu'au bout.
+  doc.parcoursAuBout = () => total() - progres < 4;
   function vers(v) {
     but = borne(v);
     if (calme()) { arret(); progres = but; camera(); return; }
@@ -21589,6 +21591,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
       if (!doc) return false;
       // Les cartes glissent dans la page : on est au bout quand la dernière est entrée à l'écran.
       if (doc.querySelector('.parcours-rail')) {
+        if (typeof doc.parcoursAuBout === 'function') return doc.parcoursAuBout();
         const cartes = [...doc.querySelectorAll('.doc__page > *')].filter((e) => e.offsetParent && !e.matches('svg, .uc__fil, .uc__guide, .uc__etape-num'));
         if (!cartes.length) return true;
         return Math.max(...cartes.map((e) => e.getBoundingClientRect().right)) <= innerWidth + 2;
