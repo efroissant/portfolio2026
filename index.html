@@ -11546,6 +11546,14 @@
   html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc .dose.dose:not(.orange, .rouge, .vert) .dose__champ.dose__champ[class] { border: 1px solid #F2F1ED !important; }
   html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc.uc__bloc .sexe .cs__champ.cs__champ[class] { background: #FAFAF7 !important; border: 1px solid #F2F1ED !important; }
   html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc :is(.dose, .sexe) :is(.dose__label, .dose__aide, .dose__champ, .dose__champ *, .dose__message, .cs__champ, .cs__champ *, .cs__liste li) { font-family: "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important; }
+  /* GVQ, carte 2 : la page d'accueil d'Avenue, l'image remplit la carte. */
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil { display: block !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil > img { display: block !important; width: 100% !important; height: 100% !important; max-width: none !important; object-fit: contain !important; margin: 0 !important; border-radius: 0 !important; }
+  #doc-gvq .uc__accueil img { display: block; width: 100%; height: auto; }
+  @media (max-width: 1023px) {
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil { min-height: 0 !important; height: auto !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil > img { height: auto !important; }
+  }
 </style>
 </head>
 <body>
@@ -12539,6 +12547,7 @@
             </dl>
           </div>
         </div>
+        <figure class="uc__bloc uc__accueil"><img src="gvq-accueil-1469.webp" alt="Page d’accueil d’Avenue pour l’International Palliative Care Congress, du 3 au 5 juillet 2024 : une photo sombre de deux personnes enlacées, et en bas les champs lieu, dates et voyageurs." width="1469" height="878" loading="lazy" draggable="false"></figure>
         <header class="uc__tete">
           <p class="uc__surtitre">Groupe Voyage Québec</p>
           <h1 class="uc__titre" id="doc-gvq-titre">Comment vendre un produit qui n’existe pas encore&nbsp;?</h1>
@@ -20937,6 +20946,7 @@ moteurParcours(document.getElementById('doc-roche'), {
 moteurParcours(document.getElementById('doc-gvq'), {
   cartes: (page) => ({
     intro: page.querySelector(':scope > .uc__intro'),
+    accueil: page.querySelector(':scope > .uc__accueil'),
     tete: page.querySelector(':scope > .uc__tete'),
     chiffres: page.querySelector(':scope > .uc__chiffres'),
     charge: page.querySelector(':scope > .uc__charge'),
@@ -20954,6 +20964,9 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const sousTitre = c.intro && c.intro.querySelector('.uc__intro-texte');
     const lIntro = Math.max(L(5), sousTitre ? Math.ceil(sousTitre.scrollWidth) + 48 + 8 : 0);
     poser(c.intro, x, haut, lIntro, H); x += lIntro + G;
+    // La page d'accueil d'Avenue garde ses proportions (1469 × 878).
+    const lAccueil = Math.round(H * 1469 / 878);
+    poser(c.accueil, x, haut, lAccueil, H); x += lAccueil + G;
     poser(c.tete, x, haut, L(6), H); x += L(6) + G;
     const cam1 = x;   // la caméra se cale sur cette carte avant de descendre
     poser(c.chiffres, x, haut, L(4), H);
@@ -20972,7 +20985,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     return {
       points: [{ x: 0, y: 0 }, { x: cam1, y: 0 }, { x: cam1, y: pas }, { x: cam2, y: pas }],
       coins: [cam1, cam1 + pas],
-      ordre: [c.intro, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret],
+      ordre: [c.intro, c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret],
     };
   },
 });
