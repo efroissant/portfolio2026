@@ -11567,6 +11567,28 @@
   .grille-bouton:hover, .grille-bouton[aria-pressed="true"] { background: #A8A29E; }
   .grille-bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
   @media (max-width: 767px) { .grille-bouton, .grille-calque.est-visible { display: none; } }
+  /* Page Projets (menu) : de grandes vignettes noires sur deux colonnes, le visuel au centre,
+     l'étiquette et le nom en bas à gauche. */
+  .page-projets { position: fixed; inset: 0; z-index: 35;   /* sous la barre du haut (40) */ overflow-y: auto; overscroll-behavior: contain; background: #F2F1EF; padding: 64px 24px 24px; box-sizing: border-box; }
+  .page-projets[hidden] { display: none; }
+  .page-projets__grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .page-projets__carte { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #000000; color: #FFFFFF; text-decoration: none; }
+  .page-projets__visuel { position: absolute; left: 50%; top: 50%; width: 52%; height: auto; transform: translate(-50%, -50%); transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+  .page-projets__carte:hover .page-projets__visuel { transform: translate(-50%, -50%) scale(1.03); }
+  .page-projets__bientot { position: absolute; inset: 0; display: grid; place-items: center; font: 400 24px/32px "Geist", "Helvetica Neue", Arial, sans-serif; color: rgba(255, 255, 255, .32); }
+  .page-projets__bas { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 16px; }
+  .page-projets__tag { padding: 2px 12px; border: 1px solid #FFFFFF; border-radius: 999px; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; }
+  .page-projets__nom { font: 500 20px/28px "Geist", "Helvetica Neue", Arial, sans-serif; }
+  .page-projets__carte:focus-visible { outline: 2px solid #1C1917; outline-offset: 4px; }
+  @media (max-width: 767px) {
+    .page-projets { padding: 64px 16px 16px; }
+    .page-projets__grille { grid-template-columns: 1fr; gap: 16px; }
+    .page-projets__carte { aspect-ratio: 4 / 3; }
+    .page-projets__visuel { width: 64%; top: 44%; }
+    .page-projets__bas { left: 16px; bottom: 16px; gap: 8px; }
+    .page-projets__tag { font-size: 14px; line-height: 20px; padding: 0 10px; }
+    .page-projets__nom { font-size: 16px; line-height: 24px; }
+  }
 </style>
 </head>
 <body>
@@ -13253,7 +13275,7 @@
           <div class="nav-index__menu" id="nav-index-menu" aria-hidden="true">
             <ul class="nav-index__pages nav-index__pages--haut" aria-label="Pages">
               <li><a class="nav-index__projet nav-index__page" href="#profil" data-nav="bio"><span class="nav-index__nom">Bio</span></a></li>
-              <li><a class="nav-index__projet nav-index__page" href="./" data-nav="accueil"><span class="nav-index__nom">Projets<sup class="nav-index__compte">00</sup></span></a></li>
+              <li><a class="nav-index__projet nav-index__page" href="#projets" data-nav="projets"><span class="nav-index__nom">Projets<sup class="nav-index__compte">00</sup></span></a></li>
               <li><a class="nav-index__projet nav-index__page" href="#" data-nav="illustration"><span class="nav-index__nom">Illustration<sup class="nav-index__compte nav-index__compte--fixe">5</sup></span></a></li>
             </ul>
             <ul class="nav-index__projets" aria-label="Tous les projets"></ul>
@@ -21313,6 +21335,11 @@ moteurParcours(document.getElementById('doc-gvq'), {
     setTimeout(() => { const f = cadre(); if (f) f.contentWindow.postMessage({ type: 'projets-debut' }, '*'); }, 60);
   });
   nav.querySelector('[data-nav="illustration"]').addEventListener('click', (e) => { e.preventDefault(); fermer(); });
+  // « Projets » : la page des grandes vignettes.
+  nav.querySelector('[data-nav="projets"]').addEventListener('click', (e) => {
+    e.preventDefault(); fermer();
+    if (location.hash !== '#projets') { history.pushState(null, '', '#projets'); dispatchEvent(new PopStateEvent('popstate')); }
+  });
   nav.querySelectorAll('[data-ecrire]').forEach((a) => a.addEventListener('click', fermer));
   nav.querySelector('[data-nav="bio"]').addEventListener('click', (e) => {
     const f = document.querySelector('.arbo__fichier[href="#profil"]');
@@ -21322,7 +21349,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function majCourant() {
     const h = location.hash, stage = document.getElementById('stage');
     const bio = !!(stage && stage.classList.contains('bio-ouverte')) && !/^#case\//.test(h);
-    nav.querySelector('.nav-index__page[data-nav="accueil"]').toggleAttribute('aria-current', !bio && !/^#case\//.test(h));
+    nav.querySelector('.nav-index__page[data-nav="projets"]').toggleAttribute('aria-current', h === '#projets');
     nav.querySelector('[data-nav="bio"]').toggleAttribute('aria-current', bio);
   }
   addEventListener('popstate', majCourant); addEventListener('hashchange', majCourant); majCourant();
@@ -21657,6 +21684,30 @@ moteurParcours(document.getElementById('doc-gvq'), {
   pied.querySelector('[data-pied="accueil"]').addEventListener('click', (e) => { e.preventDefault(); fermer(); const l = document.querySelector('.nav-index__logo'); if (l) l.click(); });
   pied.querySelector('[data-pied="illustration"]').addEventListener('click', (e) => { e.preventDefault(); });   // pas encore de page
   pied.querySelector('[data-pied="bio"]').addEventListener('click', (e) => { e.preventDefault(); fermer(); const l = document.querySelector('.nav-index [data-nav="bio"]'); if (l) l.click(); });
+})();
+</script>
+<section class="page-projets" id="page-projets" aria-label="Projets" hidden>
+  <ul class="page-projets__grille">
+    <li><a class="page-projets__carte" href="#case/loblaw"><img class="page-projets__visuel" src="lob-pharmacienne.webp" alt="" loading="lazy" draggable="false"><span class="page-projets__bas"><span class="page-projets__tag">Use case</span><span class="page-projets__nom">Shoppers Drug Mart</span></span></a></li>
+    <li><a class="page-projets__carte" href="#case/gvq"><img class="page-projets__visuel" src="gvq-accueil-1469.webp" alt="" loading="lazy" draggable="false"><span class="page-projets__bas"><span class="page-projets__tag">Use case</span><span class="page-projets__nom">Groupe Voyage Québec</span></span></a></li>
+    <li><a class="page-projets__carte" href="#case/roche"><img class="page-projets__visuel" src="roche-landing-1750.webp" alt="" loading="lazy" draggable="false"><span class="page-projets__bas"><span class="page-projets__tag">Use case</span><span class="page-projets__nom">Roche Diabetes Care</span></span></a></li>
+    <li><div class="page-projets__carte" aria-disabled="true"><span class="page-projets__bientot">Bientôt</span><span class="page-projets__bas"><span class="page-projets__tag">Web design</span><span class="page-projets__nom">Clinique Beaconsfield</span></span></div></li>
+  </ul>
+</section>
+<script>
+(function pageProjets() {
+  const page = document.getElementById('page-projets');
+  if (!page) return;
+  const maj = () => { page.hidden = location.hash !== '#projets'; };
+  // Une vignette ouvre l'étude, comme les autres liens du site.
+  page.addEventListener('click', (e) => {
+    const a = e.target.closest('a.page-projets__carte');
+    if (!a) return;
+    e.preventDefault();
+    history.pushState(null, '', a.getAttribute('href'));
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  addEventListener('popstate', maj); addEventListener('hashchange', maj); maj();
 })();
 </script>
 <div class="grille-calque" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
