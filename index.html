@@ -21667,11 +21667,22 @@ moteurParcours(document.getElementById('doc-gvq'), {
 (function grilleCalque() {
   const calque = document.querySelector('.grille-calque'), bouton = document.querySelector('.grille-bouton');
   if (!calque || !bouton) return;
+  // La grille se dévoile en douceur depuis le bouton : un cercle qui s'ouvre (ou se referme).
+  let anim = null, on = false;
   const basculer = () => {
-    const on = !calque.classList.contains('est-visible');
-    calque.classList.toggle('est-visible', on);
+    on = !on;
     bouton.setAttribute('aria-pressed', String(on));
     bouton.setAttribute('aria-label', on ? 'Masquer la grille' : 'Afficher la grille');
+    if (anim) anim.cancel();
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches || !calque.animate;
+    if (on) calque.classList.add('est-visible');
+    if (calme) { calque.classList.toggle('est-visible', on); return; }
+    const b = bouton.getBoundingClientRect(), x = Math.round(b.left + b.width / 2) + 'px', y = Math.round(b.top + b.height / 2) + 'px';
+    const r = Math.ceil(Math.hypot(Math.max(b.left, innerWidth - b.left), Math.max(b.top, innerHeight - b.top))) + 'px';
+    const ferme = { clipPath: 'circle(0px at ' + x + ' ' + y + ')', opacity: 0 }, ouvert = { clipPath: 'circle(' + r + ' at ' + x + ' ' + y + ')', opacity: 1 };
+    anim = calque.animate(on ? [ferme, ouvert] : [ouvert, ferme], { duration: on ? 900 : 600, easing: on ? 'cubic-bezier(.22, 1, .36, 1)' : 'cubic-bezier(.64, 0, .78, 0)' });
+    const fini = on;
+    anim.finished.then(() => { anim = null; if (!fini) calque.classList.remove('est-visible'); }, () => {});
   };
   // À chaque bascule, une tache grise part du bouton (comme sur bleibtgleich.dev).
   function tache() {
