@@ -572,7 +572,7 @@
       // La vague du dock : le dossier sous la souris se soulève et grandit,
       // ses voisins un peu moins.
       const v = vague[i] || 0;
-      d.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (y - v * h * .28).toFixed(1) + 'px,0) scale(' + (1 + v * .32).toFixed(4) + ')';
+      d.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (y - v * h * .02).toFixed(1) + 'px,0) scale(' + (1 + v * .04).toFixed(4) + ')';
       d.style.opacity = '1'; d.style.zIndex = String(10 + Math.round(v * 20)); d.tabIndex = 0;
     });
   }
@@ -594,9 +594,9 @@
     dossiers.forEach((d, i) => {
       if (mx === null) { vagueCible[i] = 0; return; }
       const r = d.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      const proche = Math.abs(my - cy) < r.height * 1.6;   // la souris est sur la rangée
-      const dist = (mx - cx) / (w * 1.25);
-      vagueCible[i] = proche ? Math.exp(-dist * dist) : 0;
+      // Seule la vignette sous la souris bouge, et à peine : elle gonfle légèrement.
+      const dessus = Math.abs(mx - cx) < r.width / 2 && Math.abs(my - cy) < r.height / 2;
+      vagueCible[i] = dessus ? 1 : 0;
     });
     if (!boucleVague) boucleVague = requestAnimationFrame(animerVague);
   }
