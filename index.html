@@ -11566,8 +11566,6 @@
   .grille-bouton { position: fixed; left: 24px; bottom: 12px; z-index: 2147483001; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 2px; background: #E7E5E4; cursor: pointer; transition: background .2s; }
   .grille-bouton:hover, .grille-bouton[aria-pressed="true"] { background: #A8A29E; }
   .grille-bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
-  /* La tache : une forme grise organique qui jaillit du bouton, s'étale puis s'efface. */
-  .grille-tache { position: fixed; z-index: 2147483000; width: 160px; height: 120px; margin: -100px 0 0 -24px; transform-origin: 24px 100px; background: #E7E5E4; pointer-events: none; will-change: transform, opacity, border-radius; }
   @media (max-width: 767px) { .grille-bouton, .grille-calque.est-visible { display: none; } }
 </style>
 </head>
@@ -21667,42 +21665,32 @@ moteurParcours(document.getElementById('doc-gvq'), {
 (function grilleCalque() {
   const calque = document.querySelector('.grille-calque'), bouton = document.querySelector('.grille-bouton');
   if (!calque || !bouton) return;
-  // La grille se dévoile en douceur depuis le bouton : un cercle qui s'ouvre (ou se referme).
-  let anim = null, on = false;
+  // Les colonnes apparaissent une à une, de gauche à droite, en fondu ; elles repartent de droite à gauche.
+  const cols = [...calque.children];
+  let anims = [], on = false, tour = 0;
   const basculer = () => {
-    on = !on;
+    on = !on; const t = ++tour;
     bouton.setAttribute('aria-pressed', String(on));
     bouton.setAttribute('aria-label', on ? 'Masquer la grille' : 'Afficher la grille');
-    if (anim) anim.cancel();
+    anims.forEach((a) => a.cancel()); anims = [];
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches || !calque.animate;
     if (on) calque.classList.add('est-visible');
     if (calme) { calque.classList.toggle('est-visible', on); return; }
-    const b = bouton.getBoundingClientRect(), x = Math.round(b.left + b.width / 2) + 'px', y = Math.round(b.top + b.height / 2) + 'px';
-    const r = Math.ceil(Math.hypot(Math.max(b.left, innerWidth - b.left), Math.max(b.top, innerHeight - b.top))) + 'px';
-    const ferme = { clipPath: 'circle(0px at ' + x + ' ' + y + ')', opacity: 0 }, ouvert = { clipPath: 'circle(' + r + ' at ' + x + ' ' + y + ')', opacity: 1 };
-    anim = calque.animate(on ? [ferme, ouvert] : [ouvert, ferme], { duration: on ? 900 : 600, easing: on ? 'cubic-bezier(.22, 1, .36, 1)' : 'cubic-bezier(.64, 0, .78, 0)' });
-    const fini = on;
-    anim.finished.then(() => { anim = null; if (!fini) calque.classList.remove('est-visible'); }, () => {});
+    const n = cols.length;
+    anims = cols.map((c, k) => c.animate(
+      on ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }],
+      { duration: on ? 480 : 320, delay: (on ? k : n - 1 - k) * (on ? 70 : 45), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }));
+    Promise.all(anims.map((a) => a.finished)).then(() => {
+      if (t !== tour) return;
+      if (!on) calque.classList.remove('est-visible');
+      anims.forEach((a) => a.cancel()); anims = [];
+    }, () => {});
   };
-  // À chaque bascule, une tache grise part du bouton (comme sur bleibtgleich.dev).
-  function tache() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body.animate) return;
-    const b = bouton.getBoundingClientRect(), t = document.createElement('div');
-    t.className = 'grille-tache';
-    t.style.left = (b.left + b.width / 2) + 'px'; t.style.top = (b.top + b.height / 2) + 'px';
-    document.body.append(t);
-    const a = t.animate([
-      { transform: 'scale(.08) rotate(0deg)', opacity: 1, borderRadius: '50% 50% 50% 50% / 50% 50% 50% 50%', easing: 'cubic-bezier(.22, 1, .36, 1)' },
-      { transform: 'scale(.9) rotate(-18deg)', opacity: 1, borderRadius: '62% 38% 54% 46% / 44% 58% 42% 56%', offset: .45, easing: 'ease-in' },
-      { transform: 'scale(1.1) rotate(-26deg)', opacity: 0, borderRadius: '40% 60% 36% 64% / 60% 38% 62% 40%' }
-    ], { duration: 1000, easing: 'linear', fill: 'forwards' });
-    a.finished.then(() => t.remove(), () => t.remove());
-  }
-  bouton.addEventListener('click', () => { tache(); basculer(); });
+  bouton.addEventListener('click', basculer);
   addEventListener('keydown', (e) => {
     if ((e.key !== 'g' && e.key !== 'G') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest('input, textarea, [contenteditable=""], [contenteditable="true"]')) return;
-    tache(); basculer();
+    basculer();
   });
 })();
 </script>
