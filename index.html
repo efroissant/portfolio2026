@@ -11554,6 +11554,10 @@
     html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil { min-height: 0 !important; height: auto !important; }
     html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil > img { height: auto !important; }
   }
+  /* La ligne sur l'IA passe en bas à droite (la fiche des projets occupe le bas à gauche). */
+  @media (min-width: 1024px) {
+    html body .stage:is([data-state="lock"], [data-state="desktop"]) p.note-bas.note-bas.note-bas { left: auto !important; right: var(--g-marge, 24px) !important; text-align: right; }
+  }
 </style>
 </head>
 <body>
