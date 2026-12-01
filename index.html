@@ -11537,6 +11537,15 @@
   /* Shoppers, carte 13 : le drapeau de la fierté, en petit sous le texte. */
   html body .stage #doc-loblaw.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .uc__formulaire-texte > img.uc__drapeau.uc__drapeau[class] { display: block !important; position: static !important; flex: none !important; align-self: flex-start !important; width: 48px !important; height: auto !important; max-width: none !important; margin: 16px 0 0 !important; padding: 0 !important; border: 0 !important; border-radius: 2px !important; box-shadow: none !important; }
   #doc-loblaw .uc__formulaire-texte > img.uc__drapeau { display: block; width: 48px; height: auto; margin: 8px 0 0; border-radius: 2px; }
+  /* Shoppers, cartes 12 et 14 : des champs sans coins arrondis, libellés et saisies en SF Pro,
+     fond #FAFAF7 et contour #F2F1ED (les couleurs d'alerte de la dose restent). */
+  html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > * > :is(.dose, .sexe)[class][class][class][class][class][class] { border-radius: 0 !important; background: #FFFFFF !important; }
+  html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc :is(.dose__champ, .dose__champ *, .cs, .cs__champ, .cs__liste, .sexe__unique, .sexe__trois > div)[class][class] { border-radius: 0 !important; }
+  html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc .sexe .cs__liste.cs__liste > li:is(*, :last-child):nth-child(n) { border-radius: 0 !important; }
+  html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc .dose.dose .dose__champ.dose__champ[class] { background: #FAFAF7 !important; }
+  html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc .dose.dose:not(.orange, .rouge, .vert) .dose__champ.dose__champ[class] { border: 1px solid #F2F1ED !important; }
+  html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc.uc__bloc .sexe .cs__champ.cs__champ[class] { background: #FAFAF7 !important; border: 1px solid #F2F1ED !important; }
+  html body .stage #doc-loblaw.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > :is(.uc__bloc, .uc__dosage).uc__bloc :is(.dose, .sexe) :is(.dose__label, .dose__aide, .dose__champ, .dose__champ *, .dose__message, .cs__champ, .cs__champ *, .cs__liste li) { font-family: "SF Pro Text", "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important; }
 </style>
 </head>
 <body>
