@@ -937,9 +937,21 @@
   }
   // Mode fixe : au survol d'un dossier, il s'entrouvre et la fiche du projet
   // entre en haut à gauche (à la place de ma photo) ; elle sort quand on quitte.
+  // La fiche se pose sous la vignette survolée, alignée sur son bord gauche.
+  function placerFiche(i) {
+    const d = dossiers[i];
+    if (!d || innerWidth < 768) { ['left', 'top', 'bottom', 'width'].forEach((k) => FICHE.style.removeProperty(k)); return; }
+    const w = d.offsetWidth, h = d.offsetHeight, r = d.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;   // le centre, sans compter le léger gonflement
+    FICHE.style.left = Math.round(cx - w / 2) + 'px';
+    FICHE.style.top = Math.round(cy + h / 2 + 16) + 'px';
+    FICHE.style.bottom = 'auto';
+    FICHE.style.width = Math.round(w) + 'px';
+  }
   function survol(i) {
     if (!STATIQUE || enIntro) return;
     clearTimeout(tSurvol);
+    placerFiche(i);
     if (!survolOn) { survolOn = true; if (EMBED && parent !== window) parent.postMessage({ type: 'projets-defile', on: true }, '*'); }
     if (!ficheOuverte) {
       actif = i; montre = -1; const t = ++tour;
