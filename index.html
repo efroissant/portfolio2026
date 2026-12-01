@@ -11571,6 +11571,9 @@
      l'étiquette et le nom en bas à gauche. */
   .page-projets { position: fixed; inset: 0; z-index: 35;   /* sous la barre du haut (40) */ overflow-y: auto; overscroll-behavior: contain; background: #F2F1EF; padding: 64px 24px 24px; box-sizing: border-box; }
   .page-projets[hidden] { display: none; }
+  /* Ma photo reste visible (et cliquable, elle ramène à l'accueil) ; les vignettes commencent sous elle. */
+  html body:has(#page-projets:not([hidden])) .stage img.avatar-accueil.avatar-accueil { z-index: 36 !important; }
+  @media (min-width: 768px) { .page-projets { padding-top: 136px; } }
   .page-projets__grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; width: 100%; max-width: 960px; margin: 0 auto; padding: 0; list-style: none; }   /* une seule colonne, centrée */
   .page-projets__carte { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #000000; color: #FFFFFF; text-decoration: none; }
   .page-projets__visuel { position: absolute; left: 50%; top: 50%; width: 52%; height: auto; transform: translate(-50%, -50%); transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
@@ -21646,6 +21649,11 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) {
       const b = document.getElementById('bio2');
       return !b || b.scrollTop + b.clientHeight >= b.scrollHeight - 2;
+    }
+    // Page Projets : le pied de page monte une fois la dernière vignette atteinte.
+    if (location.hash === '#projets') {
+      const pp = document.getElementById('page-projets');
+      return !pp || pp.scrollTop + pp.clientHeight >= pp.scrollHeight - 2;
     }
     const m = /^#case\/([\w-]+)/.exec(location.hash);
     if (m) {
