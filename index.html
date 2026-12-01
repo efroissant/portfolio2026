@@ -11605,6 +11605,14 @@
     .page-projets__tag { font-size: 14px; line-height: 20px; padding: 0 10px; }
     .page-projets__nom { font-size: 16px; line-height: 24px; }
   }
+  /* Étude de cas (ordinateur) : le bloc Info / Services reste en bas à gauche, dans les 3 colonnes libres. */
+  .uc-info { display: none; }
+  @media (min-width: 1024px) {
+    html body .stage .doc .uc-info { display: block; position: fixed; left: 24px; bottom: 48px; z-index: 30; width: calc(3 * max(94px, (100vw - 48px - 11 * 24px) / 12) + 48px); margin: 0; font: 500 20px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; color: #1C1917; pointer-events: none; }
+    html body .stage .doc .uc-info p, html body .stage .doc .uc-info ul { margin: 0; padding: 0; list-style: none; }
+    html body .stage .doc .uc-info .uc-info__titre { margin-bottom: 8px; color: #8A8784; }
+    html body .stage .doc .uc-info .uc-info__texte { margin-bottom: 32px; }
+  }
 </style>
 </head>
 <body>
@@ -12577,6 +12585,7 @@
   </div>
   <div class="doc doc--court" id="doc-gvq" hidden>
    <div class="doc__win" role="dialog" aria-modal="true" aria-labelledby="doc-titre">
+    <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">Un MVP de réservation pour congrès, conçu seul en 8&nbsp;mois pour convaincre avant d’exister.</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>UX/UI Design</li><li>MVP</li><li>Prototype</li></ul></aside>
     <div class="doc__bar">
       <span class="doc__bartitle">Use Case 01</span>
       <button type="button" class="doc__fermer" data-doc-close aria-label="Fermer l’étude de cas">FERMER</button>
@@ -21008,34 +21017,17 @@ moteurParcours(document.getElementById('doc-gvq'), {
   }),
   mesures: (c) => [c.intro && c.intro.querySelector('.uc__intro-texte') ? c.intro.querySelector('.uc__intro-texte').scrollWidth : 0],
   placer({ c, W, H, haut, L, poser }) {
-    const G = 200, pas = H + 128;
-    let x = 0;
-    // Rangée 1 : l'ouverture, la question, puis les chiffres (carte étroite : le virage s'y fait).
-    const sousTitre = c.intro && c.intro.querySelector('.uc__intro-texte');
-    const lIntro = Math.max(L(5), sousTitre ? Math.ceil(sousTitre.scrollWidth) + 48 + 8 : 0);
-    poser(c.intro, x, haut, lIntro, H); x += lIntro + G;
-    // La page d'accueil d'Avenue garde ses proportions (1469 × 878).
-    const lAccueil = Math.round(H * 1469 / 878);
-    poser(c.accueil, x, haut, lAccueil, H); x += lAccueil + G;
-    poser(c.tete, x, haut, L(6), H); x += L(6) + G;
-    const cam1 = x;   // la caméra se cale sur cette carte avant de descendre
-    poser(c.chiffres, x, haut, L(4), H);
-    // Rangée 2 : on descend sous les chiffres et on finit vers la droite, choix après choix.
-    const y2 = haut + pas;
-    x = cam1;
-    poser(c.charge, x, y2, L(12), H); x += L(12) + G;
-    poser(c.honnete, x, y2, L(12), H); x += L(12) + G;
-    poser(c.reflexes, x, y2, L(12), H); x += L(12) + G;
-    poser(c.figma, x, y2, L(12), H); x += L(12) + G;
-    poser(c.obtenu, x, y2, L(4), H); x += L(4) + G;
-    const xFin = x;
-    poser(c.regret, x, y2, L(4), H); x += L(4);
-    // La dernière carte vient à gauche, comme sur Shoppers et Roche.
-    const cam2 = Math.max(cam1, x - W, xFin);
+    // Une seule colonne : on descend, sans jamais changer de direction.
+    // Les 3 premières colonnes de l'écran restent libres pour le bloc Info / Services.
+    const col = L(1), reserve = 24 + 3 * (col + 24);
+    const largeur = Math.round((W - reserve - 24) / 0.8);   // le rail est réduit à 80 %
+    const pas = H + 96;
+    const ordre = [c.intro, c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
+    ordre.forEach((el, k) => poser(el, 0, haut + k * pas, largeur, H));
     return {
-      points: [{ x: 0, y: 0 }, { x: cam1, y: 0 }, { x: cam1, y: pas }, { x: cam2, y: pas }],
-      coins: [cam1, cam1 + pas],
-      ordre: [c.intro, c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret],
+      points: [{ x: 0, y: 0 }, { x: 0, y: Math.max(1, (ordre.length - 1) * pas) }],
+      coins: [],
+      ordre,
     };
   },
 });
