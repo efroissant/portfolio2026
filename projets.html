@@ -961,7 +961,14 @@
       // La fiche attend que ma photo soit sortie (pas de superposition).
       cacherFiche();
       setTimeout(() => { if (survolOn && t === tour && !ficheOuverte) entreeFiche(); }, calme ? 0 : 240);
-    } else if (actif !== i) fiche(i);
+    } else if (actif !== i) {
+      // D'une vignette à l'autre : l'ancienne fiche disparaît d'un coup (elle ne
+      // ressort pas sous la nouvelle vignette), la nouvelle entre aussitôt.
+      actif = i; ++tour;
+      dossiers.forEach((d, j) => d.classList.toggle('est-actif', j === i));
+      if (EMBED && parent !== window) parent.postMessage({ type: 'projets-actif', i }, '*');
+      cacherFiche(); remplir(i); entreeFiche();
+    }
   }
   function finSurvol() {
     if (!STATIQUE) return;
