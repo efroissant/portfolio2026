@@ -205,6 +205,33 @@
   .dossier.est-actif .dossier__face { transform: translateZ(4px) rotateX(-20deg); }
   .dossier.est-actif .dossier__feuille { transform: translateZ(2px) translateY(-26%); }
 
+  /* La vignette (Shoppers) : le visuel du projet, ses étiquettes posées en bas. */
+  .vignette {
+    position: absolute; inset: 0; padding: 4px; box-sizing: border-box;
+    border-radius: 12px; background: #FFFFFF;
+    box-shadow: -16px -16px 40px rgba(255, 255, 255, .9), 24px 32px 64px -8px rgba(28, 25, 23, .22);
+  }
+  .vignette__image {
+    position: relative; width: 100%; height: 100%; border-radius: 8px; overflow: hidden;
+    background: #F2F1EF center / cover no-repeat;
+  }
+  .vignette__image::after {   /* un voile en bas pour que les étiquettes se lisent */
+    content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(28, 25, 23, .32));
+  }
+  .vignette__numero {
+    position: absolute; right: 6px; top: 6px; z-index: 1;
+    font: 500 10px/16px var(--sans); color: #FFFFFF; font-variant-numeric: tabular-nums;
+    padding: 0 6px; border-radius: 999px; background: rgba(28, 25, 23, .4);
+  }
+  .vignette__tags {
+    position: absolute; left: 6px; right: 6px; bottom: 6px; z-index: 1;
+    display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none;
+  }
+  .vignette__tags li {
+    font: 500 10px/16px var(--sans); color: var(--encre); white-space: nowrap;
+    padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, .92);
+  }
+
   /* Intégré dans l’accueil. */
   .embed, .embed body { background: transparent; }
   .embed .tete, .embed .cote { display: none; }
@@ -404,7 +431,7 @@
 <script>
 (function carrousel() {
   const PROJETS = [
-    { nom: 'Shoppers Drug Mart', id: 'loblaw', c: '#F05454', img: 'lob-pharmacienne.webp',
+    { nom: 'Shoppers Drug Mart', id: 'loblaw', c: '#F05454', img: 'lob-pharmacienne.webp', vignette: true,
       role: 'UX/UI, recherche', annee: '2021–23', secteur: 'Pharmacie',
       intro: { role: 'Designer UX/UI · Audit · Recherche terrain', equipe: '3 designers, 1 lead, 8 PO/PA, devs', logiciels: 'Figma, Jira, Miro',
         mandat: 'Refonte de Healthwatch, devenue une amélioration progressive', photo: 'lob-pharmacienne.webp',
@@ -457,6 +484,18 @@
     const feuille = p.img
       ? '<div class="dossier__feuille" style="background-image:url(\'' + p.img + '\')"></div>'
       : '<div class="dossier__feuille dossier__feuille--vide">Bientôt</div>';
+    if (p.vignette) {
+      // Une vignette plutôt qu'un dossier : le visuel, puis les étiquettes du projet.
+      d.classList.add('dossier--vignette');
+      d.innerHTML = '<div class="dossier__pose"><div class="vignette">' +
+        '<div class="vignette__image" style="background-image:url(\'' + p.img + '\')"><span class="vignette__numero">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<ul class="vignette__tags"></ul></div></div>' +
+        '<span class="dossier__etiquette"><b></b><span></span></span></div>';
+      const ul = d.querySelector('.vignette__tags');
+      [(p.role || '').split(',')[0].trim(), p.secteur, p.annee].filter(Boolean).forEach((t) => {
+        const li = document.createElement('li'); li.textContent = t; ul.append(li);
+      });
+    } else
     d.innerHTML = '<div class="dossier__pose"><div class="dossier__dos"></div>' + feuille +
       '<div class="dossier__face"><span class="dossier__numero">' + String(i + 1).padStart(2, '0') + '</span>' +
       '<span class="dossier__etiquette"><b></b><span></span></span></div></div>';
