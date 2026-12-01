@@ -215,9 +215,6 @@
     position: relative; width: 100%; height: 100%; border-radius: 8px; overflow: hidden;
     background: #F2F1EF center / cover no-repeat;
   }
-  .vignette__image::after {   /* un voile en bas pour que les étiquettes se lisent */
-    content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(28, 25, 23, .32));
-  }
   .vignette__image--vide { display: grid; place-items: center; }
   .vignette__image--vide::after { display: none; }
   .vignette__bientot { font: 400 24px/24px var(--serif); text-transform: uppercase; color: #C9C6C1; margin-bottom: 24px; }
@@ -256,7 +253,8 @@
   .embed.plein .pied { bottom: 80px; }
   .plein .scene { -webkit-mask-image: none; mask-image: none; }
   .plein .compteur { display: none; }
-  .embed.plein .fiche { top: 16px; left: 24px; pointer-events: none; }
+  /* Accueil : la fiche du projet survolé, centrée en bas de l'écran (ma photo reste en haut à gauche). */
+  .embed.plein .fiche { top: auto; bottom: 56px; left: 0; right: 0; margin: 0 auto; pointer-events: none; }
 
   @media (max-width: 767px) {
     :root { --l: 60vw; }
@@ -492,12 +490,9 @@
       d.classList.add('dossier--vignette');
       d.innerHTML = '<div class="dossier__pose"><div class="vignette">' +
         (p.img ? '<div class="vignette__image" style="background-image:url(\'' + p.img + '\')' + (p.cadrage ? ';background-position:' + p.cadrage : '') + '">' : '<div class="vignette__image vignette__image--vide"><span class="vignette__bientot">Bientôt</span>') + '<span class="vignette__numero">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<ul class="vignette__tags"></ul></div></div>' +
+        '</div></div>' +
         '<span class="dossier__etiquette"><b></b><span></span></span></div>';
-      const ul = d.querySelector('.vignette__tags');
-      [(p.role || '').split(',')[0].trim(), p.secteur, p.annee].filter((t) => t && t !== 'Bientôt').forEach((t) => {
-        const li = document.createElement('li'); li.textContent = t; ul.append(li);
-      });
+
     } else
     d.innerHTML = '<div class="dossier__pose"><div class="dossier__dos"></div>' + feuille +
       '<div class="dossier__face"><span class="dossier__numero">' + String(i + 1).padStart(2, '0') + '</span>' +

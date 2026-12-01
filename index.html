@@ -21345,7 +21345,8 @@ moteurParcours(document.getElementById('doc-gvq'), {
       if (!st || st.classList.contains('carrousel-defile') === !!d.on) return;
       st.classList.toggle('carrousel-defile', !!d.on);
       // Ma photo, comme une ligne de la fiche : elle sort vers le haut, revient du bas.
-      const av = document.querySelector('img.avatar-accueil');
+      // Ma photo reste en place, toujours en haut à gauche (la fiche s'affiche en bas au centre).
+      const av = null;
       if (av && av.animate) {
         av.getAnimations().forEach((a) => a.cancel());
         const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
