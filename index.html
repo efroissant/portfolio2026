@@ -11558,9 +11558,9 @@
   @media (min-width: 1024px) {
     html body .stage:is([data-state="lock"], [data-state="desktop"]) p.note-bas.note-bas.note-bas { left: auto !important; right: var(--g-marge, 24px) !important; text-align: right; }
   }
-  /* La grille du site (12 colonnes, marges et gouttières de 24 px), qu'on fait
+  /* Une grille de 8 colonnes (marges et gouttières de 24 px), qu'on fait
      apparaître avec le petit carré gris en bas à gauche ou la touche G. */
-  .grille-calque { position: fixed; inset: 0; z-index: 2147483000; display: none; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 0 24px; pointer-events: none; }
+  .grille-calque { position: fixed; inset: 0; z-index: 2147483000; display: none; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 24px; padding: 0 24px; pointer-events: none; }
   .grille-calque.est-visible { display: grid; }
   .grille-calque i { background: rgba(28, 25, 23, .05); }
   .grille-bouton { position: fixed; left: 24px; bottom: 12px; z-index: 2147483001; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 2px; background: #E7E5E4; cursor: pointer; transition: background .2s; }
@@ -21661,7 +21661,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   pied.querySelector('[data-pied="bio"]').addEventListener('click', (e) => { e.preventDefault(); fermer(); const l = document.querySelector('.nav-index [data-nav="bio"]'); if (l) l.click(); });
 })();
 </script>
-<div class="grille-calque" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grille-calque" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <button class="grille-bouton" type="button" aria-pressed="false" aria-label="Afficher la grille" title="Grille (G)"></button>
 <script>
 (function grilleCalque() {
