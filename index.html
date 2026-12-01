@@ -11567,11 +11567,11 @@
   .grille-bouton:hover, .grille-bouton[aria-pressed="true"] { background: #A8A29E; }
   .grille-bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
   @media (max-width: 767px) { .grille-bouton, .grille-calque.est-visible { display: none; } }
-  /* Page Projets (menu) : de grandes vignettes noires sur deux colonnes, le visuel au centre,
+  /* Page Projets (menu) : de grandes vignettes noires en une colonne centrée, le visuel au centre,
      l'étiquette et le nom en bas à gauche. */
   .page-projets { position: fixed; inset: 0; z-index: 35;   /* sous la barre du haut (40) */ overflow-y: auto; overscroll-behavior: contain; background: #F2F1EF; padding: 64px 24px 24px; box-sizing: border-box; }
   .page-projets[hidden] { display: none; }
-  .page-projets__grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .page-projets__grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; width: 100%; max-width: 960px; margin: 0 auto; padding: 0; list-style: none; }   /* une seule colonne, centrée */
   .page-projets__carte { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #000000; color: #FFFFFF; text-decoration: none; }
   .page-projets__visuel { position: absolute; left: 50%; top: 50%; width: 52%; height: auto; transform: translate(-50%, -50%); transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
   .page-projets__carte:hover .page-projets__visuel { transform: translate(-50%, -50%) scale(1.03); }
