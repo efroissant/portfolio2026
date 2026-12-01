@@ -218,6 +218,11 @@
   .vignette__image::after {   /* un voile en bas pour que les étiquettes se lisent */
     content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgba(28, 25, 23, .32));
   }
+  .vignette__image--vide { display: grid; place-items: center; }
+  .vignette__image--vide::after { display: none; }
+  .vignette__bientot { font: 400 24px/24px var(--serif); text-transform: uppercase; color: #C9C6C1; margin-bottom: 24px; }
+  .vignette__image--vide .vignette__numero { background: rgba(28, 25, 23, .24); }
+  .vignette__image--vide .vignette__tags li { border: 1px solid rgba(28, 25, 23, .1); }
   .vignette__numero {
     position: absolute; right: 6px; top: 6px; z-index: 1;
     font: 500 10px/16px var(--sans); color: #FFFFFF; font-variant-numeric: tabular-nums;
@@ -334,7 +339,7 @@
   }
 
   /* Mode fixe : petits dossiers en rangée ; pas de bloc du bas. */
-  html.statique.statique { --l: min(11vw, 176px); }
+  html.statique.statique { --l: min(16vw, 256px); }   /* vignettes : plus grandes que les anciens dossiers */
   .statique .pied, .statique .compteur { display: none !important; }
   .statique:not(.plein) .fiche { display: none; }
   .statique .dossier { transition: none; }
@@ -431,13 +436,13 @@
 <script>
 (function carrousel() {
   const PROJETS = [
-    { nom: 'Shoppers Drug Mart', id: 'loblaw', c: '#F05454', img: 'lob-pharmacienne.webp', vignette: true,
+    { nom: 'Shoppers Drug Mart', id: 'loblaw', c: '#F05454', img: 'lob-pharmacienne.webp',
       role: 'UX/UI, recherche', annee: '2021–23', secteur: 'Pharmacie',
       intro: { role: 'Designer UX/UI · Audit · Recherche terrain', equipe: '3 designers, 1 lead, 8 PO/PA, devs', logiciels: 'Figma, Jira, Miro',
         mandat: 'Refonte de Healthwatch, devenue une amélioration progressive', photo: 'lob-pharmacienne.webp',
         contexte: 'Au départ, une refonte complète de Healthwatch, le logiciel des pharmaciens depuis 13 ans. Faute de budget, le projet est devenu une révision de certaines interfaces : une amélioration progressive, écran par écran.' },
       tags: 'Design UX/UI · Recherche · Logiciel métier', phrase: 'Treize ans d’habitudes à redessiner.' },
-    { nom: 'Groupe Voyage Québec', id: 'gvq', c: '#F5C044', img: 'gvq-accueil-1469.webp',
+    { nom: 'Groupe Voyage Québec', id: 'gvq', c: '#F5C044', img: 'gvq-accueil-1469.webp', cadrage: '0 50%',
       role: 'UX/UI', annee: '2024', secteur: 'Voyage',
       intro: { role: 'Designer UX/UI · Seul en design', equipe: '2 PO, devs délocalisés', logiciels: 'Figma, Jira, Miro',
         mandat: 'Un MVP de réservation pour congrès, à concevoir en 8 mois', photo: 'gvq-detail-1613.webp',
@@ -450,8 +455,6 @@
         contexte: 'Chaque selfie retourné publié déclenchait un don de 5 $ à la recherche. Mais le client imposait aussi une publicité produit : il fallait qu’elle se voie, sans casser l’élan.' },
       tags: 'Direction artistique · UX/UI · Campagne', phrase: 'Un selfie retourné, cinq dollars pour la recherche.' },
     { nom: 'Aéroplan', c: '#A98BF5', role: 'Web design', annee: 'Bientôt', secteur: 'Fidélité',
-      tags: 'Web design', phrase: 'Étude à venir.' },
-    { nom: 'Budge Studios', c: '#F07FB7', role: 'Web design', annee: 'Bientôt', secteur: 'Jeux',
       tags: 'Web design', phrase: 'Étude à venir.' },
     { nom: 'Clinique Beaconsfield', c: '#29D177', role: 'Web design', annee: '2026', secteur: 'Santé',
       tags: 'Web design', phrase: 'Étude à venir.' }
@@ -484,15 +487,15 @@
     const feuille = p.img
       ? '<div class="dossier__feuille" style="background-image:url(\'' + p.img + '\')"></div>'
       : '<div class="dossier__feuille dossier__feuille--vide">Bientôt</div>';
-    if (p.vignette) {
+    if (p.vignette !== false) {
       // Une vignette plutôt qu'un dossier : le visuel, puis les étiquettes du projet.
       d.classList.add('dossier--vignette');
       d.innerHTML = '<div class="dossier__pose"><div class="vignette">' +
-        '<div class="vignette__image" style="background-image:url(\'' + p.img + '\')"><span class="vignette__numero">' + String(i + 1).padStart(2, '0') + '</span>' +
+        (p.img ? '<div class="vignette__image" style="background-image:url(\'' + p.img + '\')' + (p.cadrage ? ';background-position:' + p.cadrage : '') + '">' : '<div class="vignette__image vignette__image--vide"><span class="vignette__bientot">Bientôt</span>') + '<span class="vignette__numero">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<ul class="vignette__tags"></ul></div></div>' +
         '<span class="dossier__etiquette"><b></b><span></span></span></div>';
       const ul = d.querySelector('.vignette__tags');
-      [(p.role || '').split(',')[0].trim(), p.secteur, p.annee].filter(Boolean).forEach((t) => {
+      [(p.role || '').split(',')[0].trim(), p.secteur, p.annee].filter((t) => t && t !== 'Bientôt').forEach((t) => {
         const li = document.createElement('li'); li.textContent = t; ul.append(li);
       });
     } else
