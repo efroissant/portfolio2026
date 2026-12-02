@@ -11628,6 +11628,17 @@
   }
   #doc-gvq .uc__nom-projet { margin: 48px 0; font: 500 56px/1 "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.04em; text-align: center; color: #1C1917; }
   @media (max-width: 1023px) { #doc-gvq .uc__accueil { background: #000000; padding: 48px 24px; } #doc-gvq .uc__accueil img { width: 100%; } }
+
+  /* Cartes noires à visuel centré : la même marge tout autour du visuel. */
+  @media (min-width: 768px) {
+    .page-projets__carte.page-projets__carte { aspect-ratio: auto; padding: 28%; }   /* % de la largeur, sur les 4 côtés */
+    .page-projets__carte.page-projets__carte > .page-projets__visuel { position: static; display: block; width: 100%; transform: none; }
+    .page-projets__carte.page-projets__carte:hover > .page-projets__visuel { transform: scale(1.03); }
+  }
+  @media (min-width: 1024px) {
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil.uc__accueil { padding: 80px !important; box-sizing: border-box !important; }
+    html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil.uc__accueil > img { width: 100% !important; }
+  }
 </style>
 </head>
 <body>
@@ -21044,13 +21055,21 @@ moteurParcours(document.getElementById('doc-gvq'), {
     // Les cartes : 4 colonnes d'une grille de 8, centrées dans l'écran (le rail est réduit à 80 %).
     const col8 = (W - 48 - 7 * 24) / 8, ecran = 4 * col8 + 3 * 24;
     const largeur = Math.round(ecran / 0.8), x0 = Math.round(((W - ecran) / 2 - reserve) / 0.8);
-    const pas = H + 96;
     const ordre = [c.nom, c.accueil, c.voyageurs, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
-    ordre.forEach((el, k) => poser(el, x0, haut + k * pas, largeur, H));
+    // Les cartes noires à visuel : la même marge tout autour du visuel, la hauteur suit l'image.
+    const MARGE = 80;   // 64 px à l'écran (rail à 80 %)
+    const hauteur = (el) => {
+      const img = el.classList.contains('uc__accueil') && el.querySelector('img');
+      if (!img) return H;
+      const r = (+img.getAttribute('height') || 1) / (+img.getAttribute('width') || 1);
+      return Math.round((largeur - 2 * MARGE) * r + 2 * MARGE);
+    };
+    let y = haut, dernier = haut;
+    ordre.forEach((el) => { const h = hauteur(el); poser(el, x0, y, largeur, h); dernier = y; y += h + 96; });
     // Le titre du projet occupe toute la largeur de l'écran : il est centré, comme une ouverture.
     if (c.nom) poser(c.nom, -Math.round(reserve / 0.8), haut, Math.round(W / 0.8), H);
     return {
-      points: [{ x: 0, y: 0 }, { x: 0, y: Math.max(1, (ordre.length - 1) * pas) }],
+      points: [{ x: 0, y: 0 }, { x: 0, y: Math.max(1, dernier - haut) }],
       coins: [],
       ordre,
     };
