@@ -337,7 +337,7 @@
   }
 
   /* Mode fixe : petits dossiers en rangée ; pas de bloc du bas. */
-  html.statique.statique { --l: min(18vw, 320px); }   /* vignettes : plus grandes que les anciens dossiers */
+  html.statique.statique { --l: calc((100vw - 48px - 7 * 24px) / 8 * 2 + 24px); }   /* chaque vignette couvre 2 des 8 colonnes de la grille */   /* vignettes : plus grandes que les anciens dossiers */
   .statique .pied, .statique .compteur { display: none !important; }
   .statique:not(.plein) .fiche { display: none; }
   .statique .dossier { transition: none; }
@@ -562,7 +562,7 @@
   function poserFixe() {
     const W = innerWidth, H = innerHeight, mob = W < 768;
     const w = dossiers[0].offsetWidth, h = dossiers[0].offsetHeight;
-    const cols = mob ? 2 : N, rows = Math.ceil(N / cols), gx = 16, gy = mob ? 40 : 0;
+    const cols = mob ? 2 : N, rows = Math.ceil(N / cols), gx = mob ? 16 : 24, gy = mob ? 40 : 0;
     const largeur = cols * w + (cols - 1) * gx;
     dossiers.forEach((d, i) => {
       const c = i % cols, r = Math.floor(i / cols);
