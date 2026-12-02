@@ -11611,7 +11611,12 @@
     html body .stage .doc .uc-info { display: block; position: fixed; left: 24px; top: 64px; bottom: auto; z-index: 30; background: #FFFFFF; box-shadow: 0 0 0 8px #FFFFFF; width: calc(3 * max(94px, (100vw - 48px - 11 * 24px) / 12) + 48px); margin: 0; font: 500 14px/20px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; color: #1C1917; pointer-events: none; }
     html body .stage .doc .uc-info p, html body .stage .doc .uc-info ul { margin: 0; padding: 0; list-style: none; }
     html body .stage .doc .uc-info .uc-info__titre { margin-bottom: 8px; color: #8A8784; }
-    html body .stage .doc .uc-info .uc-info__texte { margin-bottom: 32px; }
+    html body .stage .doc .uc-info .uc-info__texte, html body .stage .doc .uc-info .uc-info__services { margin-bottom: 24px; }
+    html body .stage .doc .uc-info > :last-child { margin-bottom: 0; }
+  }
+  /* Ordinateur : la carte 1 des études est retirée (ses infos sont dans le bloc en haut à gauche). */
+  @media (min-width: 1024px) {
+    html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro.uc__intro.uc__intro.uc__intro { display: none !important; }
   }
 </style>
 </head>
@@ -12585,7 +12590,7 @@
   </div>
   <div class="doc doc--court" id="doc-gvq" hidden>
    <div class="doc__win" role="dialog" aria-modal="true" aria-labelledby="doc-titre">
-    <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">Un MVP de réservation pour congrès, conçu seul en 8&nbsp;mois pour convaincre avant d’exister.</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>UX/UI Design</li></ul></aside>
+    <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">Un MVP de réservation pour congrès, conçu seul en 8&nbsp;mois pour convaincre avant d’exister.</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>UX/UI Design</li></ul><p class="uc-info__titre">Équipe</p><ul class="uc-info__services"><li>2 PO</li><li>Devs délocalisés</li></ul><p class="uc-info__titre">Durée</p><p class="uc-info__texte">8 mois, 2024</p></aside>
     <div class="doc__bar">
       <span class="doc__bartitle">Use Case 01</span>
       <button type="button" class="doc__fermer" data-doc-close aria-label="Fermer l’étude de cas">FERMER</button>
@@ -12666,7 +12671,7 @@
   </div>
 
   <div class="doc doc--court" id="doc-roche" hidden>
-   <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">L’Upside Challenge, campagne du Mois du diabète avec Cossette, reprise par Strategy et Newswire.</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>DA</li><li>UX/UI Design</li><li>Campagne</li></ul></aside>
+   <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">L’Upside Challenge, campagne du Mois du diabète avec Cossette, reprise par Strategy et Newswire.</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>DA</li><li>UX/UI Design</li><li>Campagne</li></ul><p class="uc-info__titre">Équipe</p><ul class="uc-info__services"><li>1 lead UX</li><li>1 directeur de création</li></ul><p class="uc-info__titre">Durée</p><p class="uc-info__texte">1 mois, 2018</p></aside>
    <div class="doc__win" role="dialog" aria-modal="true" aria-labelledby="doc-roche-titre">
     <div class="doc__bar">
       <span class="doc__bartitle">Use Case 03</span>
@@ -12887,7 +12892,7 @@
   <!-- Use Case 02, version courte (les gens survolent) : l'essentiel en
        haut, une idée par ligne, deux décisions, le résultat, puis les leçons. -->
   <div class="doc doc--court" id="doc-loblaw" hidden>
-   <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">Refonte d’un logiciel pharmaceutique pour Loblaw Digital</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>UX/UI Design</li><li>Direction visuelle</li></ul></aside>
+   <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">Refonte d’un logiciel pharmaceutique pour Loblaw Digital</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>UX/UI Design</li><li>Direction visuelle</li></ul><p class="uc-info__titre">Équipe</p><ul class="uc-info__services"><li>3 designers</li><li>1 lead</li><li>8 PO/PA, devs</li></ul><p class="uc-info__titre">Durée</p><p class="uc-info__texte">2 ans ½</p></aside>
    <div class="panneaux-voile" aria-hidden="true"></div>
    <div class="panneaux-curseur" aria-hidden="true">Glisser</div>
    <div class="panneaux-nav" aria-label="Navigation de l’étude"><button type="button" data-panneau="-1" aria-label="Panneau précédent"><svg viewBox="0 0 58 12" width="58" height="12" aria-hidden="true"><path d="M57 6H1M6 1L1 6l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-panneau="1" aria-label="Panneau suivant"><svg viewBox="0 0 58 12" width="58" height="12" aria-hidden="true"><path d="M1 6h56M52 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
@@ -20886,7 +20891,7 @@ moteurParcours(document.getElementById('doc-loblaw'), {
     // Carte 1 : assez large pour que le sous-titre tienne sur une ligne.
     const sousTitre = c.intro && c.intro.querySelector('.uc__intro-texte');
     const lIntro = Math.max(L(5), sousTitre ? Math.ceil(sousTitre.scrollWidth) + 48 + 8 : 0);
-    poser(c.intro, x, haut, lIntro, H); x += lIntro + G;
+    // La carte 1 est retirée : ses infos sont dans le bloc en haut à gauche.
     // Une seule colonne, et la carte s'élargit pour que le titre tienne sur une ligne.
     const titreContexte = c.contexte && c.contexte.querySelector('.uc__contexte-titre');
     const lContexte = Math.max(Math.round(L(7) * 0.85 / 8) * 8, titreContexte ? Math.ceil(titreContexte.scrollWidth) + 48 + 8 : 0);
@@ -20944,7 +20949,7 @@ moteurParcours(document.getElementById('doc-loblaw'), {
       { x: 0, y: 0 }, { x: cam1, y: 0 }, { x: cam1, y: pas }, { x: cam2, y: pas },
       { x: cam2, y: 0 }, { x: cam3, y: 0 },
     ], coins: [cam1, cam1 + pas, cam2 + pas, cam2 + pas * 2],
-    ordre: [c.intro, c.contexte, c.mot, c.tete, c.audit, c.terrain, c.motTerrain, c.passerelle, c.lumiere, c.chaine, c.motPrevenir, c.dose, c.formulaire, c.sexe, c.resistance, c.frise, c.bilan1, c.conclusion] };
+    ordre: [c.contexte, c.mot, c.tete, c.audit, c.terrain, c.motTerrain, c.passerelle, c.lumiere, c.chaine, c.motPrevenir, c.dose, c.formulaire, c.sexe, c.resistance, c.frise, c.bilan1, c.conclusion] };
   },
 });
 // Roche : le même parcours (droite, bas, droite, haut, droite), 200 px entre les cartes.
@@ -20971,7 +20976,7 @@ moteurParcours(document.getElementById('doc-roche'), {
     // Rangée 1 : la carte 1 assez large pour que le sous-titre tienne sur une ligne.
     const sousTitre = c.intro && c.intro.querySelector('.uc__intro-texte');
     const lIntro = Math.max(L(5), sousTitre ? Math.ceil(sousTitre.scrollWidth) + 48 + 8 : 0);
-    poser(c.intro, x, haut, lIntro, H); x += lIntro + G;
+    // La carte 1 est retirée : ses infos sont dans le bloc en haut à gauche.
     poser(c.tete, x, haut, L(6), H); x += L(6) + G;
     const cam1 = x;   // la caméra se cale sur cette carte avant de descendre
     poser(c.contexte, x, haut, L(5), H);
@@ -20999,7 +21004,7 @@ moteurParcours(document.getElementById('doc-roche'), {
     return {
       points: [{ x: 0, y: 0 }, { x: cam1, y: 0 }, { x: cam1, y: pas }, { x: cam2, y: pas }, { x: cam2, y: 0 }, { x: cam3, y: 0 }],
       coins: [cam1, cam1 + pas, cam2 + pas, cam2 + pas * 2],
-      ordre: [c.intro, c.tete, c.contexte, c.concepts, c.benchmark, c.selfie, c.don, c.archi, c.flux, c.formulaire, c.pub, c.site, c.resultat],
+      ordre: [c.tete, c.contexte, c.concepts, c.benchmark, c.selfie, c.don, c.archi, c.flux, c.formulaire, c.pub, c.site, c.resultat],
     };
   },
 });
@@ -21024,7 +21029,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const col = L(1), reserve = 24 + 3 * (col + 24);
     const largeur = Math.round((W - reserve - 24) / 0.8);   // le rail est réduit à 80 %
     const pas = H + 96;
-    const ordre = [c.intro, c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
+    const ordre = [c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
     ordre.forEach((el, k) => poser(el, 0, haut + k * pas, largeur, H));
     return {
       points: [{ x: 0, y: 0 }, { x: 0, y: Math.max(1, (ordre.length - 1) * pas) }],
