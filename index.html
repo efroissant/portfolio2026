@@ -11605,10 +11605,10 @@
     .page-projets__tag { font-size: 14px; line-height: 20px; padding: 0 10px; }
     .page-projets__nom { font-size: 16px; line-height: 24px; }
   }
-  /* Étude de cas (ordinateur) : le bloc Info / Services reste en bas à gauche, dans les 3 colonnes libres. */
+  /* Étude de cas (ordinateur) : le bloc Info / Services reste en haut à gauche, sous « Home », dans les 3 colonnes libres. */
   .uc-info { display: none; }
   @media (min-width: 1024px) {
-    html body .stage .doc .uc-info { display: block; position: fixed; left: 24px; bottom: 48px; z-index: 30; width: calc(3 * max(94px, (100vw - 48px - 11 * 24px) / 12) + 48px); margin: 0; font: 500 20px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; color: #1C1917; pointer-events: none; }
+    html body .stage .doc .uc-info { display: block; position: fixed; left: 24px; top: 64px; bottom: auto; z-index: 30; background: #FFFFFF; box-shadow: 0 0 0 8px #FFFFFF; width: calc(3 * max(94px, (100vw - 48px - 11 * 24px) / 12) + 48px); margin: 0; font: 500 20px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.01em; color: #1C1917; pointer-events: none; }
     html body .stage .doc .uc-info p, html body .stage .doc .uc-info ul { margin: 0; padding: 0; list-style: none; }
     html body .stage .doc .uc-info .uc-info__titre { margin-bottom: 8px; color: #8A8784; }
     html body .stage .doc .uc-info .uc-info__texte { margin-bottom: 32px; }
@@ -12666,6 +12666,7 @@
   </div>
 
   <div class="doc doc--court" id="doc-roche" hidden>
+   <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">L’Upside Challenge, campagne du Mois du diabète avec Cossette, reprise par Strategy et Newswire.</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>DA</li><li>UX/UI Design</li><li>Campagne</li></ul></aside>
    <div class="doc__win" role="dialog" aria-modal="true" aria-labelledby="doc-roche-titre">
     <div class="doc__bar">
       <span class="doc__bartitle">Use Case 03</span>
