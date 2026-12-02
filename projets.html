@@ -337,7 +337,7 @@
   }
 
   /* Mode fixe : petits dossiers en rangée ; pas de bloc du bas. */
-  html.statique.statique { --l: calc((100vw - 48px - 7 * 24px) / 8 * 2 + 24px); }   /* chaque vignette couvre 2 des 8 colonnes de la grille */   /* vignettes : plus grandes que les anciens dossiers */
+  html.statique.statique { --l: calc((100vw - 48px - 11 * 24px) / 12 * 2 + 24px); }   /* chaque vignette couvre 2 des 12 colonnes de la grille ; la rangée, centrée, en occupe 8 */   /* vignettes : plus grandes que les anciens dossiers */
   .statique .pied, .statique .compteur { display: none !important; }
   .statique:not(.plein) .fiche { display: none; }
   .statique .dossier { transition: none; }
