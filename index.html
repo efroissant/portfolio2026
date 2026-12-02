@@ -11624,7 +11624,7 @@
   html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil > img { width: 64% !important; height: auto !important; object-fit: contain !important; }
   @media (min-width: 1024px) {
     html body .stage #doc-gvq.doc .doc__page.doc__page > svg.uc__fil.uc__fil { display: none !important; }   /* une seule colonne : plus besoin du fil */
-    html body .stage #doc-gvq.doc .doc__page.doc__page > .uc__etape-num:first-of-type { visibility: hidden !important; }
+    html body .stage #doc-gvq.doc .doc__page.doc__page > .uc__etape-num.uc__etape-num { display: none !important; }   /* pas de numéros sur Avenue Booking */
   }
   #doc-gvq .uc__nom-projet { margin: 48px 0; font: 500 56px/1 "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.04em; text-align: center; color: #1C1917; }
   @media (max-width: 1023px) { #doc-gvq .uc__accueil { background: #000000; padding: 48px 24px; } #doc-gvq .uc__accueil img { width: 100%; } }
@@ -21039,10 +21039,12 @@ moteurParcours(document.getElementById('doc-gvq'), {
     // Une seule colonne : on descend, sans jamais changer de direction.
     // Les 3 premières colonnes de l'écran restent libres pour le bloc Info / Services.
     const col = L(1), reserve = 24 + 3 * (col + 24);
-    const largeur = Math.round((W - reserve - 24) / 0.8);   // le rail est réduit à 80 %
+    // Les cartes : 4 colonnes d'une grille de 8, centrées dans l'écran (le rail est réduit à 80 %).
+    const col8 = (W - 48 - 7 * 24) / 8, ecran = 4 * col8 + 3 * 24;
+    const largeur = Math.round(ecran / 0.8), x0 = Math.round(((W - ecran) / 2 - reserve) / 0.8);
     const pas = H + 96;
     const ordre = [c.nom, c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
-    ordre.forEach((el, k) => poser(el, 0, haut + k * pas, largeur, H));
+    ordre.forEach((el, k) => poser(el, x0, haut + k * pas, largeur, H));
     // Le titre du projet occupe toute la largeur de l'écran : il est centré, comme une ouverture.
     if (c.nom) poser(c.nom, -Math.round(reserve / 0.8), haut, Math.round(W / 0.8), H);
     return {
