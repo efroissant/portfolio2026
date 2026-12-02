@@ -12624,6 +12624,7 @@
         </div>
         <h2 class="uc__nom-projet">Avenue Booking</h2>
         <figure class="uc__bloc uc__accueil"><img src="gvq-vignette-2000.webp" alt="Page d’accueil d’Avenue pour l’International Palliative Care Congress, du 3 au 5 juillet 2024 : une photo sombre de deux personnes enlacées, et en bas les champs lieu, dates et voyageurs." width="1469" height="878" loading="lazy" draggable="false"></figure>
+        <figure class="uc__bloc uc__accueil uc__accueil--voyageurs"><img src="gvq-voyageurs-1440.jpg" alt="Accueil d’Avenue : le choix des voyageurs ouvert, chambre 1, adultes et enfants, avec les dates du 15 au 18 décembre déjà choisies." width="1440" height="1024" loading="lazy" draggable="false"></figure>
         <header class="uc__tete">
           <p class="uc__surtitre">Groupe Voyage Québec</p>
           <h1 class="uc__titre" id="doc-gvq-titre">Comment vendre un produit qui n’existe pas encore&nbsp;?</h1>
@@ -21024,7 +21025,8 @@ moteurParcours(document.getElementById('doc-gvq'), {
   cartes: (page) => ({
     intro: page.querySelector(':scope > .uc__intro'),
     nom: page.querySelector(':scope > .uc__nom-projet'),
-    accueil: page.querySelector(':scope > .uc__accueil'),
+    accueil: page.querySelector(':scope > .uc__accueil:not(.uc__accueil--voyageurs)'),
+    voyageurs: page.querySelector(':scope > .uc__accueil--voyageurs'),
     tete: page.querySelector(':scope > .uc__tete'),
     chiffres: page.querySelector(':scope > .uc__chiffres'),
     charge: page.querySelector(':scope > .uc__charge'),
@@ -21043,7 +21045,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const col8 = (W - 48 - 7 * 24) / 8, ecran = 4 * col8 + 3 * 24;
     const largeur = Math.round(ecran / 0.8), x0 = Math.round(((W - ecran) / 2 - reserve) / 0.8);
     const pas = H + 96;
-    const ordre = [c.nom, c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
+    const ordre = [c.nom, c.accueil, c.voyageurs, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
     ordre.forEach((el, k) => poser(el, x0, haut + k * pas, largeur, H));
     // Le titre du projet occupe toute la largeur de l'écran : il est centré, comme une ouverture.
     if (c.nom) poser(c.nom, -Math.round(reserve / 0.8), haut, Math.round(W / 0.8), H);
