@@ -11618,6 +11618,16 @@
   @media (min-width: 1024px) {
     html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc.doc.doc:not(.doc--edito) .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__intro.uc__intro.uc__intro.uc__intro { display: none !important; }
   }
+  /* GVQ : l'ouverture — le nom du projet, seul au centre de l'écran ; puis l'interface sur fond noir. */
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__nom-projet.uc__nom-projet { display: flex !important; align-items: center; justify-content: center; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; font: 500 136px/1 "Geist", "Helvetica Neue", Arial, sans-serif !important; letter-spacing: -.05em !important; color: #1C1917 !important; text-align: center; white-space: nowrap; }
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil { display: flex !important; align-items: center; justify-content: center; background: #000000 !important; border-radius: 0 !important; }
+  html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil > img { width: 64% !important; height: auto !important; object-fit: contain !important; }
+  @media (min-width: 1024px) {
+    html body .stage #doc-gvq.doc .doc__page.doc__page > svg.uc__fil.uc__fil { display: none !important; }   /* une seule colonne : plus besoin du fil */
+    html body .stage #doc-gvq.doc .doc__page.doc__page > .uc__etape-num:first-of-type { visibility: hidden !important; }
+  }
+  #doc-gvq .uc__nom-projet { margin: 48px 0; font: 500 56px/1 "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.04em; text-align: center; color: #1C1917; }
+  @media (max-width: 1023px) { #doc-gvq .uc__accueil { background: #000000; padding: 48px 24px; } #doc-gvq .uc__accueil img { width: 100%; } }
 </style>
 </head>
 <body>
@@ -12612,7 +12622,8 @@
             </dl>
           </div>
         </div>
-        <figure class="uc__bloc uc__accueil"><img src="gvq-accueil-1469.webp" alt="Page d’accueil d’Avenue pour l’International Palliative Care Congress, du 3 au 5 juillet 2024 : une photo sombre de deux personnes enlacées, et en bas les champs lieu, dates et voyageurs." width="1469" height="878" loading="lazy" draggable="false"></figure>
+        <h2 class="uc__nom-projet">Avenue Booking</h2>
+        <figure class="uc__bloc uc__accueil"><img src="gvq-vignette-2000.webp" alt="Page d’accueil d’Avenue pour l’International Palliative Care Congress, du 3 au 5 juillet 2024 : une photo sombre de deux personnes enlacées, et en bas les champs lieu, dates et voyageurs." width="1469" height="878" loading="lazy" draggable="false"></figure>
         <header class="uc__tete">
           <p class="uc__surtitre">Groupe Voyage Québec</p>
           <h1 class="uc__titre" id="doc-gvq-titre">Comment vendre un produit qui n’existe pas encore&nbsp;?</h1>
@@ -21012,6 +21023,7 @@ moteurParcours(document.getElementById('doc-roche'), {
 moteurParcours(document.getElementById('doc-gvq'), {
   cartes: (page) => ({
     intro: page.querySelector(':scope > .uc__intro'),
+    nom: page.querySelector(':scope > .uc__nom-projet'),
     accueil: page.querySelector(':scope > .uc__accueil'),
     tete: page.querySelector(':scope > .uc__tete'),
     chiffres: page.querySelector(':scope > .uc__chiffres'),
@@ -21029,8 +21041,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const col = L(1), reserve = 24 + 3 * (col + 24);
     const largeur = Math.round((W - reserve - 24) / 0.8);   // le rail est réduit à 80 %
     const pas = H + 96;
-    const ordre = [c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
+    const ordre = [c.nom, c.accueil, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
     ordre.forEach((el, k) => poser(el, 0, haut + k * pas, largeur, H));
+    // Le titre du projet occupe toute la largeur de l'écran : il est centré, comme une ouverture.
+    if (c.nom) poser(c.nom, -Math.round(reserve / 0.8), haut, Math.round(W / 0.8), H);
     return {
       points: [{ x: 0, y: 0 }, { x: 0, y: Math.max(1, (ordre.length - 1) * pas) }],
       coins: [],
