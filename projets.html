@@ -793,25 +793,10 @@
     remplirIntro(p);
     sortieDe(FICHE); sortieDe(PIED);
     if (p.id) {
-      // 1. Les autres dossiers viennent se ranger derrière celui qu'on a cliqué.
-      // 2. Puis toute la pile disparaît en fondu, et l'étude s'ouvre.
-      const tCible = dossiers[i].style.transform;
-      dossiers.forEach((d, j) => {
-        d.style.zIndex = String(j === i ? 60 : 40 - Math.abs(j - i));
-        if (j !== i) d.animate([{ transform: d.style.transform }, { transform: tCible + ' translate3d(0, ' + (Math.abs(j - i) * -6) + 'px, 0) scale(' + (1 - Math.abs(j - i) * .03).toFixed(3) + ')' }],
-          { duration: duree(520), delay: duree(Math.abs(j - i) * 40), easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' });
-      });
-      const range = duree(520 + 40 * (N - 1));
-      setTimeout(() => {
-        if (!enIntro) return;
-        dossiers.forEach((d) => d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: duree(420), easing: 'ease', fill: 'forwards' }));
-      }, range);
+      // L'étude s'ouvre tout de suite (plus d'animation de rangement des vignettes).
       lecture = true;
-      setTimeout(() => {
-        if (!enIntro) return;
-        if (EMBED && parent !== window) { parent.postMessage({ type: 'projets-entree-droite', id: p.id }, '*'); ouvrir(p); }
-        else location.href = lien(p);
-      }, calme ? 0 : range + duree(400));
+      if (EMBED && parent !== window) { parent.postMessage({ type: 'projets-entree-droite', id: p.id }, '*'); ouvrir(p); }
+      else location.href = lien(p);
       return;
     }
     // Les autres dossiers s'effacent ; celui-ci recule très vite au loin.
