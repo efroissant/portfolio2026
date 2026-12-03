@@ -11648,7 +11648,7 @@
     html body .stage.bio-ouverte .bio2 .bio2__scene { flex: 0 0 auto; min-height: calc(50vh + var(--hh, 600px)); }
     html body .stage.bio-ouverte .bio2 .bio2__scene > .bio2__haut { position: sticky; top: 0; z-index: 1; }
     html body .stage.bio-ouverte .bio2 .bio2__photo { flex: 0 0 auto; position: relative; z-index: 2; margin-top: calc(50vh - var(--hh, 600px)); min-height: 100vh; align-content: start; box-sizing: border-box; padding-bottom: 24px; pointer-events: none; }   /* la photo peut monter jusqu'en haut */
-    html body .stage.bio-ouverte .bio2 .bio2__photo img { grid-column: 3 / 11; display: block; width: 100%; height: auto; }
+    html body .stage.bio-ouverte .bio2 .bio2__photo img { grid-column: 5 / 13; position: relative; left: var(--m); display: block; width: 100%; height: auto; }   /* collée au bord droit de l'écran */
   }
   /* Pendant le passage accueil ↔ bio, les projets restent à l'écran. */
   @media (min-width: 1024px) {
