@@ -11671,6 +11671,20 @@
 
   /* Bio : 64 px, sur toute la largeur. */
   @media (min-width: 1024px) { html body .stage.bio-ouverte .bio2 .bio2__phrase.bio2__phrase { grid-column: 1 / -1; font-size: 64px; line-height: 72px; font-weight: 500; letter-spacing: -.04em; } }
+
+  /* En haut à gauche : « Manu » à la place de ma photo (elle ramène à l'accueil). */
+  .lien-manu { display: none; }
+  @media (min-width: 1024px) {
+    html body .stage img.avatar-accueil.avatar-accueil.avatar-accueil { display: none !important; }
+    html body .stage:is([data-state="lock"], [data-state="desktop"]):not(.a-un-doc):not(.carrousel-intro) .lien-manu {
+      display: block; position: absolute; left: 24px; top: 12px; z-index: 45;
+      font: 500 14px/20px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; text-decoration: none; cursor: pointer;
+    }
+    html body .stage .lien-manu:hover { color: #666666; }
+    html body:has(#page-projets:not([hidden])) .stage .lien-manu { position: fixed; z-index: 36; }
+    html body .stage.pied-visible .lien-manu { translate: 0 calc(var(--pied, 0) * -100vh); }
+  }
+  @media (min-width: 1800px) { html body .stage .lien-manu { font-size: 18px !important; line-height: 24px !important; top: 10px !important; } }
 </style>
 </head>
 <body>
@@ -12172,6 +12186,7 @@
     <div class="apercu" aria-hidden="true"></div>
   </section>
   <!-- Accueil : mon portrait sous « Manu », au-dessus des dossiers. -->
+  <a class="lien-manu" href="./" aria-label="Manu, accueil">Manu</a>
   <img class="avatar-accueil" src="portrait-capuche-600.jpg" srcset="portrait-capuche-1163.jpg 2x" alt="Emmanuel de profil, en sweat à capuche bleu marine" width="600" height="1032" draggable="false">
   <a class="lien-home" href="./" aria-label="Retour à l’accueil">Home</a>
   <nav class="arbo arbo--trait" aria-label="Projets"><ul class="arbo__dossiers"></ul></nav>
@@ -21418,6 +21433,8 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const photo = document.querySelector('img.avatar-accueil');
   if (photo) photo.addEventListener('click', () => { if (matchMedia('(min-width: 1024px)').matches) nav.querySelector('.nav-index__logo').click(); });
   if (home) home.addEventListener('click', (e) => { e.preventDefault(); nav.querySelector('.nav-index__logo').click(); });
+  const manu = document.querySelector('.lien-manu');
+  if (manu) manu.addEventListener('click', (e) => { e.preventDefault(); nav.querySelector('.nav-index__logo').click(); });
   // « Manu » : l'accueil comme à l'arrivée, premier dossier et photo.
   nav.querySelector('.nav-index__logo').addEventListener('click', () => {
     setTimeout(() => { const f = cadre(); if (f) f.contentWindow.postMessage({ type: 'projets-debut' }, '*'); }, 60);
