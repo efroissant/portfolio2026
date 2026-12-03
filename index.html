@@ -11657,6 +11657,11 @@
 
   /* Les photos n'ont plus de coins arrondis (images, vidéos, et les cadres qui les découpent). */
   html:root body :is(img, video, canvas, picture, .lecteur__pochette, .shelf__art, .carte__image, .dossier__carte, .about__photo, .uc__photo, .uc__contexte-visuel, .uc__edito-hero, .visionneuse__img, .stage__bg, .ctxwall__pastille):not(#_):not(#_):not(#_):not(#_) { border-radius: 0 !important; }
+
+  /* Bio : le texte commence en gris et passe au noir, mot à mot, au fil du défilement
+     (la dernière phrase reste grise). */
+  .bio2__phrase .bio-mot:not(.bio-gris) { color: #8A8784; transition: color .3s ease; }
+  .bio2__phrase .bio-mot.est-lu:not(.bio-gris) { color: #000000; }
 </style>
 </head>
 <body>
@@ -21636,6 +21641,23 @@ moteurParcours(document.getElementById('doc-gvq'), {
   let tempo = 0;
   addEventListener('resize', () => { clearTimeout(tempo); tempo = setTimeout(() => { if (stage.classList.contains('profil-mobile')) decouper(); }, 150); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (ouverte) entrer(); });
+})();
+(function bioLecture() {
+  // Les mots noircissent pendant que le texte reste en place, avant que la photo l'emporte.
+  const bio = document.getElementById('bio2'), ph = document.querySelector('.bio2__phrase p');
+  if (!bio || !ph) return;
+  let raf = 0;
+  function maj() {
+    raf = 0;
+    const mots = [...ph.querySelectorAll('.bio-mot:not(.bio-gris)')];
+    const p = Math.max(0, Math.min(1, bio.scrollTop / (bio.clientHeight * 0.45 || 1)));
+    const n = Math.round(p * mots.length);
+    mots.forEach((m, i) => m.classList.toggle('est-lu', i < n));
+  }
+  const demander = () => { if (!raf) raf = requestAnimationFrame(maj); };
+  bio.addEventListener('scroll', demander, { passive: true });
+  new MutationObserver(demander).observe(ph, { childList: true });
+  demander();
 })();
 (function bioLignes() {
   const ph = document.querySelector('.bio2__phrase p');
