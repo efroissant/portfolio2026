@@ -11105,7 +11105,7 @@
     .bio2__grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); padding: 0 var(--m); box-sizing: border-box; }
     /* Haut : la phrase part sous la photo (une colonne de haut + 16 px de marge haute + 64 px d'air). */
     .bio2__haut { flex: 0 0 auto; padding-top: calc(16px + max(94px, var(--c)) + clamp(32px, 6vh, 64px)); align-items: start; align-content: start; }
-    .bio2__phrase { grid-column: 1 / 10; margin: 0; font: 400 var(--fs)/1.1 "Geist", Arial, sans-serif; letter-spacing: -.02em; color: #000; }
+    .bio2__phrase { grid-column: 1 / -1; margin: 0; font: 400 var(--fs)/1.1 "Geist", Arial, sans-serif; letter-spacing: -.02em; color: #000; }
     /* La colonne de droite commence au haut des majuscules de la phrase. */
     .bio2__phrase p { margin: 0; }
     .bio2__phrase p + p { margin-top: .5em; }
@@ -11668,6 +11668,9 @@
 
   /* Bio : le texte en majuscules. */
   html body .bio2 .bio2__phrase, html body .bio-mob__phrase { text-transform: uppercase; }
+
+  /* Bio : 64 px, sur toute la largeur. */
+  @media (min-width: 1024px) { html body .stage.bio-ouverte .bio2 .bio2__phrase.bio2__phrase { grid-column: 1 / -1; font-size: 64px; line-height: 72px; } }
 </style>
 </head>
 <body>
