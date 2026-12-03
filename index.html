@@ -21744,6 +21744,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (Date.now() - versBio < 900) { e.preventDefault(); e.stopPropagation(); return; }
     if (p > 0.001 || cible > 0) { e.preventDefault(); e.stopPropagation(); molette(dy); return; }
     if (dy > 0 && accueilVersBio(dy)) { e.preventDefault(); e.stopPropagation(); return; }
+    if (bioVersAccueil(dy)) { e.preventDefault(); e.stopPropagation(); return; }
     if (dy > 0 && auBout()) { e.preventDefault(); e.stopPropagation(); molette(dy); }
   }, { capture: true, passive: false });
   // L'accueil : en descendant, on arrive sur la bio (plus de pied de page ici).
@@ -21758,6 +21759,23 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (cumul > 40) {
       cumul = 0; versBio = Date.now();
       const l = document.querySelector('.nav-index [data-nav="bio"]');
+      if (l) l.click();
+    }
+    return true;
+  }
+  // Et l'inverse : en haut de la bio, remonter ramène à l'accueil. Seulement si le geste
+  // a commencé en haut (l'élan d'un défilement vers le haut s'arrête sur la bio).
+  let dernierT = 0, hautAuDebut = false, cumulH = 0;
+  function bioVersAccueil(dy) {
+    const b = document.getElementById('bio2');
+    const now = Date.now();
+    if (now - dernierT > 250) { hautAuDebut = !!b && b.scrollTop <= 0; cumulH = 0; }
+    dernierT = now;
+    if (dy >= 0 || !b || !hautAuDebut || /^#case\//.test(location.hash) || !stage.classList.contains('bio-ouverte') || b.scrollTop > 0) return false;
+    cumulH -= dy;
+    if (cumulH > 40) {
+      cumulH = 0; hautAuDebut = false; versBio = now;
+      const l = document.querySelector('.nav-index__logo');
       if (l) l.click();
     }
     return true;
