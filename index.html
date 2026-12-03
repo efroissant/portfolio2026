@@ -21750,7 +21750,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (document.querySelector('.nav-index.est-ouvert')) return;
     const dy = e.deltaY * unite(e);
     // Juste après l'arrivée sur la bio : la fin du geste ne fait pas défiler la page.
-    if (Date.now() - versBio < 900) { e.preventDefault(); e.stopPropagation(); return; }
+    if (Date.now() - versBio < 1300) { e.preventDefault(); e.stopPropagation(); return; }
     if (p > 0.001 || cible > 0) { e.preventDefault(); e.stopPropagation(); molette(dy); return; }
     if (dy > 0 && accueilVersBio(dy)) { e.preventDefault(); e.stopPropagation(); return; }
     if (bioVersAccueil(dy)) { e.preventDefault(); e.stopPropagation(); return; }
@@ -21783,7 +21783,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function glisser(retour, fini) {
     const cad = document.querySelector('.carrousel-projets'), b = document.getElementById('bio2');
     if (calme || !cad || !b) { fini(); return; }
-    const o = { duration: 900, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' };
+    const o = { duration: 1200, easing: 'cubic-bezier(.83, 0, .17, 1)', fill: 'forwards' };   // départ et arrivée en douceur
     const haut = [{ transform: 'none' }, { transform: 'translateY(-100vh)' }];
     const bas = [{ transform: 'translateY(100vh)' }, { transform: 'none' }];
     const a1 = cad.animate(retour ? [...haut].reverse() : haut, o);
@@ -21813,7 +21813,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   addEventListener('message', (e) => {
     const d = e.data;
     if (!d || d.type !== 'projets-molette' || !grand()) return;
-    if (Date.now() - versBio < 900) return;
+    if (Date.now() - versBio < 1300) return;
     if (d.dy > 0 && cible === 0 && accueilVersBio(d.dy)) return;
     if (d.dy < 0 ? cible > 0 : true) molette(d.dy);
   });

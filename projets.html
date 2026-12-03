@@ -374,6 +374,9 @@
 
   /* Les photos n'ont plus de coins arrondis. */
   html:root body :is(img, video, .vignette, .vignette__image):not(#_):not(#_):not(#_):not(#_) { border-radius: 0 !important; }
+
+  /* Accueil : plus de bloc d'info sous la vignette survolée. */
+  html.statique.statique body .fiche.fiche { display: none !important; }
 </style>
 </head>
 <body>
