@@ -11662,6 +11662,9 @@
      (la dernière phrase reste grise). */
   .bio2__phrase .bio-mot:not(.bio-gris) { color: #8A8784; transition: color .3s ease; }
   .bio2__phrase .bio-mot.est-lu:not(.bio-gris) { color: #000000; }
+
+  /* Bio (grand écran) : plus de colonne de droite. */
+  @media (min-width: 1024px) { html body .stage.bio-ouverte .bio2 .bio2__cote.bio2__cote { display: none !important; } }
 </style>
 </head>
 <body>
@@ -12047,7 +12050,8 @@
   <section class="bio2" id="bio2" aria-label="Bio">
     <div class="bio2__scene">
     <div class="bio2__grille bio2__haut">
-      <div class="bio2__phrase"><p>Quand j’entends «&nbsp;C’est intuitif&nbsp;», je me demande souvent&nbsp;: «&nbsp;Mais intuitif pour qui&nbsp;?&nbsp;» Les personnes qui utilisent une interface n’ont pas toutes les mêmes habitudes ni la même façon de traiter l’information. C’est pourquoi je m’efforce de concevoir des interfaces où chaque personne peut trouver ce qu’elle cherche. <span class="bio2__second">Ma formation en psychologie m’aide à remettre en question mes propres réflexes et à mieux écouter les personnes pour qui je conçois.</span></p></div>
+      <!-- Ancienne bio (gardée) : <p>Quand j’entends «&nbsp;C’est intuitif&nbsp;», je me demande souvent&nbsp;: «&nbsp;Mais intuitif pour qui&nbsp;?&nbsp;» Les personnes qui utilisent une interface n’ont pas toutes les mêmes habitudes ni la même façon de traiter l’information. C’est pourquoi je m’efforce de concevoir des interfaces où chaque personne peut trouver ce qu’elle cherche. <span class="bio2__second">Ma formation en psychologie m’aide à remettre en question mes propres réflexes et à mieux écouter les personnes pour qui je conçois.</span></p> -->
+      <div class="bio2__phrase"><p>Je m’appelle Emmanuel. Je suis designer UX/UI à Montréal et j’étudie la psychologie. J’aime les interfaces où les gens disent tout haut «&nbsp;Je sais pas où cliquer&nbsp;». <span class="bio2__second">En général, c’est là que mon travail devient intéressant.</span></p></div>
       <div class="bio2__cote">
         <div class="bio2__bloc"><p class="bio2__etiquette">Services</p><p>— Design UX/UI<br>— Audit et analyse heuristique<br>— Illustration<br>— Animation</p></div>
         <div class="bio2__bloc"><p class="bio2__etiquette">Hors écran</p><p>— Friperies et trouvailles vintage<br>— City pop japonaise des années 80<br>— Dessin et animation<br>— Généalogie et secrets de famille</p></div>
@@ -21693,7 +21697,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   }
   function entrer() {
     decouper();
-    if (calme()) return;
+    if (calme() || stage.classList.contains('passage-bio')) return;   // arrivée au défilement : pas d'animation à part
     lignes.forEach((l, k) => l.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }],
       { duration: 800, delay: 120 + k * 60, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'both' }));
   }
@@ -21732,9 +21736,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (!dy) return;
     sens = Math.sign(dy);
     aller(cible + dy / (innerHeight * 0.9));
-    clearTimeout(fin);
-    // À la fin du geste : on se cale sur la page entière ou on revient.
-    fin = setTimeout(() => aller(sens > 0 ? (cible > 0.15 ? 1 : 0) : (cible < 0.85 ? 0 : 1)), 160);
+    // Pas de calage : le pied de page suit la molette, comme le reste d'une longue page.
   }
   // Le bout de la page en cours.
   function auBout() {
@@ -21771,72 +21773,81 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (!grand() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     if (document.querySelector('.nav-index.est-ouvert')) return;
     const dy = e.deltaY * unite(e);
-    // Juste après l'arrivée sur la bio : la fin du geste ne fait pas défiler la page.
-    if (Date.now() - versBio < 1300) { e.preventDefault(); e.stopPropagation(); return; }
     if (p > 0.001 || cible > 0) { e.preventDefault(); e.stopPropagation(); molette(dy); return; }
-    if (dy > 0 && accueilVersBio(dy)) { e.preventDefault(); e.stopPropagation(); return; }
-    if (bioVersAccueil(dy)) { e.preventDefault(); e.stopPropagation(); return; }
+    if (passage(dy)) { e.preventDefault(); e.stopPropagation(); return; }
     if (dy > 0 && auBout()) { e.preventDefault(); e.stopPropagation(); molette(dy); }
   }, { capture: true, passive: false });
-  // L'accueil : en descendant, on arrive sur la bio (plus de pied de page ici).
-  let versBio = 0, cumul = 0, cumulT = 0;
+  // L'accueil et la bio forment une seule longue page : la molette fait monter les projets
+  // et arriver la bio du bas, au même rythme que le défilement (pas de glissement automatique).
+  // x : 0 = l'accueil, 1 = la bio en place ; ensuite la bio défile normalement.
+  let x = 0, cx = 0, rafX = 0, pilote = false;
+  const bioEl = () => document.getElementById('bio2');
+  const cadre = () => document.querySelector('.carrousel-projets');
   function estAccueil() {
     return !location.hash && !stage.classList.contains('bio-ouverte') && !stage.classList.contains('a-un-doc');
   }
-  function accueilVersBio(dy) {
-    if (!estAccueil()) return false;
-    if (Date.now() - cumulT > 300) cumul = 0;
-    cumul += dy; cumulT = Date.now();
-    if (cumul > 40) {
-      cumul = 0; versBio = Date.now();
-      const l = document.querySelector('.nav-index [data-nav="bio"]');
-      if (!l) return true;
-      stage.classList.add('passage-bio');
-      l.click();
-      glisser(false, () => stage.classList.remove('passage-bio'));
+  function poserX(v) {
+    x = v;
+    const c = cadre(), b = bioEl();
+    const en = v > 0 && v < 1;
+    if (c) c.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
+    if (b) b.style.transform = en ? 'translateY(' + ((1 - v) * 100).toFixed(3) + 'vh)' : '';
+    if (v >= 1) stage.classList.remove('passage-bio');
+    if (v <= 0 && cx <= 0 && stage.classList.contains('bio-ouverte')) {
+      // Revenu tout en haut : c'est l'accueil.
+      pilote = true;
+      const l = document.querySelector('.nav-index__logo');
+      if (l) l.click(); else stage.classList.remove('bio-ouverte');
+      stage.classList.remove('passage-bio');
+      pilote = false;
     }
-    return true;
   }
+  function boucleX() {
+    const v = Math.abs(cx - x) < 0.0005 ? cx : x + (cx - x) * 0.2;
+    poserX(v);
+    rafX = v === cx ? 0 : requestAnimationFrame(boucleX);
+  }
+  function versX(v) {
+    cx = Math.max(0, Math.min(1, v));
+    if (cx > 0 && !stage.classList.contains('bio-ouverte')) {
+      // On quitte l'accueil : la bio s'ouvre, encore sous l'écran.
+      stage.classList.add('passage-bio');
+      pilote = true;
+      const l = document.querySelector('.nav-index [data-nav="bio"]');
+      if (l) l.click();
+      pilote = false;
+      const b = bioEl(); if (b) { b.scrollTop = 0; b.style.transform = 'translateY(100vh)'; }
+    }
+    if (cx < 1) stage.classList.add('passage-bio');
+    if (calme) { poserX(cx); return; }
+    if (!rafX) rafX = requestAnimationFrame(boucleX);
+  }
+  // Renvoie vrai si la molette sert au passage accueil ↔ bio.
+  function passage(dy) {
+    if (cx > 0 && cx < 1) { versX(cx + dy / innerHeight); return true; }
+    if (dy > 0 && estAccueil()) { versX(dy / innerHeight); return true; }
+    const b = bioEl();
+    if (dy < 0 && b && b.scrollTop <= 0 && stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) { cx = Math.max(cx, 1); x = Math.max(x, 1); versX(1 + dy / innerHeight); return true; }
+    return false;
+  }
+  // La bio ouverte ou fermée autrement (menu, liens) : on se met d'accord.
+  new MutationObserver(() => {
+    if (pilote) return;
+    const o = stage.classList.contains('bio-ouverte');
+    cancelAnimationFrame(rafX); rafX = 0;
+    cx = x = o ? 1 : 0;
+    stage.classList.remove('passage-bio');
+    const c = cadre(), b = bioEl();
+    if (c) c.style.transform = ''; if (b) b.style.transform = '';
+  }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   // La hauteur du texte de la bio, pour savoir quand la photo l'emporte.
   const hautBio = document.querySelector('#bio2 .bio2__haut');
-  if (hautBio && 'ResizeObserver' in window) new ResizeObserver(() => { if (hautBio.offsetHeight) document.getElementById('bio2').style.setProperty('--hh', hautBio.offsetHeight + 'px'); }).observe(hautBio);
-  // Le passage entre l'accueil et la bio : les projets montent et la bio arrive du bas
-  // (retour : l'inverse). Pendant ce temps, les deux pages sont à l'écran.
-  function glisser(retour, fini) {
-    const cad = document.querySelector('.carrousel-projets'), b = document.getElementById('bio2');
-    if (calme || !cad || !b) { fini(); return; }
-    const o = { duration: 1200, easing: 'cubic-bezier(.83, 0, .17, 1)', fill: 'forwards' };   // départ et arrivée en douceur
-    const haut = [{ transform: 'none' }, { transform: 'translateY(-100vh)' }];
-    const bas = [{ transform: 'translateY(100vh)' }, { transform: 'none' }];
-    const a1 = cad.animate(retour ? [...haut].reverse() : haut, o);
-    const a2 = b.animate(retour ? [...bas].reverse() : bas, o);
-    a2.finished.then(() => { fini(); a1.cancel(); a2.cancel(); }, () => {});
-  }
-  // Et l'inverse : en haut de la bio, remonter ramène à l'accueil. Seulement si le geste
-  // a commencé en haut (l'élan d'un défilement vers le haut s'arrête sur la bio).
-  let dernierT = 0, hautAuDebut = false, cumulH = 0;
-  function bioVersAccueil(dy) {
-    const b = document.getElementById('bio2');
-    const now = Date.now();
-    if (now - dernierT > 250) { hautAuDebut = !!b && b.scrollTop <= 0; cumulH = 0; }
-    dernierT = now;
-    if (dy >= 0 || !b || !hautAuDebut || /^#case\//.test(location.hash) || !stage.classList.contains('bio-ouverte') || b.scrollTop > 0) return false;
-    cumulH -= dy;
-    if (cumulH > 40) {
-      cumulH = 0; hautAuDebut = false; versBio = now;
-      const l = document.querySelector('.nav-index__logo');
-      if (!l) return true;
-      stage.classList.add('passage-bio');
-      glisser(true, () => { l.click(); stage.classList.remove('passage-bio'); });
-    }
-    return true;
-  }
+  if (hautBio && 'ResizeObserver' in window) new ResizeObserver(() => { if (hautBio.offsetHeight) bioEl().style.setProperty('--hh', hautBio.offsetHeight + 'px'); }).observe(hautBio);
   // L'accueil : la page des dossiers nous passe sa molette.
   addEventListener('message', (e) => {
     const d = e.data;
     if (!d || d.type !== 'projets-molette' || !grand()) return;
-    if (Date.now() - versBio < 1300) return;
-    if (d.dy > 0 && cible === 0 && accueilVersBio(d.dy)) return;
+    if (cible === 0 && passage(d.dy)) return;
     if (d.dy < 0 ? cible > 0 : true) molette(d.dy);
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && p > 0) fermer(); });
