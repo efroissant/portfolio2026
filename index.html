@@ -21780,7 +21780,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   // L'accueil et la bio forment une seule longue page : la molette fait monter les projets
   // et arriver la bio du bas, au même rythme que le défilement (pas de glissement automatique).
   // x : 0 = l'accueil, 1 = la bio en place ; ensuite la bio défile normalement.
-  let x = 0, cx = 0, rafX = 0, pilote = false;
+  let x = 0, cx = 0, rafX = 0, attendu = null, bioEtat = stage.classList.contains('bio-ouverte');
   const bioEl = () => document.getElementById('bio2');
   const cadre = () => document.querySelector('.carrousel-projets');
   function estAccueil() {
@@ -21795,11 +21795,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (v >= 1) stage.classList.remove('passage-bio');
     if (v <= 0 && cx <= 0 && stage.classList.contains('bio-ouverte')) {
       // Revenu tout en haut : c'est l'accueil.
-      pilote = true;
+      attendu = false;
       const l = document.querySelector('.nav-index__logo');
       if (l) l.click(); else stage.classList.remove('bio-ouverte');
       stage.classList.remove('passage-bio');
-      pilote = false;
     }
   }
   function boucleX() {
@@ -21812,10 +21811,9 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (cx > 0 && !stage.classList.contains('bio-ouverte')) {
       // On quitte l'accueil : la bio s'ouvre, encore sous l'écran.
       stage.classList.add('passage-bio');
-      pilote = true;
+      attendu = true;
       const l = document.querySelector('.nav-index [data-nav="bio"]');
       if (l) l.click();
-      pilote = false;
       const b = bioEl(); if (b) { b.scrollTop = 0; b.style.transform = 'translateY(100vh)'; }
     }
     if (cx < 1) stage.classList.add('passage-bio');
@@ -21825,15 +21823,20 @@ moteurParcours(document.getElementById('doc-gvq'), {
   // Renvoie vrai si la molette sert au passage accueil ↔ bio.
   function passage(dy) {
     if (cx > 0 && cx < 1) { versX(cx + dy / innerHeight); return true; }
+    if (cx <= 0 && stage.classList.contains('passage-bio')) { if (dy > 0) versX(dy / innerHeight); return true; }   // on revient à l'accueil
     if (dy > 0 && estAccueil()) { versX(dy / innerHeight); return true; }
     const b = bioEl();
-    if (dy < 0 && b && b.scrollTop <= 0 && stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) { cx = Math.max(cx, 1); x = Math.max(x, 1); versX(1 + dy / innerHeight); return true; }
+    if (dy < 0 && b && cx >= 1 && b.scrollTop <= 0 && stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) { cx = Math.max(cx, 1); x = Math.max(x, 1); versX(1 + dy / innerHeight); return true; }
     return false;
   }
   // La bio ouverte ou fermée autrement (menu, liens) : on se met d'accord.
   new MutationObserver(() => {
-    if (pilote) return;
+    // Seulement quand la bio s'ouvre ou se ferme, et pas par le défilement lui-même.
     const o = stage.classList.contains('bio-ouverte');
+    if (o === bioEtat) return;
+    bioEtat = o;
+    if (attendu === o) { attendu = null; return; }
+    attendu = null;
     cancelAnimationFrame(rafX); rafX = 0;
     cx = x = o ? 1 : 0;
     stage.classList.remove('passage-bio');
