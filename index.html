@@ -11685,6 +11685,36 @@
     html body .stage.pied-visible .lien-manu { translate: 0 calc(var(--pied, 0) * -100vh); }
   }
   @media (min-width: 1800px) { html body .stage .lien-manu { font-size: 18px !important; line-height: 24px !important; top: 10px !important; } }
+
+  /* ===== Accueil v2 (grand écran) ===== */
+  .accueil-v2 { display: none; }
+  @media (min-width: 1024px) {
+    html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2 { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
+    html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2,
+    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 { display: none !important; }
+    html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
+    .accueil-v2 > * { pointer-events: auto; }
+    .accueil-v2__bonjour { position: absolute; left: 24px; top: 24px; display: flex; align-items: center; gap: 16px; }
+    .accueil-v2__photo { width: 64px; height: 64px; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
+    .accueil-v2__bonjour p { margin: 0; display: flex; flex-direction: column; }
+    .accueil-v2__gris { color: #8A8784; font-weight: 400; }
+    .accueil-v2__boutons { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; gap: 8px; }
+    .accueil-v2__rond { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .08); cursor: pointer; transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s; }
+    .accueil-v2__rond--large { width: 72px; }
+    .accueil-v2__rond:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .1); }
+    .accueil-v2__rond:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
+    .accueil-v2__rond .off { display: none; }
+    .accueil-v2__rond[aria-pressed="true"] .on { display: none; }
+    .accueil-v2__rond[aria-pressed="true"] .off { display: inline; }
+    .accueil-v2__chiffres { position: absolute; right: 24px; bottom: 64px; width: 312px; margin: 0; display: grid; gap: 16px; }
+    .accueil-v2__chiffres div { display: flex; justify-content: space-between; gap: 24px; }
+    .accueil-v2__chiffres dt { color: #8A8784; font-weight: 400; }
+    .accueil-v2__chiffres dd { margin: 0; }
+    /* Sur l'accueil, le bonjour remplace « Manu ». */
+    html body .stage:not(.bio-ouverte):not(.a-un-doc) .lien-manu.lien-manu { display: none !important; }
+    html body:has(#page-projets:not([hidden])) .stage .lien-manu.lien-manu { display: block !important; }
+    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -12187,6 +12217,24 @@
   </section>
   <!-- Accueil : mon portrait sous « Manu », au-dessus des dossiers. -->
   <a class="lien-manu" href="./" aria-label="Manu, accueil">Manu</a>
+  <!-- Accueil (grand écran) : bonjour en haut à gauche, boutons ronds au centre, chiffres en bas à droite. -->
+  <div class="accueil-v2" aria-label="Accueil">
+    <div class="accueil-v2__bonjour">
+      <img class="accueil-v2__photo" src="portrait-capuche-600.jpg" alt="" width="64" height="64" draggable="false">
+      <p><span>Bonjour, je m’appelle Manu.</span><span class="accueil-v2__gris">Je conçois des interfaces.</span></p>
+    </div>
+    <div class="accueil-v2__boutons">
+      <button type="button" class="accueil-v2__rond" data-v2="accueil" aria-label="Accueil"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.2 8 2.5l5.5 4.7V13.5H9.8V10H6.2v3.5H2.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="accueil-v2__rond" data-v2="son" aria-label="Couper le son" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path class="on" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="off" d="m10.5 6 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+      <button type="button" class="accueil-v2__rond accueil-v2__rond--large" data-v2="menu" aria-label="Menu"><svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 5.5h20M2 10.5h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <dl class="accueil-v2__chiffres">
+      <div><dt>Études de cas</dt><dd>03</dd></div>
+      <div><dt>Projets</dt><dd>04</dd></div>
+      <div><dt>Avenue Booking, conçu seul</dt><dd>8 mois</dd></div>
+      <div><dt>Basé à</dt><dd>Montréal</dd></div>
+    </dl>
+  </div>
   <img class="avatar-accueil" src="portrait-capuche-600.jpg" srcset="portrait-capuche-1163.jpg 2x" alt="Emmanuel de profil, en sweat à capuche bleu marine" width="600" height="1032" draggable="false">
   <a class="lien-home" href="./" aria-label="Retour à l’accueil">Home</a>
   <nav class="arbo arbo--trait" aria-label="Projets"><ul class="arbo__dossiers"></ul></nav>
@@ -21433,6 +21481,19 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const photo = document.querySelector('img.avatar-accueil');
   if (photo) photo.addEventListener('click', () => { if (matchMedia('(min-width: 1024px)').matches) nav.querySelector('.nav-index__logo').click(); });
   if (home) home.addEventListener('click', (e) => { e.preventDefault(); nav.querySelector('.nav-index__logo').click(); });
+  // Accueil v2 : les boutons ronds du haut.
+  document.querySelectorAll('.accueil-v2 [data-v2]').forEach((bt) => bt.addEventListener('click', () => {
+    const t = bt.dataset.v2;
+    if (t === 'accueil') nav.querySelector('.nav-index__logo').click();
+    if (t === 'menu') { const m = nav.querySelector('.nav-index__bouton'); if (m) m.click(); }
+    if (t === 'son') {
+      const coupe = bt.getAttribute('aria-pressed') !== 'true';
+      bt.setAttribute('aria-pressed', coupe ? 'true' : 'false');
+      bt.setAttribute('aria-label', coupe ? 'Remettre le son' : 'Couper le son');
+      document.querySelectorAll('audio, video').forEach((m) => { m.muted = coupe; });
+      document.documentElement.classList.toggle('son-coupe', coupe);
+    }
+  }));
   const manu = document.querySelector('.lien-manu');
   if (manu) manu.addEventListener('click', (e) => { e.preventDefault(); nav.querySelector('.nav-index__logo').click(); });
   // « Manu » : l'accueil comme à l'arrivée, premier dossier et photo.
@@ -21818,6 +21879,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const c = cadre(), b = bioEl();
     const en = v > 0 && v < 1;
     if (c) c.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
+    const v2 = document.querySelector('.accueil-v2'); if (v2) v2.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
     if (b) b.style.transform = en ? 'translateY(' + ((1 - v) * 100).toFixed(3) + 'vh)' : '';
     if (v >= 1) stage.classList.remove('passage-bio');
     if (v <= 0 && cx <= 0 && stage.classList.contains('bio-ouverte')) {
@@ -21868,7 +21930,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     cx = x = o ? 1 : 0;
     stage.classList.remove('passage-bio');
     const c = cadre(), b = bioEl();
-    if (c) c.style.transform = ''; if (b) b.style.transform = '';
+    if (c) c.style.transform = ''; if (b) b.style.transform = ''; const v2 = document.querySelector('.accueil-v2'); if (v2) v2.style.transform = '';
   }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   // La hauteur du texte de la bio, pour savoir quand la photo l'emporte.
   const hautBio = document.querySelector('#bio2 .bio2__haut');
