@@ -11643,10 +11643,16 @@
   /* Bio (grand écran) : les deux blocs de texte restent en place pendant que ma photo
      monte du bas de l'écran ; quand elle les atteint, elle les emporte avec elle. */
   @media (min-width: 1024px) {
-    html body .stage.bio-ouverte .bio2 .bio2__scene { flex: 0 0 auto; min-height: 100%; }
-    html body .stage.bio-ouverte .bio2 .bio2__scene > .bio2__haut { position: sticky; top: 0; }
-    html body .stage.bio-ouverte .bio2 .bio2__photo { flex: 0 0 auto; margin-top: 64px; padding-bottom: 24px; }
-    html body .stage.bio-ouverte .bio2 .bio2__photo img { grid-column: 1 / -1; display: block; width: 100%; height: auto; }
+    /* Le texte reste en place ; la photo (8 colonnes sur 12, centrée) monte par-dessus,
+       et l'emporte quand son haut passe la moitié de l'écran. --hh : la hauteur du texte. */
+    html body .stage.bio-ouverte .bio2 .bio2__scene { flex: 0 0 auto; min-height: calc(50vh + var(--hh, 600px)); }
+    html body .stage.bio-ouverte .bio2 .bio2__scene > .bio2__haut { position: sticky; top: 0; z-index: 1; }
+    html body .stage.bio-ouverte .bio2 .bio2__photo { flex: 0 0 auto; position: relative; z-index: 2; margin-top: calc(50vh - var(--hh, 600px)); min-height: 100vh; align-content: start; box-sizing: border-box; padding-bottom: 24px; pointer-events: none; }   /* la photo peut monter jusqu'en haut */
+    html body .stage.bio-ouverte .bio2 .bio2__photo img { grid-column: 3 / 11; display: block; width: 100%; height: auto; }
+  }
+  /* Pendant le passage accueil ↔ bio, les projets restent à l'écran. */
+  @media (min-width: 1024px) {
+    html body .stage.stage.bio-ouverte.passage-bio .accueil-droite.accueil-droite { display: block !important; }
   }
 </style>
 </head>
@@ -21759,9 +21765,27 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (cumul > 40) {
       cumul = 0; versBio = Date.now();
       const l = document.querySelector('.nav-index [data-nav="bio"]');
-      if (l) l.click();
+      if (!l) return true;
+      stage.classList.add('passage-bio');
+      l.click();
+      glisser(false, () => stage.classList.remove('passage-bio'));
     }
     return true;
+  }
+  // La hauteur du texte de la bio, pour savoir quand la photo l'emporte.
+  const hautBio = document.querySelector('#bio2 .bio2__haut');
+  if (hautBio && 'ResizeObserver' in window) new ResizeObserver(() => { if (hautBio.offsetHeight) document.getElementById('bio2').style.setProperty('--hh', hautBio.offsetHeight + 'px'); }).observe(hautBio);
+  // Le passage entre l'accueil et la bio : les projets montent et la bio arrive du bas
+  // (retour : l'inverse). Pendant ce temps, les deux pages sont à l'écran.
+  function glisser(retour, fini) {
+    const cad = document.querySelector('.carrousel-projets'), b = document.getElementById('bio2');
+    if (calme || !cad || !b) { fini(); return; }
+    const o = { duration: 900, easing: 'cubic-bezier(.65, 0, .35, 1)', fill: 'forwards' };
+    const haut = [{ transform: 'none' }, { transform: 'translateY(-100vh)' }];
+    const bas = [{ transform: 'translateY(100vh)' }, { transform: 'none' }];
+    const a1 = cad.animate(retour ? [...haut].reverse() : haut, o);
+    const a2 = b.animate(retour ? [...bas].reverse() : bas, o);
+    a2.finished.then(() => { fini(); a1.cancel(); a2.cancel(); }, () => {});
   }
   // Et l'inverse : en haut de la bio, remonter ramène à l'accueil. Seulement si le geste
   // a commencé en haut (l'élan d'un défilement vers le haut s'arrête sur la bio).
@@ -21776,7 +21800,9 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (cumulH > 40) {
       cumulH = 0; hautAuDebut = false; versBio = now;
       const l = document.querySelector('.nav-index__logo');
-      if (l) l.click();
+      if (!l) return true;
+      stage.classList.add('passage-bio');
+      glisser(true, () => { l.click(); stage.classList.remove('passage-bio'); });
     }
     return true;
   }
