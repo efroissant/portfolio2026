@@ -11670,7 +11670,7 @@
   html body .bio2 .bio2__phrase, html body .bio-mob__phrase { text-transform: uppercase; }
 
   /* Bio : 64 px, sur toute la largeur. */
-  @media (min-width: 1024px) { html body .stage.bio-ouverte .bio2 .bio2__phrase.bio2__phrase { grid-column: 1 / -1; font-size: 64px; line-height: 72px; font-weight: 500; } }
+  @media (min-width: 1024px) { html body .stage.bio-ouverte .bio2 .bio2__phrase.bio2__phrase { grid-column: 1 / -1; font-size: 64px; line-height: 72px; font-weight: 500; letter-spacing: -.04em; } }
 </style>
 </head>
 <body>
@@ -21659,14 +21659,18 @@ moteurParcours(document.getElementById('doc-gvq'), {
   let raf = 0;
   function maj() {
     raf = 0;
-    const mots = [...ph.querySelectorAll('.bio-mot:not(.bio-gris)')];
-    const p = Math.max(0, Math.min(1, bio.scrollTop / (bio.clientHeight * 0.45 || 1)));
-    const n = Math.round(p * mots.length);
-    mots.forEach((m, i) => m.classList.toggle('est-lu', i < n));
+    // Un mot devient noir dès qu'il entre à l'écran (la bio arrive du bas).
+    const lim = innerHeight * 0.92;
+    ph.querySelectorAll('.bio-mot:not(.bio-gris)').forEach((m) => {
+      const t = m.getBoundingClientRect().top;
+      if (t < lim) m.classList.add('est-lu'); else m.classList.remove('est-lu');
+    });
   }
   const demander = () => { if (!raf) raf = requestAnimationFrame(maj); };
   bio.addEventListener('scroll', demander, { passive: true });
   new MutationObserver(demander).observe(ph, { childList: true });
+  new MutationObserver(demander).observe(bio, { attributes: true, attributeFilter: ['style'] });   // la bio qui glisse
+  new MutationObserver(demander).observe(document.getElementById('stage'), { attributes: true, attributeFilter: ['class'] });
   demander();
 })();
 (function bioLignes() {
