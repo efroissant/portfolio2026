@@ -11639,6 +11639,15 @@
     html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil.uc__accueil { padding: 80px !important; box-sizing: border-box !important; }
     html body .stage #doc-gvq.doc .doc__page.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc.uc > .uc__accueil.uc__accueil.uc__accueil.uc__accueil > img { width: 100% !important; }
   }
+
+  /* Bio (grand écran) : les deux blocs de texte restent en place pendant que ma photo
+     monte du bas de l'écran ; quand elle les atteint, elle les emporte avec elle. */
+  @media (min-width: 1024px) {
+    html body .stage.bio-ouverte .bio2 .bio2__scene { flex: 0 0 auto; min-height: 100%; }
+    html body .stage.bio-ouverte .bio2 .bio2__scene > .bio2__haut { position: sticky; top: 0; }
+    html body .stage.bio-ouverte .bio2 .bio2__photo { flex: 0 0 auto; margin-top: 64px; padding-bottom: 24px; }
+    html body .stage.bio-ouverte .bio2 .bio2__photo img { grid-column: 1 / -1; display: block; width: 100%; height: auto; }
+  }
 </style>
 </head>
 <body>
@@ -12022,6 +12031,7 @@
     </div>
   </section>
   <section class="bio2" id="bio2" aria-label="Bio">
+    <div class="bio2__scene">
     <div class="bio2__grille bio2__haut">
       <div class="bio2__phrase"><p>Quand j’entends «&nbsp;C’est intuitif&nbsp;», je me demande souvent&nbsp;: «&nbsp;Mais intuitif pour qui&nbsp;?&nbsp;» Les personnes qui utilisent une interface n’ont pas toutes les mêmes habitudes ni la même façon de traiter l’information. C’est pourquoi je m’efforce de concevoir des interfaces où chaque personne peut trouver ce qu’elle cherche. <span class="bio2__second">Ma formation en psychologie m’aide à remettre en question mes propres réflexes et à mieux écouter les personnes pour qui je conçois.</span></p></div>
       <div class="bio2__cote">
@@ -12031,6 +12041,8 @@
         <div class="bio2__bloc"><p class="bio2__etiquette">Liens</p><p><a href="mailto:efroissant@outlook.com" data-ecrire>Courriel</a><br><a href="https://www.linkedin.com/in/efroissant/" target="_blank" rel="noopener">LinkedIn</a></p></div>
       </div>
     </div>
+    </div>
+    <div class="bio2__grille bio2__photo"><img src="livret-mur-photo.jpg" alt="Moi devant un mur blanc sous les palmiers, la main en visière, qui regarde au loin." width="1774" height="887" loading="lazy" draggable="false"></div>
   </section>
   <!-- Le dossier « Use Case », en bas à droite de ma photo (voir le script). -->
   <div class="dossier dossier--cartes" id="dossier" role="group" aria-label="Dossier Use Case">
@@ -21728,11 +21740,36 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (!grand() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     if (document.querySelector('.nav-index.est-ouvert')) return;
     const dy = e.deltaY * unite(e);
+    // Juste après l'arrivée sur la bio : la fin du geste ne fait pas défiler la page.
+    if (Date.now() - versBio < 900) { e.preventDefault(); e.stopPropagation(); return; }
     if (p > 0.001 || cible > 0) { e.preventDefault(); e.stopPropagation(); molette(dy); return; }
+    if (dy > 0 && accueilVersBio(dy)) { e.preventDefault(); e.stopPropagation(); return; }
     if (dy > 0 && auBout()) { e.preventDefault(); e.stopPropagation(); molette(dy); }
   }, { capture: true, passive: false });
+  // L'accueil : en descendant, on arrive sur la bio (plus de pied de page ici).
+  let versBio = 0, cumul = 0, cumulT = 0;
+  function estAccueil() {
+    return !location.hash && !stage.classList.contains('bio-ouverte') && !stage.classList.contains('a-un-doc');
+  }
+  function accueilVersBio(dy) {
+    if (!estAccueil()) return false;
+    if (Date.now() - cumulT > 300) cumul = 0;
+    cumul += dy; cumulT = Date.now();
+    if (cumul > 40) {
+      cumul = 0; versBio = Date.now();
+      const l = document.querySelector('.nav-index [data-nav="bio"]');
+      if (l) l.click();
+    }
+    return true;
+  }
   // L'accueil : la page des dossiers nous passe sa molette.
-  addEventListener('message', (e) => { const d = e.data; if (d && d.type === 'projets-molette' && grand() && (d.dy < 0 ? cible > 0 : true)) molette(d.dy); });
+  addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.type !== 'projets-molette' || !grand()) return;
+    if (Date.now() - versBio < 900) return;
+    if (d.dy > 0 && cible === 0 && accueilVersBio(d.dy)) return;
+    if (d.dy < 0 ? cible > 0 : true) molette(d.dy);
+  });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && p > 0) fermer(); });
   // Changer de page referme le pied de page.
   addEventListener('popstate', fermer); addEventListener('hashchange', fermer);
