@@ -11654,6 +11654,9 @@
   @media (min-width: 1024px) {
     html body .stage.stage.bio-ouverte.passage-bio .accueil-droite.accueil-droite { display: block !important; }
   }
+
+  /* Les photos n'ont plus de coins arrondis (images, vidéos, et les cadres qui les découpent). */
+  html:root body :is(img, video, canvas, picture, .lecteur__pochette, .shelf__art, .carte__image, .dossier__carte, .about__photo, .uc__photo, .uc__contexte-visuel, .uc__edito-hero, .visionneuse__img, .stage__bg, .ctxwall__pastille):not(#_):not(#_):not(#_):not(#_) { border-radius: 0 !important; }
 </style>
 </head>
 <body>

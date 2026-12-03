@@ -371,6 +371,9 @@
         hline to var(--rc), arc to 0 calc(100% - var(--rc)) of var(--rc) cw, close);
     }
   }
+
+  /* Les photos n'ont plus de coins arrondis. */
+  html:root body :is(img, video, .vignette, .vignette__image):not(#_):not(#_):not(#_):not(#_) { border-radius: 0 !important; }
 </style>
 </head>
 <body>
