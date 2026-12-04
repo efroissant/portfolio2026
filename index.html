@@ -6643,6 +6643,34 @@
     }
   }
   @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { .mob-carte { transition: none; } }
+  /* ===== Téléphone et tablette : l'accueil v2 du grand écran, à la verticale =====
+     Bonjour (photo ronde), intro + Contact, puis les infos. Copiés par le
+     script depuis .accueil-v2 : une seule source. Grille de 4, multiples de 8. */
+  .mob-bonjour, .mob-intro, .mob-chiffres { display: none; }
+  @media (max-width: 1023px) {
+    .face-a-mobile .mob-accueil :is(.mob-portrait, .mob-titre) { display: none; }
+    .face-a-mobile .mob-note { display: none; }
+    .face-a-mobile .mob-accueil { row-gap: 0; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; }
+    .face-a-mobile .mob-bonjour { display: flex; grid-column: 1 / -1; grid-row: 1; align-items: center; gap: 16px; margin: 16px 0 64px; }
+    .mob-bonjour .accueil-v2__photo { width: 64px; height: 64px; flex: none; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
+    .mob-bonjour p { margin: 0; display: flex; flex-direction: column; }
+    .mob-accueil .accueil-v2__gris { color: #8A8784; font-weight: 400; }
+    @keyframes bonjour-arrivee-mob { from { opacity: 0; transform: translateY(16px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    .mob-bonjour p > span { animation: bonjour-arrivee-mob 1s cubic-bezier(.22, 1, .36, 1) .3s both; }
+    .mob-bonjour p > span + span { animation-delay: .45s; }
+    .face-a-mobile .mob-intro { display: block; grid-column: 1 / -1; grid-row: 2; margin: 0 0 64px; }
+    .mob-intro p { margin: 0 0 16px; }
+    .mob-intro p + p { color: #8A8784; font-weight: 400; margin-bottom: 32px; }
+    .mob-intro .accueil-v2__contact { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 1.5px solid #1C1917; border-radius: 999px; color: #1C1917; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    .mob-intro .accueil-v2__contact:active { background: #1C1917; color: #FFFFFF; }
+    .mob-intro .accueil-v2__contact:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
+    .face-a-mobile .mob-chiffres { display: grid; grid-column: 1 / -1; grid-row: 3; gap: 16px; margin: 0 0 64px; }
+    .mob-chiffres div { display: flex; justify-content: space-between; gap: 24px; }
+    .mob-chiffres dt { color: #8A8784; font-weight: 400; }
+    .mob-chiffres dd { margin: 0; text-align: right; }
+    html body .stage .face-a-mobile .mob-accueil .carrousel-mobile { grid-row: 4; }
+  }
+  @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { .mob-bonjour p > span { animation: none; } }
   /* ===== TÉLÉPHONE ET TABLETTE : LES DOSSIERS EN LISTE =====
      Mêmes dossiers que la liste du grand écran (Bio à part, déjà affichée).
      Un dossier par ligne ; toucher la ligne déplie ses projets juste
@@ -21805,6 +21833,21 @@ moteurParcours(document.getElementById('doc-gvq'), {
     pied.append(c);
   });
   note.after(pied);
+})();
+/* Accueil sur téléphone et tablette : le bonjour, l'intro et les infos du
+   grand écran (.accueil-v2) sont la seule source ; on les copie en tête de
+   l'accueil mobile, à la place du portrait carré et du titre. */
+(function accueilV2Mobile() {
+  const slot = document.getElementById('mob-accueil');
+  const src = document.querySelector('.accueil-v2');
+  if (!slot || !src) return;
+  [['.accueil-v2__bonjour', 'mob-bonjour'], ['.accueil-v2__intro', 'mob-intro'], ['.accueil-v2__chiffres', 'mob-chiffres']].forEach(([sel, cls], i) => {
+    const el = src.querySelector(sel);
+    if (!el) return;
+    const c = el.cloneNode(true);
+    c.className = cls;
+    slot.insertBefore(c, slot.children[i] || null);
+  });
 })();
 /* Bio sur téléphone et tablette : le texte de l'ordinateur (bio2) est la
    seule source. On le copie dans la bio plein écran à la place de l'ancien
