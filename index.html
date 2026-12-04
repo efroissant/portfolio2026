@@ -11690,8 +11690,9 @@
   .accueil-v2 { display: none; }
   @media (min-width: 1024px) {
     html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2 { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
-    html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2,
-    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 { display: none !important; }
+    html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2 { display: none !important; }
+    /* Sur la bio : seuls les boutons ronds restent (la maison ramène à l'accueil). */
+    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres) { display: none !important; }
     html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
     .accueil-v2 > * { pointer-events: auto; }
     .accueil-v2__bonjour { position: absolute; left: 24px; top: 24px; display: flex; align-items: center; gap: 16px; }
@@ -11712,8 +11713,7 @@
     .accueil-v2__chiffres dd { margin: 0; }
     /* Sur l'accueil, le bonjour remplace « Manu ». */
     html body .stage:not(.bio-ouverte):not(.a-un-doc) .lien-manu.lien-manu { display: none !important; }
-    html body:has(#page-projets:not([hidden])) .stage .lien-manu.lien-manu { display: block !important; }
-    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 { display: none !important; }
+    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres) { display: none !important; }
   }
 
   /* Accueil (grand écran) : les vignettes des projets sont cachées (les projets restent dans Menu → Projets). */
@@ -11725,6 +11725,9 @@
     html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2.accueil-v2 { z-index: 41; }
     html body .stage:has(.nav-index.est-ouvert) .accueil-v2.accueil-v2 { z-index: 30; }
   }
+
+  /* Plus de « Manu » en haut à gauche : la maison des boutons ronds ramène à l'accueil. */
+  @media (min-width: 1024px) { html body .stage .lien-manu.lien-manu.lien-manu { display: none !important; } }
 </style>
 </head>
 <body>
@@ -21889,7 +21892,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const c = cadre(), b = bioEl();
     const en = v > 0 && v < 1;
     if (c) c.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
-    const v2 = document.querySelector('.accueil-v2'); if (v2) v2.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
+    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
     if (b) b.style.transform = en ? 'translateY(' + ((1 - v) * 100).toFixed(3) + 'vh)' : '';
     if (v >= 1) stage.classList.remove('passage-bio');
     if (v <= 0 && cx <= 0 && stage.classList.contains('bio-ouverte')) {
@@ -21940,7 +21943,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     cx = x = o ? 1 : 0;
     stage.classList.remove('passage-bio');
     const c = cadre(), b = bioEl();
-    if (c) c.style.transform = ''; if (b) b.style.transform = ''; const v2 = document.querySelector('.accueil-v2'); if (v2) v2.style.transform = '';
+    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres').forEach((el) => { el.style.transform = ''; });
   }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   // La hauteur du texte de la bio, pour savoir quand la photo l'emporte.
   const hautBio = document.querySelector('#bio2 .bio2__haut');
