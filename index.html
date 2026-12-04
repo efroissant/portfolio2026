@@ -11911,6 +11911,11 @@
   #doc-loblaw .zn .zn__legende span { color: #B5B5AF; font-variant-numeric: tabular-nums; }
   html body .stage #doc-loblaw .zn .zn__panneau--demo.zn__panneau--demo { display: flex !important; flex-direction: column; justify-content: center; padding: 8% !important; }
   html body .stage #doc-loblaw .zn .zn__panneau--demo :is(.dose, .sexe) { width: 100%; margin: 0 !important; background: #FFFFFF !important; border-radius: 16px !important; }
+  /* Les champs Sexe, Genre et Pronoms ont le même contour que le champ de dose. */
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ.cs__champ { border: 1px solid var(--encre, #1C1917) !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ.cs__champ.ouvert { outline: 0 !important; box-shadow: 0 0 0 1px var(--encre, #1C1917) !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 0 !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.trois .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 1px !important; }
 </style>
 </head>
 <body>
