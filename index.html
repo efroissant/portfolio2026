@@ -21984,7 +21984,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (passage(dy)) { e.preventDefault(); e.stopPropagation(); return; }
     if (dy > 0 && auBout()) { e.preventDefault(); e.stopPropagation(); molette(dy); }
   }, { capture: true, passive: false });
-  // L'accueil et la bio forment une seule longue page : la molette fait monter les projets
+  // (Éteint, voir UNE_PAGE) L'accueil et la bio formaient une seule longue page : la molette fait monter les projets
   // et arriver la bio du bas, au même rythme que le défilement (pas de glissement automatique).
   // x : 0 = l'accueil, 1 = la bio en place ; ensuite la bio défile normalement.
   let x = 0, cx = 0, rafX = 0, attendu = null, bioEtat = stage.classList.contains('bio-ouverte');
@@ -22029,7 +22029,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (!rafX) rafX = requestAnimationFrame(boucleX);
   }
   // Renvoie vrai si la molette sert au passage accueil ↔ bio.
+  // Plus de « one pager » : l'accueil et la bio sont deux pages distinctes (on garde le code, éteint).
+  const UNE_PAGE = false;
   function passage(dy) {
+    if (!UNE_PAGE) return false;
     if (cx > 0 && cx < 1) { versX(cx + dy / innerHeight); return true; }
     if (cx <= 0 && stage.classList.contains('passage-bio')) { if (dy > 0) versX(dy / innerHeight); return true; }   // on revient à l'accueil
     if (dy > 0 && estAccueil()) { versX(dy / innerHeight); return true; }
