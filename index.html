@@ -11841,6 +11841,63 @@
     html body .stage.menu-v2-ouvert .note-bas { opacity: 0 !important; }
     html body .stage:not(.a-un-doc) .menubar .nav-index.nav-index { visibility: hidden !important; pointer-events: none !important; }
   }
+
+  /* Étude Shoppers : mise en page « zine » (en-tête en deux colonnes, panneaux gris pour les images,
+     une colonne de texte étroite au centre, légendes numérotées, précédent / suivant). */
+  html body #doc-loblaw .uc-info { display: none !important; }
+  html body #doc-loblaw article.doc__page[hidden]:not(#_):not(#_) { display: none !important; }
+  html body #doc-loblaw .doc__scroll.doc__scroll:not(#_):not(#_) { overflow-y: auto !important; overflow-x: hidden !important; }
+  /* Grand écran : l'étude occupe toute la hauteur sous la barre du haut, plus de fenêtre « courte ». */
+  @media (min-width: 1024px) { html body .stage #doc-loblaw.doc.doc:not(#_):not(#_) { top: 44px !important; bottom: 0 !important; height: auto !important; } }
+  #doc-loblaw .zn { --zn-large: min(1296px, calc(100% - 176px)); --zn-etroit: min(560px, calc(100% - 48px));
+    background: #FFFFFF; color: #161615; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; padding: 96px 0 128px; }
+  #doc-loblaw .zn * { box-sizing: border-box; }
+  #doc-loblaw .zn__tete { width: var(--zn-large); margin: 0 auto 96px; display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: 48px; align-items: end; }
+  #doc-loblaw .zn__compteur { margin: 0 0 24px; display: flex; align-items: center; gap: 8px; color: #161615; }
+  #doc-loblaw .zn__compteur span { padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
+  #doc-loblaw .zn__titre { max-width: 440px; margin: 0; font: inherit; color: #8A8A85; }
+  #doc-loblaw .zn__titre b { color: #161615; font-weight: 500; }
+  #doc-loblaw .zn__fiche { margin: 0; padding-top: 16px; border-top: 1px solid #E5E5E0; display: grid; gap: 8px; }
+  #doc-loblaw .zn__fiche div { display: grid; grid-template-columns: 104px 1fr; gap: 24px; }
+  #doc-loblaw .zn__fiche dt { color: #8A8A85; }
+  #doc-loblaw .zn__fiche dd { margin: 0; }
+  #doc-loblaw .zn__figure { width: var(--zn-large); margin: 0 auto 96px; }
+  #doc-loblaw .zn__panneau { padding: 8%; border-radius: 20px; background: #EFEFEB; }
+  #doc-loblaw .zn__panneau :is(img, video) { display: block; width: 100%; height: auto; border-radius: 0; }
+  #doc-loblaw .zn__figure figcaption { display: flex; gap: 16px; margin-top: 16px; color: #8A8A85; }
+  #doc-loblaw .zn__figure figcaption span { color: #B5B5AF; font-variant-numeric: tabular-nums; }
+  #doc-loblaw .zn__duo { width: var(--zn-large); margin: 0 auto 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  #doc-loblaw .zn__duo .zn__figure { width: auto; margin: 0; }
+  #doc-loblaw .zn__duo .zn__panneau { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  #doc-loblaw .zn__duo .zn__panneau :is(img, video) { max-height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+  #doc-loblaw .zn__texte { width: var(--zn-etroit); margin: 0 auto 88px; color: #8A8A85; }
+  #doc-loblaw .zn__texte h2 { margin: 0 0 16px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; color: #161615; letter-spacing: 0; text-transform: none; }
+  #doc-loblaw .zn__texte p { margin: 0 0 24px; }
+  #doc-loblaw .zn__texte p:last-child, #doc-loblaw .zn__texte :is(ul, ol):last-child { margin-bottom: 0; }
+  #doc-loblaw .zn__texte :is(ul, ol) { margin: 0 0 24px; padding-left: 18px; display: grid; gap: 8px; }
+  #doc-loblaw .zn__texte li::marker { color: #C9C9C3; }
+  #doc-loblaw .zn__texte b { color: #161615; font-weight: 500; }
+  #doc-loblaw .zn__suite { width: var(--zn-large); margin: 128px auto 96px; padding-top: 24px; border-top: 1px solid #E5E5E0; display: flex; justify-content: space-between; }
+  #doc-loblaw .zn__suite a { display: grid; gap: 4px; color: #161615; text-decoration: none; }
+  #doc-loblaw .zn__suite a + a { text-align: right; }
+  #doc-loblaw .zn__suite span { color: #8A8A85; }
+  #doc-loblaw .zn__suite a:hover span { color: #161615; }
+  #doc-loblaw .zn__contact { width: var(--zn-etroit); margin: 0 auto; text-align: center; color: #8A8A85; }
+  #doc-loblaw .zn__contact p { margin: 0 0 8px; }
+  #doc-loblaw .zn__contact b { color: #161615; font-weight: 500; }
+  #doc-loblaw .zn__bouton { display: inline-flex; align-items: center; height: 48px; margin-top: 24px; padding: 0 24px; border: 1.5px solid #161615; border-radius: 999px; color: #161615; text-decoration: none; transition: background .3s, color .3s; }
+  #doc-loblaw .zn__bouton:hover { background: #161615; color: #FFFFFF; }
+  /* Chaque bloc arrive comme le bonjour de l'accueil : il monte un peu, du flou au net. */
+  #doc-loblaw .zn__revele { opacity: 0; transform: translateY(16px); filter: blur(8px); transition: opacity 1s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1), filter 1s cubic-bezier(.22, 1, .36, 1); }
+  #doc-loblaw .zn__revele.est-vu { opacity: 1; transform: none; filter: none; }
+  @media (prefers-reduced-motion: reduce) { #doc-loblaw .zn__revele { opacity: 1; transform: none; filter: none; transition: none; } }
+  @media (max-width: 767px) {
+    #doc-loblaw .zn { --zn-large: calc(100% - 32px); --zn-etroit: calc(100% - 32px); padding-top: 64px; }
+    #doc-loblaw .zn__tete { grid-template-columns: 1fr; gap: 32px; margin-bottom: 64px; }
+    #doc-loblaw .zn__duo { grid-template-columns: 1fr; }
+    #doc-loblaw :is(.zn__figure, .zn__duo) { margin-bottom: 64px; }
+    #doc-loblaw .zn__texte { margin-bottom: 64px; }
+  }
 </style>
 </head>
 <body>
@@ -13174,7 +13231,113 @@
 
     <div class="panneaux-tete"><span>Shoppers Drug Mart · Étude de cas</span><span class="panneaux-compte">1/1</span></div>
     <div class="doc__scroll">
-      <article class="doc__page uc uc--carte" style="--carte: #F05454">
+      <article class="zn" aria-labelledby="doc-loblaw-titre">
+          <header class="zn__tete zn__revele">
+            <div class="zn__tete-gauche">
+              <p class="zn__compteur"><span>01 / 03</span>Pharmacie</p>
+              <h1 class="zn__titre" id="doc-loblaw-titre"><b>Shoppers Drug Mart.</b> Healthwatch, le logiciel des pharmaciens depuis 13&nbsp;ans&nbsp;: une refonte complète devenue, faute de budget, une amélioration progressive des interfaces clés.</h1>
+            </div>
+            <dl class="zn__fiche">
+              <div><dt>Rôle</dt><dd>Designer UX/UI · audit, recherche terrain</dd></div>
+              <div><dt>Équipe</dt><dd>3 designers, 1 lead, 8 PO/PA, devs</dd></div>
+              <div><dt>Période</dt><dd>2021–2023 · 2 ans ½</dd></div>
+              <div><dt>Outils</dt><dd>Figma, Jira, Miro</dd></div>
+              <div><dt>Secteur</dt><dd>Pharmacie, logiciel métier</dd></div>
+            </dl>
+          </header>
+          <figure class="zn__figure zn__hero zn__revele"><div class="zn__panneau"><img src="lob-pharmacienne.webp" alt="Une pharmacienne à son poste, entre deux écrans." width="2000" height="1274"></div></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Aperçu</h2>
+            <p>Healthwatch servait les pharmaciens de Shoppers Drug Mart et Pharmaprix depuis 2009&nbsp;: incohérent, peu sûr, mais familier. Le mandat de départ était une refonte complète. Faute de budget, il est devenu une révision des interfaces clés, écran par écran.</p>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Pourquoi c’était important</h2>
+            <p>Une erreur d’écran peut devenir une erreur de dose. Avant de redessiner quoi que ce soit, j’ai cherché où le logiciel laissait les pharmaciens se tromper.</p>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Mon rôle</h2>
+            <p>Dans un contexte de résistance au changement, j’ai audité Healthwatch et analysé les observations de terrain avec l’équipe produit. À partir des user stories, j’ai conçu les interfaces de gestion des ordonnances, des stocks, des équipes et des dossiers patients&nbsp;: 150 user stories traitées, 30 écrans redessinés ou créés.</p>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Ce que l’audit a trouvé</h2>
+            <ul>
+              <li><b>Critique.</b> Ni hiérarchie, ni validation de saisie. Il fallait structurer et valider.</li>
+              <li><b>Modéré.</b> Une barre d’outils surchargée. Il fallait prioriser les actions.</li>
+              <li><b>Mineur.</b> Des légendes et des cases illisibles. Il fallait renforcer les contrastes.</li>
+              <li><b>Dans le détail.</b> «&nbsp;Caucasian&nbsp;» présélectionné, pouces et kilos mélangés, une fenêtre qui bloque tout, des actions hors de la fenêtre.</li>
+            </ul>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="lob-healthwatch-risque.jpg" alt="Healthwatch : la fenêtre de calcul du risque cardiaque par-dessus le formulaire patient." loading="lazy" decoding="async"></div><figcaption><span>1 / 8</span>Healthwatch avant&nbsp;: la fenêtre de calcul du risque cardiaque recouvre le dossier patient.</figcaption></figure>
+          <div class="zn__duo zn__revele">
+            <figure class="zn__figure"><div class="zn__panneau"><img src="lob-terrain-ecran.webp" alt="Une pharmacienne vérifie un flacon devant l’écran de Healthwatch, au comptoir." loading="lazy" decoding="async"></div><figcaption><span>2 / 8</span>Au comptoir, l’écran et le flacon se vérifient ensemble.</figcaption></figure>
+            <figure class="zn__figure"><div class="zn__panneau"><img src="lob-terrain-etiquette.webp" alt="Au comptoir, une technicienne colle une étiquette sur un flacon, à côté de l’imprimante d’étiquettes." loading="lazy" decoding="async"></div><figcaption><span>3 / 8</span>L’étiquette, dernière étape avant la remise au patient.</figcaption></figure>
+          </div>
+
+          <section class="zn__texte zn__revele">
+            <h2>Sur le terrain</h2>
+            <p>Avec l’équipe produit, nous avons analysé les observations de terrain pour reconstituer le parcours d’une ordonnance, et voir dans quel environnement il se déroule.</p>
+            <ol>
+              <li><b>Réception</b> de l’ordonnance.</li>
+              <li><b>Saisie</b> au poste.</li>
+              <li><b>Vérification.</b></li>
+              <li><b>Étiquette</b> et préparation.</li>
+              <li><b>Remise</b> au patient.</li>
+            </ol>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><video src="lob-contexte-1280.mp4" poster="lob-contexte-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Une cliente lit l’étiquette d’un flacon devant les rayons d’une pharmacie."></video></div><figcaption><span>4 / 8</span>Le parcours d’une ordonnance, du rayon au comptoir.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Décisions et compromis</h2>
+            <ul>
+              <li><b>Tenir compte de la lumière du comptoir.</b> Un éclairage blanc intense et des reflets toute la journée&nbsp;: forte lumière, fatigue oculaire, vision moins nette, erreur de saisie.</li>
+              <li><b>Ralentir seulement là où une erreur peut blesser.</b> En orange, une erreur probable&nbsp;: on alerte sans bloquer. En rouge, une dose incohérente&nbsp;: on fait retaper.</li>
+              <li><b>De «&nbsp;Sexe&nbsp;» à sexe, genre et pronoms.</b> Le sexe pour le calcul des doses, le genre si la personne le souhaite, les pronoms pour s’adresser à elle au comptoir. Je l’ai défendu jusqu’à la direction de l’expérience numérique.</li>
+            </ul>
+          </section>
+          <div class="zn__duo zn__revele">
+            <figure class="zn__figure"><div class="zn__panneau"><img src="lob-terrain-eclairage.webp" alt="Une pharmacie sous des rangées de néons blancs : une pharmacienne saisit une ordonnance à son poste." loading="lazy" decoding="async"></div><figcaption><span>5 / 8</span>Sous les néons, les reflets fatiguent les yeux tout au long du quart.</figcaption></figure>
+            <figure class="zn__figure"><div class="zn__panneau"><video src="lob-dosage-1280.mp4" poster="lob-dosage-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gros plan sur l’œil d’une personne qui lit un écran à travers ses lunettes."></video></div><figcaption><span>6 / 8</span>Une dose se lit vite, parfois trop vite.</figcaption></figure>
+          </div>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="lob-terrain-formulaire.webp" alt="Au comptoir, une pharmacienne, ordonnance en main, écoute une personne vue de dos." loading="lazy" decoding="async"></div><figcaption><span>7 / 8</span>Trois champs distincts&nbsp;: les fusionner aurait créé de la confusion clinique, les ignorer aurait exclu des patients.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Concevoir dans la résistance</h2>
+            <p>Des développeurs déjà en production à mon arrivée. Un processus qui oscillait entre Agile et Waterfall. L’accès aux utilisateurs refusé pendant deux ans. Autant de frictions qui ont exigé autant d’adaptations&nbsp;: négocier les priorités, documenter pour convaincre, avancer dans l’incertitude.</p>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Chronologie</h2>
+            <ul>
+              <li><b>Février 2021.</b> Arrivée, en sprints Agile.</li>
+              <li><b>Juillet 2021.</b> Pivot d’équipe.</li>
+              <li><b>Fin 2021.</b> Une période d’instabilité.</li>
+              <li><b>Fin 2022.</b> Les tests utilisateurs sont enfin accordés.</li>
+              <li><b>Février 2023.</b> Tests positifs, puis passage en Waterfall, en urgence.</li>
+              <li><b>Septembre 2023.</b> Départ.</li>
+            </ul>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Où en est le projet</h2>
+            <p>Plus lisible, plus ergonomique, plus inclusif&nbsp;: c’est ce qu’ont dit les pharmaciens aux tests, face à Healthwatch. Le projet a été arrêté faute de budget et n’a pas été mis en production. Mais devant les pharmaciens, chaque choix a tenu.</p>
+            <ul>
+              <li><b>Partir du terrain,</b> même quand l’accès aux utilisateurs est fermé.</li>
+              <li><b>Documenter pour convaincre,</b> surtout face à la résistance.</li>
+              <li><b>Concevoir pour tous les patients,</b> pas seulement pour la majorité.</li>
+            </ul>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="lob-pharmacienne.webp" alt="Une pharmacienne à son poste, entre deux écrans." loading="lazy" decoding="async"></div><figcaption><span>8 / 8</span>Healthwatch n’a pas été mis en production. La méthode, elle, reste.</figcaption></figure>
+
+          <nav class="zn__suite zn__revele" aria-label="Autres études">
+            <a href="#case/roche" data-zn-case="roche"><span>← Précédent</span>Roche Diabetes Care</a>
+            <a href="#case/gvq" data-zn-case="gvq"><span>Suivant →</span>Groupe Voyage Québec</a>
+          </nav>
+          <div class="zn__contact zn__revele">
+            <p><b>Un projet comme celui-ci&nbsp;?</b></p>
+            <p>Je conçois des interfaces claires pour les métiers où une erreur coûte cher.</p>
+            <a class="zn__bouton" href="mailto:efroissant@outlook.com" data-ecrire>Contact</a>
+          </div>
+        </article>
+       <article hidden class="doc__page uc uc--carte" style="--carte: #F05454">
         <figure class="uc__edito-hero" aria-hidden="true" hidden><img src="lob-pharmacienne.webp" alt="" width="2000" height="1274"></figure>
         <header class="uc__ouverture">
           <p class="uc__ouverture-meta"><span>01 / 03 · Étude de cas</span><span>Pharmacie</span></p>
@@ -13216,7 +13379,7 @@
         <p class="uc__grand-mot">Audit</p>
         <header class="uc__tete">
           <p class="uc__surtitre">Shoppers Drug Mart · Pharmaprix</p>
-          <h2 class="uc__titre" id="doc-loblaw-titre">Où se cachent les erreurs dans un logiciel de pharmacie&nbsp;?</h2>
+          <h2 class="uc__titre" id="doc-loblaw-titre-ancien">Où se cachent les erreurs dans un logiciel de pharmacie&nbsp;?</h2>
           <figure class="uc__tete-visuel">
           <div class="ecran-erreurs">
             <img src="lob-healthwatch-risque.jpg" alt="Healthwatch : la fenêtre de calcul du risque cardiaque par-dessus le formulaire patient." width="869" height="580" draggable="false">
@@ -21125,7 +21288,7 @@ function moteurParcours(doc, plan) {
   maj();
 }
 // Shoppers : la disposition faite à la main, carte par carte.
-moteurParcours(document.getElementById('doc-loblaw'), {
+if (false) moteurParcours(document.getElementById('doc-loblaw'), {   // remplacé par la mise en page « zine » (.zn)
   cartes: (page) => ({
     intro: page.querySelector(':scope > .uc__intro'),
     contexte: page.querySelector(':scope > .uc__contexte'),
@@ -22382,6 +22545,21 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (e.target.closest && e.target.closest('input, textarea, [contenteditable=""], [contenteditable="true"]')) return;
     basculer();
   });
+})();
+</script>
+<script>
+/* Étude Shoppers (« zine ») : les blocs apparaissent quand ils entrent à l'écran ;
+   précédent / suivant ouvrent l'autre étude sans recharger la page. */
+(function zine() {
+  const doc = document.getElementById('doc-loblaw');
+  const page = doc && doc.querySelector('.zn');
+  if (!page) return;
+  const sc = doc.querySelector('.doc__scroll');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('est-vu'); io.unobserve(e.target); } }), { root: sc, rootMargin: '0px 0px -8% 0px' });
+  page.querySelectorAll('.zn__revele').forEach((el) => io.observe(el));
+  page.querySelectorAll('[data-zn-case]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault(); history.pushState(null, '', '#case/' + a.dataset.znCase); dispatchEvent(new PopStateEvent('popstate'));
+  }));
 })();
 </script>
 </body>
