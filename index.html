@@ -11916,6 +11916,38 @@
   html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ.cs__champ.ouvert { outline: 0 !important; box-shadow: 0 0 0 1px var(--encre, #1C1917) !important; }
   html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 0 !important; }
   html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.trois .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 1px !important; }
+
+  /* Page Projets : bulle avec la photo, compteur, titre en deux tons, grille de trois cartes
+     (panneau gris, nom · type, état, phrase, étiquette violette). */
+  @media (min-width: 768px) { html body .page-projets.page-projets { padding: 120px 64px 96px; } }
+  .pp { font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #161615; }
+  .pp__bulle { display: flex; align-items: center; gap: 16px; margin: 0 0 32px; }
+  .pp__bulle img { width: 64px; height: 64px; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
+  .pp__bulle p { margin: 0; }
+  .pp__compteur { display: flex; align-items: center; gap: 8px; margin: 0 0 64px; }
+  .pp__compteur span { padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
+  .pp__titre { margin: 0 0 48px; font: inherit; font-weight: 500; }
+  .pp__titre span { color: #8A8A85; font-weight: 400; }
+  .pp__grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; }
+  .pp__carte { display: grid; gap: 8px; align-content: start; color: inherit; text-decoration: none; }
+  .pp__panneau { display: block; aspect-ratio: 10 / 7; margin-bottom: 16px; padding: 10% 10%; border-radius: 20px; background: #EFEFEB; overflow: hidden; }
+  .pp__panneau img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+  a.pp__carte:hover .pp__panneau img { transform: scale(1.03); }
+  .pp__ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .pp__nom span { color: #8A8A85; }
+  .pp__etat { flex: none; display: inline-flex; align-items: center; gap: 8px; color: #8A8A85; }
+  .pp__etat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #C9B91E; }
+  .pp__etat--avenir::before { background: #C9C9C3; }
+  .pp__etat--illu::before { background: #E46CA8; }
+  .pp__texte { color: #8A8A85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pp__tag { justify-self: start; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: #F3E8FF; color: #9333EA; }
+  div.pp__carte { cursor: default; }
+  /* À l'ouverture, chaque élément arrive comme sur l'accueil. */
+  .page-projets:not([hidden]) :is(.pp__bulle, .pp__compteur, .pp__titre, .pp__grille > li) { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .page-projets:not([hidden]) .pp__compteur { animation-delay: .1s; } .page-projets:not([hidden]) .pp__titre { animation-delay: .2s; }
+  .page-projets:not([hidden]) .pp__grille > li { animation-delay: calc(.3s + var(--k) * 80ms); }
+  @media (max-width: 1023px) { .pp__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .pp__grille { grid-template-columns: 1fr; gap: 40px; } .pp__compteur { margin-bottom: 40px; } }
 </style>
 </head>
 <body>
@@ -22512,12 +22544,43 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <section class="page-projets" id="page-projets" aria-label="Projets" hidden>
-  <ul class="page-projets__grille">
-    <li><a class="page-projets__carte" href="#case/loblaw"><img class="page-projets__visuel" src="lob-pharmacienne.webp" alt="" loading="lazy" draggable="false"><span class="page-projets__bas"><span class="page-projets__nom">Shoppers Drug Mart</span></span><div class="page-projets__fiche"><p class="page-projets__titre">Info</p><p class="page-projets__texte">Refonte d’un logiciel pharmaceutique pour Loblaw Digital</p><p class="page-projets__titre">Services</p><ul class="page-projets__services"><li>UX/UI Design</li><li>Direction visuelle</li></ul></div></a></li>
-    <li><a class="page-projets__carte" href="#case/gvq"><img class="page-projets__visuel" src="gvq-vignette-2000.webp" alt="" loading="lazy" draggable="false"><span class="page-projets__bas"><span class="page-projets__tag">Use case</span><span class="page-projets__nom">Groupe Voyage Québec</span></span><div class="page-projets__fiche"><p class="page-projets__titre">Info</p><p class="page-projets__texte">Un MVP de réservation pour congrès, conçu seul en 8&nbsp;mois pour convaincre avant d’exister.</p><p class="page-projets__titre">Services</p><ul class="page-projets__services"><li>UX/UI Design</li></ul></div></a></li>
-    <li><a class="page-projets__carte" href="#case/roche"><img class="page-projets__visuel" src="roche-landing-1750.webp" alt="" loading="lazy" draggable="false"><span class="page-projets__bas"><span class="page-projets__tag">Use case</span><span class="page-projets__nom">Roche Diabetes Care</span></span><div class="page-projets__fiche"><p class="page-projets__titre">Info</p><p class="page-projets__texte">L’Upside Challenge, campagne du Mois du diabète avec Cossette, reprise par Strategy et Newswire.</p><p class="page-projets__titre">Services</p><ul class="page-projets__services"><li>DA</li><li>UX/UI Design</li><li>Campagne</li></ul></div></a></li>
-    <li><div class="page-projets__carte" aria-disabled="true"><img class="page-projets__visuel page-projets__visuel--page" src="clinique-beaconsfield-599.jpg" alt="" loading="lazy" draggable="false"><span class="page-projets__bas"><span class="page-projets__tag">Web design</span><span class="page-projets__nom">Clinique Beaconsfield</span></span><div class="page-projets__fiche"><p class="page-projets__titre">Info</p><p class="page-projets__texte">Le site d’une clinique médicale de Beaconsfield. Étude à venir.</p><p class="page-projets__titre">Services</p><ul class="page-projets__services"><li>Web design</li></ul></div></div></li>
-  </ul>
+  <div class="pp">
+    <div class="pp__bulle"><img src="portrait-capuche-600.jpg" alt="" width="64" height="64" draggable="false"><p>Clique sur un projet, il raconte toute l’histoire.<br>Prévois un café. Un vrai.</p></div>
+    <p class="pp__compteur"><span>02</span>Projets</p>
+    <h1 class="pp__titre">Ce que j’ai conçu, <span>et ce qui arrive bientôt.</span></h1>
+    <ul class="pp__grille">
+    <li style="--k: 0"><a class="pp__carte" href="#case/loblaw">
+      <span class="pp__panneau"><img src="lob-pharmacienne.webp" alt="" loading="lazy" decoding="async" draggable="false"></span>
+      <span class="pp__ligne"><span class="pp__nom">Shoppers Drug Mart <span>· Pharmacie, logiciel métier</span></span><span class="pp__etat">Étude de cas</span></span>
+      <span class="pp__texte">Healthwatch, le logiciel des pharmaciens depuis 13&nbsp;ans, audité puis revu écran par écran.</span><span class="pp__tag">30 écrans redessinés</span>
+    </a></li>
+    <li style="--k: 1"><a class="pp__carte" href="#case/gvq">
+      <span class="pp__panneau"><img src="gvq-vignette-2000.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:0 50%"></span>
+      <span class="pp__ligne"><span class="pp__nom">Groupe Voyage Québec <span>· Voyage, web</span></span><span class="pp__etat">Étude de cas</span></span>
+      <span class="pp__texte">Avenue Booking, un MVP de réservation pour congrès qui devait convaincre avant d’exister.</span><span class="pp__tag">Conçu seul en 8&nbsp;mois</span>
+    </a></li>
+    <li style="--k: 2"><a class="pp__carte" href="#case/roche">
+      <span class="pp__panneau"><img src="roche-landing-1750.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:100% 50%"></span>
+      <span class="pp__ligne"><span class="pp__nom">Roche Diabetes Care <span>· Santé, campagne web</span></span><span class="pp__etat">Étude de cas</span></span>
+      <span class="pp__texte">L’Upside Challenge&nbsp;: chaque selfie retourné publié déclenchait un don de 5&nbsp;$ à la recherche.</span><span class="pp__tag">Direction artistique</span>
+    </a></li>
+    <li style="--k: 3"><div class="pp__carte" aria-disabled="true">
+      <span class="pp__panneau"><img src="clinique-beaconsfield-599.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% 0"></span>
+      <span class="pp__ligne"><span class="pp__nom">Clinique Beaconsfield <span>· Santé, web</span></span><span class="pp__etat pp__etat--avenir">À venir</span></span>
+      <span class="pp__texte">Le site d’une clinique de santé de l’Ouest-de-l’Île.</span>
+    </div></li>
+    <li style="--k: 4"><div class="pp__carte" aria-disabled="true">
+      <span class="pp__panneau"><img src="croquis-pieds-1200.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% 60%"></span>
+      <span class="pp__ligne"><span class="pp__nom">Croquis <span>· Illustration</span></span><span class="pp__etat pp__etat--illu">Illustration</span></span>
+      <span class="pp__texte">Études de pieds, au crayon.</span>
+    </div></li>
+    <li style="--k: 5"><div class="pp__carte" aria-disabled="true">
+      <span class="pp__panneau"><img src="fizz-1600.jpg" alt="" loading="lazy" decoding="async" draggable="false"></span>
+      <span class="pp__ligne"><span class="pp__nom">Fizz <span>· Illustration</span></span><span class="pp__etat pp__etat--illu">Illustration</span></span>
+      <span class="pp__texte">Une illustration imprimée au dos d’un t-shirt.</span>
+    </div></li>
+    </ul>
+  </div>
 </section>
 <script>
 (function pageProjets() {
@@ -22526,7 +22589,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const maj = () => { page.hidden = location.hash !== '#projets'; };
   // Une vignette ouvre l'étude, comme les autres liens du site.
   page.addEventListener('click', (e) => {
-    const a = e.target.closest('a.page-projets__carte');
+    const a = e.target.closest('a.page-projets__carte, a.pp__carte');
     if (!a) return;
     e.preventDefault();
     history.pushState(null, '', a.getAttribute('href'));
