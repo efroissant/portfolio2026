@@ -1,0 +1,38 @@
+# En-têtes pour Cloudflare Pages (GitHub Pages ignore ce fichier).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Les pages : toujours la dernière version.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Images, vidéos, sons et polices : gardés une semaine (les noms ne changent pas à chaque version).
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.mp4
+  Cache-Control: public, max-age=604800
+/*.enc
+  Cache-Control: public, max-age=604800
+/musique/*
+  Cache-Control: public, max-age=604800
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/*.woff
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fichiers de travail du dépôt : pas indexés.
+/verrou.py
+  X-Robots-Tag: noindex
+/README.md
+  X-Robots-Tag: noindex
