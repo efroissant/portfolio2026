@@ -11715,6 +11715,9 @@
     html body:has(#page-projets:not([hidden])) .stage .lien-manu.lien-manu { display: block !important; }
     html body:has(#page-projets:not([hidden])) .stage .accueil-v2 { display: none !important; }
   }
+
+  /* Accueil (grand écran) : les vignettes des projets sont cachées (les projets restent dans Menu → Projets). */
+  @media (min-width: 1024px) { html body .stage .accueil-droite .carrousel-projets.carrousel-projets { visibility: hidden !important; pointer-events: none !important; } }
 </style>
 </head>
 <body>
