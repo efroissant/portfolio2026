@@ -11704,7 +11704,13 @@
     .stage.menu-v2-ouvert .accueil-v2__boutons { transform: translate(-50%, 32px); }
     .accueil-v2__rond { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .08); cursor: pointer; transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s; }
     .accueil-v2__rond--large { width: 72px; }
-    .accueil-v2__rond .burger { width: 18px; }
+    .accueil-v2__rond .burger.burger { width: 14px; height: 8px; }
+    .accueil-v2__rond .burger.burger i { height: 1.5px; border-radius: 1px; }
+    .accueil-v2__rond .burger.burger i:first-child { top: 0; }
+    .accueil-v2__rond .burger.burger i:last-child { top: 6.5px; }
+    .stage.menu-v2-ouvert .accueil-v2__rond .burger.burger i { top: 3.25px; }
+    .stage.menu-v2-ouvert .accueil-v2__rond .burger.burger i:first-child { transform: rotate(45deg); }
+    .stage.menu-v2-ouvert .accueil-v2__rond .burger.burger i:last-child { transform: rotate(-45deg); }
     .accueil-v2__rond:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .1); }
     .accueil-v2__rond:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
     .accueil-v2__rond .off { display: none; }
@@ -12282,7 +12288,7 @@
     </div>
     <div class="accueil-v2__boutons">
       <button type="button" class="accueil-v2__rond" data-v2="accueil" aria-label="Accueil"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.2 8 2.5l5.5 4.7V13.5H9.8V10H6.2v3.5H2.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="accueil-v2__rond" data-v2="son" aria-label="Couper le son" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/><path class="on" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="off" d="m10.5 6 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="accueil-v2__rond" data-v2="son" aria-label="Couper le son" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="on" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="off" d="m10.5 6 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
       <button type="button" class="accueil-v2__rond accueil-v2__rond--large" data-v2="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-v2"><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
     </div>
     <dl class="accueil-v2__chiffres">
