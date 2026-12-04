@@ -11729,10 +11729,13 @@
     /* Carrousel des projets sous l'accueil : il remonte à la molette ; nettes au centre,
        les vignettes s'étirent, floutent et prennent la couleur du projet vers les bords. */
     .accueil-v2__projets { position: absolute; inset: 0; z-index: -1; overflow: hidden; transform: translateY(100vh); pointer-events: none !important; }
-    .ap__carte { position: absolute; left: 0; top: 50%; width: 520px; margin: -196px 0 0 -260px; color: #1C1917; text-decoration: none; pointer-events: auto; will-change: transform, filter; }
-    .ap__carte:not([href]) { cursor: default; }
-    .ap__image { width: 520px; height: 352px; background: #EFEEEA center / cover no-repeat; }
-    .ap__legende { display: flex; justify-content: space-between; gap: 24px; margin-top: 16px; }
+    .ap__toile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+    .ap__toile.est-saisi { cursor: grabbing; }
+    .ap__nav { position: absolute; left: 50%; display: flex; gap: 24px; transform: translateX(-50%); pointer-events: auto; }
+    .ap__bouton { width: 56px; height: 56px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #F2F1EF; color: #1C1917; cursor: pointer; transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }
+    .ap__bouton:hover { background: #E8E6E3; transform: translateY(-1px); }
+    .ap__bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
+    .ap__legende { position: absolute; left: 50%; display: grid; gap: 4px; justify-items: center; text-align: center; transform: translateX(-50%); transition: opacity .3s; pointer-events: none; }
     .ap__legende span { color: #8A8784; font-weight: 400; }
     /* Intro en bas à gauche : deux paragraphes (noir puis gris) et un bouton Contact au contour noir. */
     .accueil-v2__intro { position: absolute; left: 64px; bottom: 64px; width: 456px; }
@@ -22066,51 +22069,162 @@ moteurParcours(document.getElementById('doc-gvq'), {
     { nom: 'Roche Diabetes Care', id: 'roche', c: '#5AA2F0', img: 'roche-landing-1750.webp', info: 'Santé · 2018', pos: '100% 50%' },
   ];
   const zoneP = document.querySelector('.accueil-v2__projets');
-  const cartesP = zoneP ? PA.map((p) => {
-    const a = document.createElement('a');
-    a.className = 'ap__carte';
-    if (p.id) { a.href = '#case/' + p.id; a.addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', '#case/' + p.id); dispatchEvent(new PopStateEvent('popstate')); }); }
-    a.innerHTML = '<div class="ap__image"></div><div class="ap__legende"><b></b><span></span></div>';
-    const im = a.querySelector('.ap__image'); im.style.backgroundImage = 'url(' + p.img + ')'; if (p.pos) im.style.backgroundPosition = p.pos;
-    a.querySelector('b').textContent = p.nom; a.querySelector('span').textContent = p.info;
-    a.style.fontWeight = 500; zoneP.append(a); return { el: a, leg: a.querySelector('.ap__legende'), c: p.c };
-  }) : [];
-  let pT = 0, pS = 0, pDerive = 0, pRaf = 0, pAvant = 0;
+  const N = PA.length;
+  // pS : la montée (0 = accueil, innerHeight = carrousel en place) ; pX : la position dans le carrousel.
+  let pT = 0, pS = 0, pXT = 0, pX = 0, pRaf = 0, pFige = 0, gl = null, toile = null, legP = null, navP = null, actifP = -1;
+  const U = {};
   const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro');
-  function poserP(v) {
-    const H = innerHeight, k = Math.min(1, pS / H), L = innerWidth;
-    enHaut().forEach((el) => { el.style.transform = k > 0 ? 'translateY(' + (-k * 100).toFixed(3) + 'vh)' : ''; });
-    zoneP.style.transform = 'translateY(' + ((1 - k) * 100).toFixed(3) + 'vh)';
-    if (k <= 0) return;
-    const pas = 600, total = cartesP.length * pas, pos = Math.max(0, pS - H) * 1.2 + pDerive;
-    cartesP.forEach((o, i) => {
-      const xx = ((i * pas - pos) % total + total) % total - (total - L) / 2;
-      const d = (xx - L / 2) / (L / 2), a = Math.abs(d);
-      const taille = 1 - 0.2 * Math.min(1, a);
-      const etire = 1 + Math.max(0, a - 0.45) * 1.6 + Math.min(0.5, Math.abs(v) * 0.004);
-      const flou = Math.max(0, a - 0.5) * 16 + Math.min(8, Math.abs(v) * 0.05);
-      o.el.style.transform = 'translateX(' + xx.toFixed(1) + 'px) scale(' + (taille * etire).toFixed(3) + ',' + taille.toFixed(3) + ')';
-      // Verre liquide : les vignettes restent droites ; vers les bords, elles se réfractent (étirement),
-      // se troublent et se dédoublent en rouge et bleu (aberration chromatique).
-      const ab = (Math.max(0, a - 0.4) * 14 + Math.min(6, Math.abs(v) * 0.04)) * Math.sign(d || 1);
-      o.el.style.filter = flou > 0.3 || Math.abs(ab) > 0.5 ? 'blur(' + (flou * 0.6).toFixed(1) + 'px) saturate(1.3) drop-shadow(' + ab.toFixed(1) + 'px 0 0 rgba(255,40,90,.45)) drop-shadow(' + (-ab).toFixed(1) + 'px 0 0 rgba(40,140,255,.45))' : 'none';
-      o.leg.style.opacity = Math.max(0, 1 - a * 1.8).toFixed(3);
+  const tailleP = () => Math.round(Math.min(440, innerHeight * 0.5, innerWidth * 0.3));
+  const pasP = () => tailleP() * 1.42;
+  const centreYP = () => Math.round(innerHeight * 0.42);
+  const indexP = () => ((Math.round(pXT / pasP()) % N) + N) % N;
+  function ouvrirP() { const p = PA[indexP()]; if (!p.id) return; history.pushState(null, '', '#case/' + p.id); dispatchEvent(new PopStateEvent('popstate')); }
+  function allerP(k) { pXT = (Math.round(pXT / pasP()) + k) * pasP(); demarrerP(); }
+  function demarrerP() { if (!pRaf) pRaf = requestAnimationFrame(boucleP); }
+  const VS = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
+  // Verre liquide : au centre l'image est nette ; vers les bords elle est comprimée puis étirée
+  // vers l'extérieur, amincie, traînée, et ses canaux rouge et bleu se séparent (arc-en-ciel).
+  const FS = `precision highp float;
+  uniform vec2 R; uniform float D, X, PAS, S, CY, RAD, V, NN;
+  uniform sampler2D T0, T1, T2, T3, T4, T5, T6, T7;
+  uniform vec4 C0, C1, C2, C3, C4, C5, C6, C7;
+  vec4 tex(float i, vec2 uv) {
+    if (i < 0.5) return texture2D(T0, uv * C0.xy + C0.zw); if (i < 1.5) return texture2D(T1, uv * C1.xy + C1.zw);
+    if (i < 2.5) return texture2D(T2, uv * C2.xy + C2.zw); if (i < 3.5) return texture2D(T3, uv * C3.xy + C3.zw);
+    if (i < 4.5) return texture2D(T4, uv * C4.xy + C4.zw); if (i < 5.5) return texture2D(T5, uv * C5.xy + C5.zw);
+    if (i < 6.5) return texture2D(T6, uv * C6.xy + C6.zw); return texture2D(T7, uv * C7.xy + C7.zw);
+  }
+  vec4 carte(vec2 w) {
+    float tot = PAS * NN;
+    float xm = mod(w.x + PAS * 0.5, tot);
+    float fi = floor(xm / PAS);
+    vec2 q = vec2(xm - fi * PAS - PAS * 0.5, w.y);
+    vec2 dd = abs(q) - vec2(S * 0.5 - RAD);
+    float sd = length(max(dd, 0.0)) + min(max(dd.x, dd.y), 0.0) - RAD;
+    float a = clamp(0.5 - sd, 0.0, 1.0);
+    if (a <= 0.0) return vec4(0.0);
+    vec2 uv = clamp(q / S + 0.5, 0.001, 0.999);
+    return vec4(tex(fi, uv).rgb, a);
+  }
+  void main() {
+    vec2 px = vec2(gl_FragCoord.x, R.y * D - gl_FragCoord.y) / D;
+    float cx = R.x * 0.5;
+    float d = (px.x - cx) / cx;
+    float a = abs(d), sg = d < 0.0 ? -1.0 : 1.0;
+    float t = 0.46;
+    float e = max(0.0, a - t);
+    float m = smoothstep(0.0, 0.6, e);
+    float k = clamp(m + min(1.0, abs(V) * 0.015) * 0.3, 0.0, 1.0);
+    float srcA = a <= t ? a : t + e / (1.0 + 4.0 * e);
+    float sx = sg * srcA * cx + X;
+    float sy = (px.y - CY) * (1.0 + 0.9 * m * m) + sin(px.y * 0.025 + d * 6.0) * 10.0 * m;
+    float ab = 1.0 + 34.0 * k, sm = 90.0 * k;
+    vec3 col = vec3(0.0);
+    for (int j = 0; j < 6; j++) {
+      float o = -sg * sm * float(j) / 5.0;
+      vec4 r = carte(vec2(sx + o + sg * ab, sy));
+      vec4 g = carte(vec2(sx + o, sy));
+      vec4 b = carte(vec2(sx + o - sg * ab, sy));
+      col += vec3(mix(1.0, r.r, r.a), mix(1.0, g.g, g.a), mix(1.0, b.b, b.a));
+    }
+    col /= 6.0;
+    float sat = 1.0 + 1.2 * k;
+    float l = dot(col, vec3(0.299, 0.587, 0.114));
+    gl_FragColor = vec4(clamp(mix(vec3(l), col, sat), 0.0, 1.0), 1.0);
+  }`;
+  function initGL() {
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['R', 'D', 'X', 'PAS', 'S', 'CY', 'RAD', 'V', 'NN'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+    PA.forEach((p, i) => {
+      gl.activeTexture(gl.TEXTURE0 + i);
+      const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([239, 238, 234, 255]));
+      ['TEXTURE_WRAP_S', 'TEXTURE_WRAP_T'].forEach((w) => gl.texParameteri(gl.TEXTURE_2D, gl[w], gl.CLAMP_TO_EDGE));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.uniform1i(gl.getUniformLocation(pr, 'T' + i), i);
+      const cl = gl.getUniformLocation(pr, 'C' + i); gl.uniform4f(cl, 1, 1, 0, 0);
+      const f = (p.pos || '50% 50%').split(' ').map((v) => (parseFloat(v) || 0) / 100);
+      const im = new Image(); im.src = p.img;
+      im.decode().then(() => {
+        gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+        const A = im.naturalWidth / im.naturalHeight;   // recadrage « cover » dans un carré
+        if (A > 1) gl.uniform4f(cl, 1 / A, 1, (1 - 1 / A) * f[0], 0); else gl.uniform4f(cl, 1, A, 0, (1 - A) * f[1]);
+        dessinerP(0);
+      }).catch(() => {});
     });
   }
-  function boucleP(n) {
-    const dt = pAvant ? Math.min(50, n - pAvant) : 16; pAvant = n;
-    const avant = pS;
-    pS += (pT - pS) * 0.12; if (Math.abs(pT - pS) < 0.5) pS = pT;
-    if (pS >= innerHeight) pDerive += dt * 0.03;   // une fois en place, les vignettes avancent doucement
-    poserP(pS - avant);
-    pRaf = (pS > 0 || pT > 0) ? requestAnimationFrame(boucleP) : 0;
-    if (!pRaf) pAvant = 0;
+  function placerP() {
+    const S = tailleP(), cy = centreYP();
+    navP.style.top = (cy + S / 2 + 56) + 'px';
+    legP.style.top = (cy + S / 2 + 56 + 56 + 40) + 'px';
   }
+  function dessinerP(v) {
+    if (!gl) return;
+    const dpr = Math.min(1.5, devicePixelRatio || 1), W = zoneP.clientWidth, H = zoneP.clientHeight;
+    if (toile.width !== Math.round(W * dpr) || toile.height !== Math.round(H * dpr)) { toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr); placerP(); }
+    gl.viewport(0, 0, toile.width, toile.height);
+    const S = tailleP();
+    gl.uniform2f(U.R, W, H); gl.uniform1f(U.D, dpr); gl.uniform1f(U.X, pX); gl.uniform1f(U.PAS, pasP()); gl.uniform1f(U.S, S);
+    gl.uniform1f(U.CY, centreYP()); gl.uniform1f(U.RAD, S * 0.16); gl.uniform1f(U.V, v); gl.uniform1f(U.NN, N);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const i = indexP();
+    if (i !== actifP) { actifP = i; legP.querySelector('b').textContent = PA[i].nom; legP.querySelector('span').textContent = PA[i].info; navP.querySelector('[data-ap="0"]').disabled = !PA[i].id; }
+    legP.style.opacity = Math.max(0, 1 - Math.abs(pX - pXT) / (pasP() * 0.35)).toFixed(3);
+  }
+  if (zoneP) {
+    toile = document.createElement('canvas'); toile.className = 'ap__toile'; toile.setAttribute('aria-hidden', 'true');
+    navP = document.createElement('div'); navP.className = 'ap__nav';
+    const ic = (d) => '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">' + d + '</svg>';
+    const tr = 'fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"';
+    navP.innerHTML = '<button type="button" class="ap__bouton" data-ap="-1" aria-label="Projet précédent">' + ic('<path d="M13 8H3m4-4L3 8l4 4" ' + tr + '/>') + '</button>' +
+      '<button type="button" class="ap__bouton" data-ap="0" aria-label="Ouvrir le projet">' + ic('<circle cx="8" cy="8" r="5.5" ' + tr + '/><circle cx="8" cy="8" r="2.2" fill="currentColor"/>') + '</button>' +
+      '<button type="button" class="ap__bouton" data-ap="1" aria-label="Projet suivant">' + ic('<path d="M3 8h10M9 4l4 4-4 4" ' + tr + '/>') + '</button>';
+    legP = document.createElement('div'); legP.className = 'ap__legende'; legP.innerHTML = '<b></b><span></span>';
+    zoneP.append(toile, navP, legP);
+    navP.addEventListener('click', (e) => { const b = e.target.closest('[data-ap]'); if (!b) return; const k = +b.dataset.ap; if (k) allerP(k); else ouvrirP(); });
+    // Glisser pour faire défiler ; un simple clic sur la vignette du centre l'ouvre.
+    let x0 = null, xd = 0, bouge = false;
+    toile.addEventListener('pointerdown', (e) => { x0 = e.clientX; xd = pXT; bouge = false; toile.setPointerCapture(e.pointerId); toile.classList.add('est-saisi'); });
+    toile.addEventListener('pointermove', (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) bouge = true; pXT = xd - dx * 1.4; demarrerP(); });
+    toile.addEventListener('pointerup', (e) => {
+      if (x0 === null) return; toile.classList.remove('est-saisi'); x0 = null;
+      if (bouge) { pXT = Math.round(pXT / pasP()) * pasP(); demarrerP(); return; }
+      const S = tailleP(), r = toile.getBoundingClientRect();
+      if (Math.abs(e.clientX - r.left - r.width / 2) < S / 2 && Math.abs(e.clientY - r.top - centreYP()) < S / 2) ouvrirP();
+    });
+    // Le défilement horizontal du pavé tactile, puis l'aimant sur la vignette la plus proche.
+    zoneP.parentElement.addEventListener('wheel', (e) => {
+      if (pS < innerHeight - 1 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); pXT += e.deltaX; demarrerP();
+      clearTimeout(pFige); pFige = setTimeout(() => { pXT = Math.round(pXT / pasP()) * pasP(); demarrerP(); }, 140);
+    }, { passive: false });
+    addEventListener('keydown', (e) => { if (pS >= innerHeight - 1 && estAccueil() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) allerP(e.key === 'ArrowRight' ? 1 : -1); });
+    addEventListener('resize', () => { pXT = Math.round(pXT / pasP()) * pasP(); pX = pXT; if (pS > 0) dessinerP(0); });
+    try { gl = toile.getContext('webgl', { antialias: false, alpha: false }); if (gl) initGL(); } catch (err) { console.warn('Carrousel : WebGL indisponible', err); gl = null; }
+  }
+  function poserP(v) {
+    const H = innerHeight, k = Math.min(1, pS / H);
+    enHaut().forEach((el) => { el.style.transform = k > 0 ? 'translateY(' + (-k * 100).toFixed(3) + 'vh)' : ''; });
+    zoneP.style.transform = 'translateY(' + ((1 - k) * 100).toFixed(3) + 'vh)';
+    if (k > 0) dessinerP(v);
+  }
+  function boucleP() {
+    pS += (pT - pS) * 0.12; if (Math.abs(pT - pS) < 0.5) pS = pT;
+    const avant = pX;
+    pX += (pXT - pX) * 0.085; if (Math.abs(pXT - pX) < 0.3) pX = pXT;
+    poserP(pX - avant);
+    pRaf = (pS !== pT || pX !== pXT) ? requestAnimationFrame(boucleP) : 0;
+  }
+  // La molette verticale fait seulement monter et descendre le carrousel (comme une page).
   function projetsAccueil(dy) {
     if (!zoneP || !estAccueil()) return false;
     if (pT <= 0 && dy < 0) return false;
-    pT = Math.max(0, pT + dy);
-    if (!pRaf) pRaf = requestAnimationFrame(boucleP);
+    pT = Math.min(innerHeight, Math.max(0, pT + dy));
+    demarrerP();
     return true;
   }
   // En quittant l'accueil (bio, étude, menu), on remet tout en place.
