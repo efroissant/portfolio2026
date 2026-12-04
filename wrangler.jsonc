@@ -1,0 +1,8 @@
+// Cloudflare : le site est publié tel quel (aucune étape de construction).
+{
+  "name": "portfolio2026",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}

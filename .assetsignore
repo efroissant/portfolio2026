@@ -1,0 +1,10 @@
+# Fichiers du dépôt qui ne doivent pas être publiés sur Cloudflare.
+.git
+.github
+.assetsignore
+wrangler.jsonc
+node_modules
+verrou.py
+README.md
+*.textClipping
+.DS_Store
