@@ -11700,6 +11700,8 @@
     .accueil-v2__bonjour p { margin: 0; display: flex; flex-direction: column; }
     .accueil-v2__gris { color: #8A8784; font-weight: 400; }
     .accueil-v2__boutons { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; gap: 8px; }
+    .accueil-v2__boutons { transition: transform .6s cubic-bezier(.76, 0, .24, 1); }
+    .stage.menu-v2-ouvert .accueil-v2__boutons { transform: translate(-50%, 32px); }
     .accueil-v2__rond { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .08); cursor: pointer; transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s; }
     .accueil-v2__rond--large { width: 72px; }
     .accueil-v2__rond:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .1); }
