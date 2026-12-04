@@ -11567,6 +11567,8 @@
   .grille-bouton:hover, .grille-bouton[aria-pressed="true"] { background: #F9B8B3; }
   .grille-bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
   @media (max-width: 767px) { .grille-bouton, .grille-calque.est-visible { display: none; } }
+  /* Bouton carré et calque de grille cachés partout. */
+  html body .grille-bouton.grille-bouton, html body .grille-calque.grille-calque { display: none !important; }
   /* Page Projets (menu) : de grandes vignettes noires en une colonne centrée, le visuel au centre,
      l'étiquette et le nom en bas à gauche. */
   .page-projets { position: fixed; inset: 0; z-index: 35;   /* sous la barre du haut (40) */ overflow-y: auto; overscroll-behavior: contain; background: #FFFFFF; padding: 64px 24px 24px; box-sizing: border-box; }
@@ -11695,7 +11697,7 @@
     html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { display: none !important; }
     html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
     .accueil-v2 > * { pointer-events: auto; }
-    .accueil-v2__bonjour { position: absolute; left: 24px; top: 88px; display: flex; align-items: center; gap: 16px; }
+    .accueil-v2__bonjour { position: absolute; left: 64px; top: 88px; display: flex; align-items: center; gap: 16px; }
     .accueil-v2__photo { width: 64px; height: 64px; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
     .accueil-v2__bonjour p { margin: 0; display: flex; flex-direction: column; }
     .accueil-v2__gris { color: #8A8784; font-weight: 400; }
@@ -11714,12 +11716,12 @@
     .accueil-v2__rond .off { display: none; }
     .accueil-v2__rond[aria-pressed="true"] .on { display: none; }
     .accueil-v2__rond[aria-pressed="true"] .off { display: inline; }
-    .accueil-v2__chiffres { position: absolute; right: 24px; bottom: 64px; width: 312px; margin: 0; display: grid; gap: 16px; }
+    .accueil-v2__chiffres { position: absolute; right: 64px; bottom: 64px; width: 312px; margin: 0; display: grid; gap: 16px; }
     .accueil-v2__chiffres div { display: flex; justify-content: space-between; gap: 24px; }
     .accueil-v2__chiffres dt { color: #8A8784; font-weight: 400; }
     .accueil-v2__chiffres dd { margin: 0; }
     /* Intro en bas à gauche : deux paragraphes (noir puis gris) et un bouton Contact au contour noir. */
-    .accueil-v2__intro { position: absolute; left: 24px; bottom: 64px; width: 456px; }
+    .accueil-v2__intro { position: absolute; left: 64px; bottom: 64px; width: 456px; }
     .accueil-v2__intro p { margin: 0 0 16px; }
     .accueil-v2__intro p + p { color: #8A8784; font-weight: 400; margin-bottom: 32px; }
     .accueil-v2__contact { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 1.5px solid #1C1917; border-radius: 999px; color: #1C1917; text-decoration: none; transition: background .3s cubic-bezier(.76, 0, .24, 1), color .3s cubic-bezier(.76, 0, .24, 1); }
