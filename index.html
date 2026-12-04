@@ -22262,10 +22262,18 @@ moteurParcours(document.getElementById('doc-gvq'), {
     poserP(pX - avant);
     pRaf = (pS !== pT || pX !== pXT) ? requestAnimationFrame(boucleP) : 0;
   }
-  // La molette verticale fait seulement monter et descendre le carrousel (comme une page).
+  // La molette fait monter le carrousel, puis défiler les vignettes.
   function projetsAccueil(dy) {
     if (!zoneP || !estAccueil()) return false;
     if (pT <= 0 && dy < 0) return false;
+    // Une fois en place, la molette fait défiler les vignettes ; en remontant, on revient à la
+    // première, puis la page redescend vers l'accueil.
+    if (pT >= innerHeight && (dy > 0 || pXT > 0)) {
+      pXT = dy > 0 ? pXT + dy * 1.2 : Math.max(0, pXT + dy * 1.2);
+      clearTimeout(pFige); pFige = setTimeout(() => { pXT = Math.round(pXT / pasP()) * pasP(); demarrerP(); }, 160);
+      demarrerP();
+      return true;
+    }
     pT = Math.min(innerHeight, Math.max(0, pT + dy));
     demarrerP();
     return true;
