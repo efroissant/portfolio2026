@@ -11692,7 +11692,7 @@
     html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2 { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
     html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2 { display: none !important; }
     /* Sur la bio : seuls les boutons ronds restent (la maison ramène à l'accueil). */
-    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres) { display: none !important; }
+    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { display: none !important; }
     html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
     .accueil-v2 > * { pointer-events: auto; }
     .accueil-v2__bonjour { position: absolute; left: 24px; top: 88px; display: flex; align-items: center; gap: 16px; }
@@ -11718,9 +11718,16 @@
     .accueil-v2__chiffres div { display: flex; justify-content: space-between; gap: 24px; }
     .accueil-v2__chiffres dt { color: #8A8784; font-weight: 400; }
     .accueil-v2__chiffres dd { margin: 0; }
+    /* Intro en bas à gauche : deux paragraphes (noir puis gris) et un bouton Contact au contour noir. */
+    .accueil-v2__intro { position: absolute; left: 24px; bottom: 64px; width: 456px; }
+    .accueil-v2__intro p { margin: 0 0 16px; }
+    .accueil-v2__intro p + p { color: #8A8784; font-weight: 400; margin-bottom: 32px; }
+    .accueil-v2__contact { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 1.5px solid #1C1917; border-radius: 999px; color: #1C1917; text-decoration: none; transition: background .3s cubic-bezier(.76, 0, .24, 1), color .3s cubic-bezier(.76, 0, .24, 1); }
+    .accueil-v2__contact:hover { background: #1C1917; color: #FFFFFF; }
+    .accueil-v2__contact:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
     /* Sur l'accueil, le bonjour remplace « Manu ». */
     html body .stage:not(.bio-ouverte):not(.a-un-doc) .lien-manu.lien-manu { display: none !important; }
-    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres) { display: none !important; }
+    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { display: none !important; }
   }
 
   /* Accueil (grand écran) : les vignettes des projets sont cachées (les projets restent dans Menu → Projets). */
@@ -11772,8 +11779,8 @@
     html body .stage.menu-v2-ouvert .accueil-v2.accueil-v2.accueil-v2 { z-index: 61; display: block !important; transition: none; }
     /* À la fermeture, la nav reste devant le panneau le temps qu'il s'efface (sinon elle disparaît puis réapparaît). */
     html body .stage .accueil-v2.accueil-v2.accueil-v2 { transition: z-index 0s .9s; }
-    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
-    html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres) { opacity: 0; pointer-events: none; }
+    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
+    html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { opacity: 0; pointer-events: none; }
     /* L'ancien bouton « Menu » en haut à droite n'est plus utile (sauf dans les études de cas). */
     html body .stage.menu-v2-ouvert .note-bas { opacity: 0 !important; }
     html body .stage:not(.a-un-doc) .menubar .nav-index.nav-index { visibility: hidden !important; pointer-events: none !important; }
@@ -12290,6 +12297,11 @@
       <button type="button" class="accueil-v2__rond" data-v2="accueil" aria-label="Accueil"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.2 8 2.5l5.5 4.7V13.5H9.8V10H6.2v3.5H2.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
       <button type="button" class="accueil-v2__rond" data-v2="son" aria-label="Couper le son" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="on" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="off" d="m10.5 6 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
       <button type="button" class="accueil-v2__rond accueil-v2__rond--large" data-v2="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-v2"><svg class="burger-svg" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 5.6h11.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M2.4 10.4h11.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="accueil-v2__intro">
+      <p>Designer UX/UI à Montréal. Six ans en design de produits numériques, avec des projets très variés pour Air Canada, Loblaw, Mattel, Nickelodeon et Roche.</p>
+      <p>Avant le design, j’ai passé dix ans en relation client. Aujourd’hui, j’étudie aussi la psychologie et je m’intéresse à ce qui fait hésiter les gens devant un écran, juste avant de cliquer.</p>
+      <a class="accueil-v2__contact" href="mailto:efroissant@outlook.com" data-ecrire>Contact</a>
     </div>
     <dl class="accueil-v2__chiffres">
       <div><dt>Études de cas</dt><dd>03</dd></div>
@@ -21982,7 +21994,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const c = cadre(), b = bioEl();
     const en = v > 0 && v < 1;
     if (c) c.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
-    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
+    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
     if (b) b.style.transform = en ? 'translateY(' + ((1 - v) * 100).toFixed(3) + 'vh)' : '';
     if (v >= 1) stage.classList.remove('passage-bio');
     if (v <= 0 && cx <= 0 && stage.classList.contains('bio-ouverte')) {
@@ -22033,7 +22045,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     cx = x = o ? 1 : 0;
     stage.classList.remove('passage-bio');
     const c = cadre(), b = bioEl();
-    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres').forEach((el) => { el.style.transform = ''; });
+    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro').forEach((el) => { el.style.transform = ''; });
   }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   // La hauteur du texte de la bio, pour savoir quand la photo l'emporte.
   const hautBio = document.querySelector('#bio2 .bio2__haut');
