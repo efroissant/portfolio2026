@@ -11771,7 +11771,9 @@
     .menu-v2__liste li:nth-child(1) { --k: 1; } .menu-v2__liste li:nth-child(2) { --k: 2; } .menu-v2__liste li:nth-child(3) { --k: 3; }
     .menu-v2__liste li:nth-child(4) { --k: 4; } .menu-v2__liste li:nth-child(5) { --k: 5; } .menu-v2__liens { --k: 7; }
     /* Les boutons ronds restent devant le panneau ; le bonjour et les chiffres s'effacent. */
-    html body .stage.menu-v2-ouvert .accueil-v2.accueil-v2.accueil-v2 { z-index: 61; display: block !important; }
+    html body .stage.menu-v2-ouvert .accueil-v2.accueil-v2.accueil-v2 { z-index: 61; display: block !important; transition: none; }
+    /* À la fermeture, la nav reste devant le panneau le temps qu'il s'efface (sinon elle disparaît puis réapparaît). */
+    html body .stage .accueil-v2.accueil-v2.accueil-v2 { transition: z-index 0s .9s; }
     html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
     html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres) { opacity: 0; pointer-events: none; }
     /* L'ancien bouton « Menu » en haut à droite n'est plus utile (sauf dans les études de cas). */
