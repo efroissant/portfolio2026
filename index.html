@@ -11703,6 +11703,10 @@
     .accueil-v2__photo { width: 64px; height: 64px; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
     .accueil-v2__bonjour p { margin: 0; display: flex; flex-direction: column; }
     .accueil-v2__gris { color: #8A8784; font-weight: 400; }
+    /* Le texte du bonjour arrive un peu de la droite, de flou et transparent à net. */
+    @keyframes bonjour-arrivee { from { opacity: 0; transform: translateX(24px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    .accueil-v2__bonjour p > span { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .3s both; }
+    .accueil-v2__bonjour p > span + span { animation-delay: .45s; }
     .accueil-v2__boutons { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; gap: 8px; }
     .accueil-v2__boutons { transition: transform .6s cubic-bezier(.76, 0, .24, 1); }
     .stage.menu-v2-ouvert .accueil-v2__boutons { transform: translate(-50%, 32px); }
