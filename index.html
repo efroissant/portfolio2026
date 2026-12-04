@@ -11696,7 +11696,7 @@
     html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2 { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
     html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2 { display: none !important; }
     /* Sur la bio : seuls les boutons ronds restent (la maison ramène à l'accueil). */
-    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { display: none !important; }
+    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
     html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
     .accueil-v2 > * { pointer-events: auto; }
     .accueil-v2__bonjour { position: absolute; left: 64px; top: 88px; display: flex; align-items: center; gap: 16px; }
@@ -11726,6 +11726,14 @@
     .accueil-v2__chiffres div { display: flex; justify-content: space-between; gap: 24px; }
     .accueil-v2__chiffres dt { color: #8A8784; font-weight: 400; }
     .accueil-v2__chiffres dd { margin: 0; }
+    /* Carrousel des projets sous l'accueil : il remonte à la molette ; nettes au centre,
+       les vignettes s'étirent, floutent et prennent la couleur du projet vers les bords. */
+    .accueil-v2__projets { position: absolute; inset: 0; z-index: -1; overflow: hidden; transform: translateY(100vh); pointer-events: none !important; }
+    .ap__carte { position: absolute; left: 0; top: 50%; width: 520px; margin: -196px 0 0 -260px; color: #1C1917; text-decoration: none; pointer-events: auto; will-change: transform, filter; }
+    .ap__carte:not([href]) { cursor: default; }
+    .ap__image { width: 520px; height: 352px; background: #EFEEEA center / cover no-repeat; }
+    .ap__legende { display: flex; justify-content: space-between; gap: 24px; margin-top: 16px; }
+    .ap__legende span { color: #8A8784; font-weight: 400; }
     /* Intro en bas à gauche : deux paragraphes (noir puis gris) et un bouton Contact au contour noir. */
     .accueil-v2__intro { position: absolute; left: 64px; bottom: 64px; width: 456px; }
     .accueil-v2__intro p { margin: 0 0 16px; }
@@ -11735,7 +11743,7 @@
     .accueil-v2__contact:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
     /* Sur l'accueil, le bonjour remplace « Manu ». */
     html body .stage:not(.bio-ouverte):not(.a-un-doc) .lien-manu.lien-manu { display: none !important; }
-    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { display: none !important; }
+    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
   }
 
   /* Accueil (grand écran) : les vignettes des projets sont cachées (les projets restent dans Menu → Projets). */
@@ -11787,8 +11795,8 @@
     html body .stage.menu-v2-ouvert .accueil-v2.accueil-v2.accueil-v2 { z-index: 61; display: block !important; transition: none; }
     /* À la fermeture, la nav reste devant le panneau le temps qu'il s'efface (sinon elle disparaît puis réapparaît). */
     html body .stage .accueil-v2.accueil-v2.accueil-v2 { transition: z-index 0s .9s; }
-    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
-    html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro) { opacity: 0; pointer-events: none; }
+    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
+    html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { opacity: 0; pointer-events: none; }
     /* L'ancien bouton « Menu » en haut à droite n'est plus utile (sauf dans les études de cas). */
     html body .stage.menu-v2-ouvert .note-bas { opacity: 0 !important; }
     html body .stage:not(.a-un-doc) .menubar .nav-index.nav-index { visibility: hidden !important; pointer-events: none !important; }
@@ -12306,6 +12314,7 @@
       <button type="button" class="accueil-v2__rond" data-v2="son" aria-label="Couper le son" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="on" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="off" d="m10.5 6 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
       <button type="button" class="accueil-v2__rond accueil-v2__rond--large" data-v2="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-v2"><svg class="burger-svg" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 5.6h11.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M2.4 10.4h11.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
     </div>
+    <div class="accueil-v2__projets" aria-label="Projets"></div>
     <div class="accueil-v2__intro">
       <p>Designer UX/UI à Montréal. Six ans en design de produits numériques, avec des projets très variés pour Air Canada, Loblaw, Mattel, Nickelodeon et Roche.</p>
       <p>Avant le design, j’ai passé dix ans en relation client. Aujourd’hui, j’étudie aussi la psychologie et je m’intéresse à ce qui fait hésiter les gens devant un écran, juste avant de cliquer.</p>
@@ -21985,7 +21994,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (stage.classList.contains('menu-v2-ouvert')) { e.preventDefault(); return; }   // le menu ouvert : la page ne défile pas
     const dy = e.deltaY * unite(e);
     if (p > 0.001 || cible > 0) { e.preventDefault(); e.stopPropagation(); molette(dy); return; }
-    if (passage(dy)) { e.preventDefault(); e.stopPropagation(); return; }
+    if (passage(dy) || projetsAccueil(dy)) { e.preventDefault(); e.stopPropagation(); return; }
     if (dy > 0 && auBout()) { e.preventDefault(); e.stopPropagation(); molette(dy); }
   }, { capture: true, passive: false });
   // (Éteint, voir UNE_PAGE) L'accueil et la bio formaient une seule longue page : la molette fait monter les projets
@@ -22002,7 +22011,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const c = cadre(), b = bioEl();
     const en = v > 0 && v < 1;
     if (c) c.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
-    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
+    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
     if (b) b.style.transform = en ? 'translateY(' + ((1 - v) * 100).toFixed(3) + 'vh)' : '';
     if (v >= 1) stage.classList.remove('passage-bio');
     if (v <= 0 && cx <= 0 && stage.classList.contains('bio-ouverte')) {
@@ -22044,6 +22053,63 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (dy < 0 && b && cx >= 1 && b.scrollTop <= 0 && stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) { cx = Math.max(cx, 1); x = Math.max(x, 1); versX(1 + dy / innerHeight); return true; }
     return false;
   }
+  // Carrousel des projets sous l'accueil. S : le défilement virtuel (lissé) ; les 100 premiers vh
+  // font monter le carrousel et partir l'accueil, la suite fait avancer les vignettes.
+  const PA = [
+    { nom: 'Shoppers Drug Mart', id: 'loblaw', c: '#F05454', img: 'lob-pharmacienne.webp', info: 'Pharmacie · 2021–23' },
+    { nom: 'Groupe Voyage Québec', id: 'gvq', c: '#F5C044', img: 'gvq-vignette-2000.webp', info: 'Voyage · 2024', pos: '0 50%' },
+    { nom: 'Roche Diabetes Care', id: 'roche', c: '#5AA2F0', img: 'roche-strategy-1064.webp', info: 'Santé · 2018' },
+    { nom: 'Clinique Beaconsfield', c: '#29D177', img: 'clinique-beaconsfield-599.jpg', info: 'Étude à venir', pos: '50% 0' },
+  ];
+  const zoneP = document.querySelector('.accueil-v2__projets');
+  const cartesP = zoneP ? [...PA, ...PA].map((p) => {
+    const a = document.createElement('a');
+    a.className = 'ap__carte';
+    if (p.id) { a.href = '#case/' + p.id; a.addEventListener('click', (e) => { e.preventDefault(); history.pushState(null, '', '#case/' + p.id); dispatchEvent(new PopStateEvent('popstate')); }); }
+    a.innerHTML = '<div class="ap__image"></div><div class="ap__legende"><b></b><span></span></div>';
+    const im = a.querySelector('.ap__image'); im.style.backgroundImage = 'url(' + p.img + ')'; if (p.pos) im.style.backgroundPosition = p.pos;
+    a.querySelector('b').textContent = p.nom; a.querySelector('span').textContent = p.info;
+    a.style.fontWeight = 500; zoneP.append(a); return { el: a, leg: a.querySelector('.ap__legende'), c: p.c };
+  }) : [];
+  let pT = 0, pS = 0, pDerive = 0, pRaf = 0, pAvant = 0;
+  const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro');
+  function poserP(v) {
+    const H = innerHeight, k = Math.min(1, pS / H), L = innerWidth;
+    enHaut().forEach((el) => { el.style.transform = k > 0 ? 'translateY(' + (-k * 100).toFixed(3) + 'vh)' : ''; });
+    zoneP.style.transform = 'translateY(' + ((1 - k) * 100).toFixed(3) + 'vh)';
+    if (k <= 0) return;
+    const pas = 600, total = cartesP.length * pas, pos = Math.max(0, pS - H) * 1.2 + pDerive;
+    cartesP.forEach((o, i) => {
+      const xx = ((i * pas - pos) % total + total) % total - (total - L) / 2;
+      const d = (xx - L / 2) / (L / 2), a = Math.abs(d);
+      const taille = 1 - 0.2 * Math.min(1, a);
+      const etire = 1 + Math.max(0, a - 0.45) * 1.6 + Math.min(0.5, Math.abs(v) * 0.004);
+      const flou = Math.max(0, a - 0.5) * 16 + Math.min(8, Math.abs(v) * 0.05);
+      o.el.style.transform = 'translateX(' + xx.toFixed(1) + 'px) scale(' + (taille * etire).toFixed(3) + ',' + taille.toFixed(3) + ')';
+      o.el.style.filter = flou > 0.3 ? 'blur(' + flou.toFixed(1) + 'px) saturate(1.5) drop-shadow(' + (d * 24).toFixed(0) + 'px 0 16px ' + o.c + ')' : 'none';
+      o.leg.style.opacity = Math.max(0, 1 - a * 1.8).toFixed(3);
+    });
+  }
+  function boucleP(n) {
+    const dt = pAvant ? Math.min(50, n - pAvant) : 16; pAvant = n;
+    const avant = pS;
+    pS += (pT - pS) * 0.12; if (Math.abs(pT - pS) < 0.5) pS = pT;
+    if (pS >= innerHeight) pDerive += dt * 0.03;   // une fois en place, les vignettes avancent doucement
+    poserP(pS - avant);
+    pRaf = (pS > 0 || pT > 0) ? requestAnimationFrame(boucleP) : 0;
+    if (!pRaf) pAvant = 0;
+  }
+  function projetsAccueil(dy) {
+    if (!zoneP || !estAccueil()) return false;
+    if (pT <= 0 && dy < 0) return false;
+    pT = Math.max(0, pT + dy);
+    if (!pRaf) pRaf = requestAnimationFrame(boucleP);
+    return true;
+  }
+  // En quittant l'accueil (bio, étude, menu), on remet tout en place.
+  function remettreP() { if (!zoneP || estAccueil()) return; cancelAnimationFrame(pRaf); pRaf = 0; pT = pS = 0; poserP(0); }
+  new MutationObserver(remettreP).observe(stage, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('hashchange', remettreP); addEventListener('popstate', () => setTimeout(remettreP, 0));
   // La bio ouverte ou fermée autrement (menu, liens) : on se met d'accord.
   new MutationObserver(() => {
     // Seulement quand la bio s'ouvre ou se ferme, et pas par le défilement lui-même.
@@ -22056,7 +22122,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     cx = x = o ? 1 : 0;
     stage.classList.remove('passage-bio');
     const c = cadre(), b = bioEl();
-    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro').forEach((el) => { el.style.transform = ''; });
+    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = ''; });
   }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   // La hauteur du texte de la bio, pour savoir quand la photo l'emporte.
   const hautBio = document.querySelector('#bio2 .bio2__haut');
