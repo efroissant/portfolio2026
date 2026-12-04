@@ -11757,7 +11757,7 @@
     .accueil-v2__rond .off { display: none; }
     .accueil-v2__rond[aria-pressed="true"] .on { display: none; }
     .accueil-v2__rond[aria-pressed="true"] .off { display: inline; }
-    .accueil-v2__chiffres { position: absolute; right: 64px; bottom: 64px; width: 312px; margin: 0; display: grid; gap: 16px; }
+    .accueil-v2__chiffres { position: absolute; right: 64px; bottom: 64px; width: 312px; margin: 0; display: grid; gap: 0; }
     .accueil-v2__chiffres div { display: flex; justify-content: space-between; gap: 24px; }
     .accueil-v2__chiffres dt { color: #8A8784; font-weight: 400; }
     .accueil-v2__chiffres dd { margin: 0; }
@@ -11774,8 +11774,10 @@
     .ap__legende span { color: #8A8784; font-weight: 400; }
     /* Intro en bas à gauche : deux paragraphes (noir puis gris) et un bouton Contact au contour noir. */
     .accueil-v2__intro { position: absolute; left: 64px; bottom: 64px; width: 456px; }
-    .accueil-v2__intro p { margin: 0 0 16px; }
+    .accueil-v2__intro p { margin: 0 0 24px; }
     .accueil-v2__intro p + p { color: #8A8784; font-weight: 400; margin-bottom: 32px; }
+    /* Un seul interlignage sur tout l'accueil : 16 px sur 24 px, sans écart en plus entre les lignes. */
+    html body .stage .accueil-v2 :is(.accueil-v2__bonjour p, .accueil-v2__bonjour span, .accueil-v2__intro p, .accueil-v2__chiffres dt, .accueil-v2__chiffres dd, .ap__legende b, .ap__legende span) { font-size: 16px; line-height: 24px; }
     .accueil-v2__contact { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 1.5px solid #1C1917; border-radius: 999px; color: #1C1917; text-decoration: none; transition: background .3s cubic-bezier(.76, 0, .24, 1), color .3s cubic-bezier(.76, 0, .24, 1); }
     .accueil-v2__contact:hover { background: #1C1917; color: #FFFFFF; }
     .accueil-v2__contact:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
