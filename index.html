@@ -11718,6 +11718,13 @@
 
   /* Accueil (grand écran) : les vignettes des projets sont cachées (les projets restent dans Menu → Projets). */
   @media (min-width: 1024px) { html body .stage .accueil-droite .carrousel-projets.carrousel-projets { visibility: hidden !important; pointer-events: none !important; } }
+
+  /* Accueil v2 : la barre du haut (z 40) couvrait le haut des boutons ronds ; ils passent devant,
+     sauf quand le menu est ouvert. */
+  @media (min-width: 1024px) {
+    html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2.accueil-v2 { z-index: 41; }
+    html body .stage:has(.nav-index.est-ouvert) .accueil-v2.accueil-v2 { z-index: 30; }
+  }
 </style>
 </head>
 <body>
