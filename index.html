@@ -11985,6 +11985,28 @@
     /* Le bloc Info / Services des études : 3 colonnes, à la marge de 64 px. */
     html body .stage :is(#doc-gvq, #doc-roche).doc .uc-info.uc-info { left: 64px !important; width: calc(max(72px, (100vw - 392px) / 12) * 3 + 48px) !important; }
   }
+
+  /* Formulaire patient (étude Shoppers) : un titre, et des listes au même
+     style que le champ de dose. Contour gris, bleu quand la liste est ouverte,
+     et le libellé qui monte en petit au-dessus du champ dès qu'on l'ouvre. */
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__titre:not(#_):not(#_) { margin: 0 0 16px !important; font-size: 20px !important; line-height: 28px !important; font-weight: 500 !important; color: var(--encre) !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs:not(#_):not(#_) { padding-top: 24px; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__champ.cs__champ:not(#_):not(#_) { grid-template-columns: minmax(0, 1fr) 12px; height: 56px; background: #FFFFFF !important; border: 1px solid #D6D3D1 !important; border-radius: var(--r-controle) !important; outline: 0 !important; box-shadow: none !important; transition: height 420ms cubic-bezier(.22, 1, .36, 1), opacity 320ms ease, margin 420ms cubic-bezier(.22, 1, .36, 1), transform 420ms cubic-bezier(.22, 1, .36, 1), border-color 120ms linear, box-shadow 120ms linear; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__champ.cs__champ.ouvert:not(#_):not(#_) { border-color: #0A6EBD !important; box-shadow: 0 0 0 4px rgba(10, 110, 189, .15) !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__champ + .cs__champ:not(#_):not(#_) { margin-top: 32px !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__champ--ajout.cs__champ--ajout:not(#_):not(#_) { height: 0; margin-top: 0 !important; border-width: 0 !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe.trois .cs__champ--ajout.cs__champ--ajout:not(#_):not(#_) { height: 56px; margin-top: 32px !important; border-width: 1px !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__nom:not(#_):not(#_) { position: absolute; left: 16px; top: 14px; font-size: 20px !important; line-height: 28px !important; font-weight: 400 !important; color: #57534E !important; pointer-events: none; transition: top 200ms cubic-bezier(.22, 1, .36, 1), left 200ms cubic-bezier(.22, 1, .36, 1), font-size 200ms cubic-bezier(.22, 1, .36, 1), line-height 200ms cubic-bezier(.22, 1, .36, 1); }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__champ:is(.ouvert, .rempli) .cs__nom:not(#_):not(#_) { left: 0; top: -29px; font-size: 14px !important; line-height: 20px !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__val:not(#_):not(#_) { grid-column: 1; text-align: left; opacity: 0; color: #A8A29E !important; transition: opacity 160ms ease; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__champ:is(.ouvert, .rempli) .cs__val:not(#_):not(#_) { opacity: 1; transition-delay: 80ms; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__champ.rempli .cs__val:not(#_):not(#_) { color: var(--encre) !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__fleche:not(#_):not(#_) { grid-column: 2; }
+  @media (prefers-reduced-motion: reduce) { html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe :is(.cs__nom, .cs__val):not(#_):not(#_) { transition: none !important; } }
+
+  /* La jauge d'inclusivité était blanche sur blanc : texte gris, piste gris clair. */
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe :is(.cs__jauge-nom, .cs__jauge-val):not(#_):not(#_) { color: #57534E !important; }
+  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__jauge-piste:not(#_):not(#_) { background: #EFEFEB !important; }
 </style>
 </head>
 <body>
@@ -13577,6 +13599,7 @@
         <section class="uc__bloc">
           <p class="uc__fort">De «&nbsp;Sexe&nbsp;» à sexe, genre et pronoms.</p>
           <div class="sexe uc__anime" role="img" aria-label="Animation : un seul champ « Sexe », puis les champs « Genre » et « Pronoms » s’ajoutent dessous. Le curseur ouvre chaque liste et choisit une réponse : Féminin, Personne non binaire, iel. Chaque liste propose aussi « Ne souhaite pas répondre ».">
+            <p class="cs__titre">Formulaire patient</p>
             <div class="cs__jauge" role="presentation"><span class="cs__jauge-nom">Inclusivité</span><span class="cs__jauge-val">0&nbsp;%</span><span class="cs__jauge-piste"><i></i></span></div>
             <div class="cs">
               <div class="cs__champ" data-champ="sexe"><span class="cs__nom">Sexe</span><span class="cs__val">Choisir</span><span class="cs__fleche" aria-hidden="true"></span>
@@ -20944,6 +20967,10 @@ document.addEventListener('click', (e) => {
       for (const c of champs) {
         if (!visibles.has(sexe)) break;
         vers(c, 0.82); await attendre(750); await clic();
+        // La liste s'ouvre vers le haut quand elle déborderait sous le panneau.
+        const cadre = sexe.closest('.zn__panneau') || sexe, liste = c.querySelector('.cs__liste');
+        const bas = cadre.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom, haut = c.getBoundingClientRect().top - cadre.getBoundingClientRect().top;
+        c.classList.toggle('haut', liste.offsetHeight + 8 > bas && haut > bas);
         c.classList.add('ouvert'); await attendre(450);
         const li = option(c);
         vers(li, 0.3); await attendre(700);
