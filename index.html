@@ -13017,6 +13017,12 @@
           <li><strong>8&nbsp;mois</strong><span>de l’accueil au paiement</span></li>
         </ul>
 
+        <section class="uc__bloc uc__role">
+          <h2 class="uc__label">Mon rôle</h2>
+          <p class="uc__fort">Seul en design, de l’accueil au paiement.</p>
+          <p class="uc__petit">J’ai conçu seul l’expérience d’Avenue, de l’accueil au paiement&nbsp;: le parcours, les interfaces et le prototype dans Figma. Je travaillais avec deux PO et une équipe de développement à distance, sans recherche terrain&nbsp;: chaque choix devait s’appuyer sur des réflexes que les gens ont déjà.</p>
+        </section>
+
         <section class="uc__bloc uc__choix uc__charge">
           <h2 class="uc__label">En réduisant la charge</h2>
           <p class="uc__fort">Quarante sessions, c’est trop. Dix à la fois, ça se lit.</p>
@@ -13092,6 +13098,12 @@
           <p class="uc__enonce">Pour le Mois du diabète, chaque selfie retourné publié déclenchait un don de 5&nbsp;$ à la recherche.</p>
           <p class="uc__corps">Mais le client imposait aussi une publicité produit. Il fallait qu’elle se voie, sans casser l’élan de ceux qui participaient.</p>
         </header>
+
+        <section class="uc__bloc uc__role">
+          <h2 class="uc__label">Mon rôle</h2>
+          <p class="uc__fort">La direction artistique et l’UX, en un mois.</p>
+          <p class="uc__petit">Avec Cossette, j’ai assuré la direction artistique et l’UX/UI du site de la campagne, aux côtés d’un lead UX et d’un directeur de création&nbsp;: du mapping des concepts au parcours, du formulaire à la place de la pub, jusqu’aux écrans dans Sketch. En un mois.</p>
+        </section>
 
         <section class="uc__bloc uc__contexte-roche" data-l="5">
           <h2 class="uc__label">Le contexte</h2>
@@ -21460,6 +21472,7 @@ moteurParcours(document.getElementById('doc-roche'), {
   cartes: (page) => ({
     intro: page.querySelector(':scope > .uc__intro'),
     tete: page.querySelector(':scope > .uc__tete'),
+    role: page.querySelector(':scope > .uc__role'),
     contexte: page.querySelector(':scope > .uc__contexte-roche'),
     concepts: page.querySelector(':scope > .uc__concepts'),
     benchmark: page.querySelector(':scope > .uc__selfie-texte'),
@@ -21481,6 +21494,7 @@ moteurParcours(document.getElementById('doc-roche'), {
     const lIntro = Math.max(L(5), sousTitre ? Math.ceil(sousTitre.scrollWidth) + 48 + 8 : 0);
     // La carte 1 est retirée : ses infos sont dans le bloc en haut à gauche.
     poser(c.tete, x, haut, L(6), H); x += L(6) + G;
+    if (c.role) { poser(c.role, x, haut, L(5), H); x += L(5) + G; }
     const cam1 = x;   // la caméra se cale sur cette carte avant de descendre
     poser(c.contexte, x, haut, L(5), H);
     // Rangée 2 : on descend, puis on repart vers la droite.
@@ -21507,7 +21521,7 @@ moteurParcours(document.getElementById('doc-roche'), {
     return {
       points: [{ x: 0, y: 0 }, { x: cam1, y: 0 }, { x: cam1, y: pas }, { x: cam2, y: pas }, { x: cam2, y: 0 }, { x: cam3, y: 0 }],
       coins: [cam1, cam1 + pas, cam2 + pas, cam2 + pas * 2],
-      ordre: [c.tete, c.contexte, c.concepts, c.benchmark, c.selfie, c.don, c.archi, c.flux, c.formulaire, c.pub, c.site, c.resultat],
+      ordre: [c.tete, c.role, c.contexte, c.concepts, c.benchmark, c.selfie, c.don, c.archi, c.flux, c.formulaire, c.pub, c.site, c.resultat],
     };
   },
 });
@@ -21520,6 +21534,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     voyageurs: page.querySelector(':scope > .uc__accueil--voyageurs'),
     tete: page.querySelector(':scope > .uc__tete'),
     chiffres: page.querySelector(':scope > .uc__chiffres'),
+    role: page.querySelector(':scope > .uc__role'),
     charge: page.querySelector(':scope > .uc__charge'),
     honnete: page.querySelector(':scope > .uc__honnete'),
     reflexes: page.querySelector(':scope > .uc__reflexes'),
@@ -21535,7 +21550,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     // Les cartes : 4 colonnes d'une grille de 8, centrées dans l'écran (le rail est réduit à 80 %).
     const col8 = (W - 48 - 7 * 24) / 8, ecran = 4 * col8 + 3 * 24;
     const largeur = Math.round(ecran / 0.8), x0 = Math.round(((W - ecran) / 2 - reserve) / 0.8);
-    const ordre = [c.nom, c.accueil, c.voyageurs, c.tete, c.chiffres, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
+    const ordre = [c.nom, c.accueil, c.voyageurs, c.tete, c.chiffres, c.role, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
     // Les cartes noires à visuel : la même marge tout autour du visuel, la hauteur suit l'image.
     const MARGE = 80;   // 64 px à l'écran (rail à 80 %)
     const hauteur = (el) => {
