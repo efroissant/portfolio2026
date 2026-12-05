@@ -11056,7 +11056,7 @@
        la même place qu'avant (colonne 4). */
     html body .stage #doc-loblaw.doc.doc:not(.doc--edito) { left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; }
     html body .stage #doc-loblaw.doc:not(.doc--edito) .parcours-rail {
-      transform: translateX(calc(24px + 3 * (max(94px, (100vw - 48px - 11 * 24px) / 12) + 24px))) scale(.8) !important;
+      transform: translateX(calc(64px + 3 * (max(72px, (100vw - 392px) / 12) + 24px))) scale(.8) !important;
       transform-origin: 0 var(--echelle-y, 50%) !important;
     }
     html body .stage #doc-loblaw.doc:not(.doc--edito) .doc__win.doc__win { -webkit-mask-image: none !important; mask-image: none !important; }
@@ -11348,7 +11348,7 @@
      fil entre les cartes, numéros d'étape, flèches, titres en Geist 44, texte en 20. */
   @media (min-width: 1024px) {
     html body .stage #doc-roche.doc.doc.doc { left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; --cobalt: #1C1917 !important; }
-    html body .stage #doc-roche.doc .parcours-rail { transform: translateX(calc(24px + 3 * (max(94px, (100vw - 48px - 11 * 24px) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
+    html body .stage #doc-roche.doc .parcours-rail { transform: translateX(calc(64px + 3 * (max(72px, (100vw - 392px) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
     html body .stage #doc-roche.doc .doc__win.doc__win { -webkit-mask-image: none !important; mask-image: none !important; }
     html body .stage #doc-roche.doc .panneaux-voile, html body .stage #doc-roche.doc .panneaux-curseur { display: none !important; }
     html body .stage #doc-roche.doc .doc__page.doc__page > svg.uc__fil { display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; z-index: 0 !important; pointer-events: none; overflow: visible !important; fill: none; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; width: auto; height: auto; }
@@ -11505,7 +11505,7 @@
      fil entre les cartes, numéros d'étape, flèches, titres en Geist 44, texte en 20. */
   @media (min-width: 1024px) {
     html body .stage #doc-gvq.doc.doc.doc { left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; --cobalt: #1C1917 !important; }
-    html body .stage #doc-gvq.doc .parcours-rail { transform: translateX(calc(24px + 3 * (max(94px, (100vw - 48px - 11 * 24px) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
+    html body .stage #doc-gvq.doc .parcours-rail { transform: translateX(calc(64px + 3 * (max(72px, (100vw - 392px) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
     html body .stage #doc-gvq.doc .doc__win.doc__win { -webkit-mask-image: none !important; mask-image: none !important; }
     html body .stage #doc-gvq.doc .panneaux-voile, html body .stage #doc-gvq.doc .panneaux-curseur { display: none !important; }
     html body .stage #doc-gvq.doc .doc__page.doc__page > svg.uc__fil { display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; z-index: 0 !important; pointer-events: none; overflow: visible !important; fill: none; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; width: auto; height: auto; }
@@ -11963,6 +11963,28 @@
   html body .stage #doc-loblaw.doc .uc__dosage .dose.dose.dose .dose__champ.dose__champ:not(#_):not(#_) { outline: 0 !important; box-shadow: none !important; border: 1px solid #D6D3D1 !important; transition: border-color 120ms linear, box-shadow 120ms linear; }
   html body .stage #doc-loblaw.doc .uc__dosage .dose.dose.dose:not(.orange, .rouge, .vert):has(.dose__valeur:not(:empty)) .dose__champ.dose__champ:not(#_):not(#_) { border-color: #0A6EBD !important; box-shadow: 0 0 0 4px rgba(10, 110, 189, .15) !important; }
   html body .stage #doc-loblaw.doc .uc__dosage .dose.dose.dose:is(.orange, .rouge, .vert) .dose__champ.dose__champ:not(#_):not(#_) { border: 2px solid var(--dose-etat) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--dose-etat) 15%, transparent) !important; }
+
+  /* Grille commune (grand écran) : 12 colonnes, marges de 64 px, gouttières de 24 px.
+     Une colonne = (largeur - 128 - 11 × 24) / 12. */
+  @media (min-width: 1024px) {
+    html body .grille-calque { padding: 0 64px; }
+    /* Accueil : le texte sur 5 colonnes, les chiffres sur les 4 dernières. */
+    html body .stage .accueil-v2 .accueil-v2__intro.accueil-v2__intro { width: calc((100% - 392px) * 5 / 12 + 96px); }
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres { width: calc((100% - 392px) / 3 + 72px); }
+    /* Projets : la bulle au même endroit que le bonjour de l'accueil. */
+    html body .page-projets.page-projets { padding-top: 88px; }
+    /* Étude Shoppers : mêmes marges que l'accueil ; texte sur 6 colonnes centrées. */
+    html body #doc-loblaw .zn.zn { --zn-large: calc(100% - 128px); --zn-etroit: calc((100% - 392px) / 2 + 120px); }
+    html body #doc-loblaw .zn .zn__tete.zn__tete { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+    html body #doc-loblaw .zn .zn__tete > .zn__tete-gauche { grid-column: 1 / span 7; }
+    html body #doc-loblaw .zn .zn__tete > .zn__fiche { grid-column: 9 / span 4; }
+    html body #doc-loblaw .zn .zn__duo.zn__duo { gap: 24px; }
+  }
+
+  @media (min-width: 1024px) {
+    /* Le bloc Info / Services des études : 3 colonnes, à la marge de 64 px. */
+    html body .stage :is(#doc-gvq, #doc-roche).doc .uc-info.uc-info { left: 64px !important; width: calc(max(72px, (100vw - 392px) / 12) * 3 + 48px) !important; }
+  }
 </style>
 </head>
 <body>
@@ -21182,7 +21204,8 @@ function moteurParcours(doc, plan) {
     const avance = chemin.length ? progres / Math.max(1, total()) : 0;
     doc.style.setProperty('--fenetre', W + 'px');
     // Sur les ordinateurs étroits, les cartes gardent leur largeur : le parcours défile de toute façon.
-    const col = Math.max(94, (innerWidth - 48 - 11 * 24) / 12), L = (n) => col * n + 24 * (n - 1);
+    // Les cartes suivent la grille de l'accueil (marges 64, gouttières 24), rail réduit à 80 %.
+    const col = Math.max(72, (innerWidth - 392) / 12), L = (n) => (col * n + 24 * (n - 1)) / 0.8;
     const plan_ = plan.placer({ c, W, H, haut, L, poser, largeurMot, doc });
     chemin = tracer(plan_.points, 0);
     coins = plan_.coins;
@@ -21400,7 +21423,8 @@ if (false) moteurParcours(document.getElementById('doc-loblaw'), {   // remplac�
     c.intro && c.intro.querySelector('.uc__intro-texte') ? c.intro.querySelector('.uc__intro-texte').scrollWidth : 0],
   placer({ c, W, H, haut, L, poser, largeurMot, doc }) {
     const lMot = largeurMot(c.mot), lMotTerrain = largeurMot(c.motTerrain), lMotPrevenir = largeurMot(c.motPrevenir);
-    const G = 200, pas = H + 128;   // 200 px entre chaque carte
+    // Entre deux cartes : une colonne vide et ses deux gouttières, pour rester sur la grille.
+    const G = (L(1) * 0.8 + 48) / 0.8, pas = H + 128;
     // Rangée 1, on avance vers la droite.
     let x = 0;
     // Carte 1 : assez large pour que le sous-titre tienne sur une ligne.
@@ -21487,7 +21511,8 @@ moteurParcours(document.getElementById('doc-roche'), {
   }),
   mesures: (c) => [c.intro && c.intro.querySelector('.uc__intro-texte') ? c.intro.querySelector('.uc__intro-texte').scrollWidth : 0],
   placer({ c, W, H, haut, L, poser }) {
-    const G = 200, pas = H + 128;
+    // Entre deux cartes : une colonne vide et ses deux gouttières, pour rester sur la grille.
+    const G = (L(1) * 0.8 + 48) / 0.8, pas = H + 128;
     let x = 0;
     // Rangée 1 : la carte 1 assez large pour que le sous-titre tienne sur une ligne.
     const sousTitre = c.intro && c.intro.querySelector('.uc__intro-texte');
@@ -21546,9 +21571,9 @@ moteurParcours(document.getElementById('doc-gvq'), {
   placer({ c, W, H, haut, L, poser }) {
     // Une seule colonne : on descend, sans jamais changer de direction.
     // Les 3 premières colonnes de l'écran restent libres pour le bloc Info / Services.
-    const col = L(1), reserve = 24 + 3 * (col + 24);
+    const col = L(1) * 0.8, reserve = 64 + 3 * (col + 24);
     // Les cartes : 4 colonnes d'une grille de 8, centrées dans l'écran (le rail est réduit à 80 %).
-    const col8 = (W - 48 - 7 * 24) / 8, ecran = 4 * col8 + 3 * 24;
+    const ecran = 6 * col + 5 * 24;   // 6 colonnes centrées
     const largeur = Math.round(ecran / 0.8), x0 = Math.round(((W - ecran) / 2 - reserve) / 0.8);
     const ordre = [c.nom, c.accueil, c.voyageurs, c.tete, c.chiffres, c.role, c.charge, c.honnete, c.reflexes, c.figma, c.obtenu, c.regret].filter(Boolean);
     // Les cartes noires à visuel : la même marge tout autour du visuel, la hauteur suit l'image.
