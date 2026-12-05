@@ -12007,6 +12007,19 @@
   /* La jauge d'inclusivité était blanche sur blanc : texte gris, piste gris clair. */
   html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe :is(.cs__jauge-nom, .cs__jauge-val):not(#_):not(#_) { color: #57534E !important; }
   html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__jauge-piste:not(#_):not(#_) { background: #EFEFEB !important; }
+
+  /* Visuels côte à côte (étude Shoppers) : 16 px de marge en plus dans le cadre gris,
+     pour la démo comme pour la photo voisine, qui restent alignées. */
+  html body .stage #doc-loblaw .zn .zn__duo .zn__panneau--demo.zn__panneau--demo:not(#_) { padding: calc(8% + 16px) !important; }
+  html body #doc-loblaw .zn .zn__duo .zn__panneau:not(.zn__panneau--demo) :is(img, video):not(#_) { inset: calc(8% + 16px); width: calc(84% - 32px); height: calc(84% - 32px); }
+
+  /* Les deux cadres d'une rangée gardent la même hauteur, même quand la démo est plus haute
+     que 4:3 ; les légendes restent alignées en dessous. La carte du formulaire : 40 px de marge, comme la dose. */
+  html body #doc-loblaw .zn .zn__duo.zn__duo:not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; row-gap: 0; }
+  html body #doc-loblaw .zn .zn__duo > .zn__figure > *:not(#_) { min-width: 0; }
+  html body #doc-loblaw .zn .zn__duo > .zn__figure.zn__figure:not(#_) { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  html body #doc-loblaw .zn .zn__duo > .zn__figure > .zn__panneau:not(#_) { align-self: stretch; }
+  html body .stage #doc-loblaw .zn .zn__panneau--demo .sexe.sexe:not(#_):not(#_) { padding: 40px !important; min-height: 436px; }   /* la hauteur avec les trois champs : la rangée ne saute pas */
 </style>
 </head>
 <body>
