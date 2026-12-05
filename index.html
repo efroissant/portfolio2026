@@ -11948,6 +11948,15 @@
   .page-projets:not([hidden]) .pp__grille > li { animation-delay: calc(.3s + var(--k) * 80ms); }
   @media (max-width: 1023px) { .pp__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 767px) { .pp__grille { grid-template-columns: 1fr; gap: 40px; } .pp__compteur { margin-bottom: 40px; } }
+
+  /* Grand écran : les boutons ronds (maison, son, menu) sur toutes les pages ;
+     plus de « Manu », « Home » ni « Menu » dans les coins. */
+  @media (min-width: 1024px) {
+    html body .stage.stage:is(.a-un-doc, .carrousel-intro) .accueil-v2.accueil-v2 { display: block !important; position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+    html body .stage.stage:is(.a-un-doc, .carrousel-intro) .accueil-v2 > :not(.accueil-v2__boutons) { display: none !important; }
+    html body .stage.stage .lien-home:not(#_), html body .stage.stage .lien-manu:not(#_),
+    html body .stage.stage .nav-index:not(#_) .nav-index__liste:not(#_) { display: none !important; }
+  }
 </style>
 </head>
 <body>
