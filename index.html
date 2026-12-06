@@ -11974,8 +11974,8 @@
      Une colonne = (largeur - 128 - 11 × 24) / 12. */
   @media (min-width: 1024px) {
     html body .grille-calque { padding: 0 64px; }
-    /* Accueil : le texte sur 5 colonnes, les chiffres sur les 4 dernières. */
-    html body .stage .accueil-v2 .accueil-v2__intro.accueil-v2__intro { width: calc((100% - 392px) * 5 / 12 + 96px); }
+    /* Accueil : le texte sur 4 colonnes, les chiffres sur les 4 dernières. */
+    html body .stage .accueil-v2 .accueil-v2__intro.accueil-v2__intro { width: calc((100% - 392px) / 3 + 72px); }   /* 4 colonnes */
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres { width: calc((100% - 392px) / 3 + 72px); }
     /* Projets : la bulle au même endroit que le bonjour de l'accueil. */
     html body .page-projets.page-projets { padding-top: 88px; }
@@ -12033,6 +12033,14 @@
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { width: auto; grid-template-columns: max-content max-content; column-gap: 24px; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 24px; }   /* sous-grille : chaque ligne garde son animation d'arrivée */
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres dd { text-align: right; }
+  }
+
+  /* Menu (grand écran) : le contenu sur les 4 colonnes du centre de la grille (5 à 8) ;
+     photo, numéros et liens partagent le même bord gauche, sur la ligne de la colonne 5. */
+  @media (min-width: 1024px) {
+    html body .menu-v2 .menu-v2__contenu.menu-v2__contenu { width: max(368px, calc((100vw - 392px) / 3 + 72px)); max-width: none; }
+    html body .menu-v2 .menu-v2__tete.menu-v2__tete { gap: 16px; }
+    html body .menu-v2 .menu-v2__liens.menu-v2__liens { justify-content: flex-start; }
   }
 </style>
 </head>
