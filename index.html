@@ -12105,6 +12105,13 @@
     html body .stage.bio-ouverte .ab .ab__apropos > .ab__cote { animation-delay: .35s; }
     html body .stage.bio-ouverte .ab .ab__section:not(.ab__apropos) { animation-delay: .45s; }
   }
+
+  /* Les boutons ronds du haut ne bougent jamais : ni quand le pied de page monte
+     (on annule la montée de .accueil-v2), ni à l'ouverture du menu. */
+  @media (min-width: 1024px) {
+    html body .stage.pied-visible .accueil-v2 .accueil-v2__boutons.accueil-v2__boutons { translate: 0 calc(var(--pied, 0) * 100vh); }
+    html body .stage.menu-v2-ouvert .accueil-v2 .accueil-v2__boutons.accueil-v2__boutons { transform: translateX(-50%); }
+  }
 </style>
 </head>
 <body>
