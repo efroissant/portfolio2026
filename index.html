@@ -11917,37 +11917,43 @@
   html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 0 !important; }
   html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.trois .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 1px !important; }
 
-  /* Page Projets : bulle avec la photo, compteur, titre en deux tons, grille de trois cartes
-     (panneau gris, nom · type, état, phrase, étiquette violette). */
+  /* Page Projets : compteur et intro centrés, puis une grille de cartes (3 × 4 colonnes sur 12) :
+     panneau gris avec le visuel posé comme un écran, nom · secteur · année, phrase,
+     étiquettes grises et lien en bas, aligné d'une carte à l'autre. */
   @media (min-width: 768px) { html body .page-projets.page-projets { padding: 120px 64px 96px; } }
   .pp { font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #161615; }
-  .pp__bulle { display: flex; align-items: center; gap: 16px; margin: 0 0 32px; }
-  .pp__bulle img { width: 64px; height: 64px; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
-  .pp__bulle p { margin: 0; }
-  .pp__compteur { display: flex; align-items: center; gap: 8px; margin: 0 0 64px; }
-  .pp__compteur span { padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
-  .pp__titre { margin: 0 0 48px; font: inherit; font-weight: 500; }
+  .pp__tete { display: grid; justify-items: center; gap: 32px; margin: 0 auto 80px; text-align: center; }
+  .pp__compteur { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .pp__compteur span { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
+  .pp__titre { max-width: 416px; margin: 0; font: inherit; font-weight: 500; text-wrap: balance; }
   .pp__titre span { color: #8A8A85; font-weight: 400; }
-  .pp__grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; }
-  .pp__carte { display: grid; gap: 8px; align-content: start; color: inherit; text-decoration: none; }
-  .pp__panneau { display: block; aspect-ratio: 10 / 7; margin-bottom: 16px; padding: 10% 10%; border-radius: 20px; background: #EFEFEB; overflow: hidden; }
-  .pp__panneau img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-  a.pp__carte:hover .pp__panneau img { transform: scale(1.03); }
-  .pp__ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  .pp__nom span { color: #8A8A85; }
-  .pp__etat { flex: none; display: inline-flex; align-items: center; gap: 8px; color: #8A8A85; }
-  .pp__etat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #C9B91E; }
-  .pp__etat--avenir::before { background: #C9C9C3; }
-  .pp__etat--illu::before { background: #E46CA8; }
-  .pp__texte { color: #8A8A85; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .pp__tag { justify-self: start; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: #F3E8FF; color: #9333EA; }
+  .pp__grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 80px 24px; }
+  .pp__grille > li { display: flex; }
+  .pp__carte { flex: 1; display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+  .pp__panneau { display: grid; place-items: center; aspect-ratio: 10 / 7; margin-bottom: 24px; padding: 9% 10%; border-radius: 16px; background: #EFEFEB; overflow: hidden; }
+  .pp__ecran { display: block; width: 100%; height: 100%; padding: 8px; background: #FAFAF8; border-radius: 8px; box-shadow: 0 1px 2px rgba(28, 25, 23, .06), 0 8px 24px rgba(28, 25, 23, .08); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+  .pp__ecran img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px !important; }
+  a.pp__carte:hover .pp__ecran { transform: translateY(-4px) scale(1.02); }
+  .pp__ligne { margin: 0 0 4px; font-weight: 500; }
+  .pp__ligne span { font-weight: 400; }
+  .pp__ligne span { color: #8A8A85; }
+  .pp__texte { margin: 0 0 16px; color: #8A8A85; }
+  .pp__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
+  .pp__tags span { padding: 4px 12px; border-radius: 999px; background: #EFEFEB; color: #161615; }
+  .pp__lien { margin-top: auto; color: #8A8A85; transition: color .2s; }
+  a.pp__carte:hover .pp__lien { color: #161615; }
+  .pp__lien--avenir { color: #C9C9C3; }
   div.pp__carte { cursor: default; }
+  a.pp__carte:focus-visible { outline: 2px solid #1C1917; outline-offset: 8px; border-radius: 16px; }
   /* À l'ouverture, chaque élément arrive comme sur l'accueil. */
-  .page-projets:not([hidden]) :is(.pp__bulle, .pp__compteur, .pp__titre, .pp__grille > li) { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .page-projets:not([hidden]) :is(.pp__compteur, .pp__titre, .pp__grille > li) { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) backwards; }
   .page-projets:not([hidden]) .pp__compteur { animation-delay: .1s; } .page-projets:not([hidden]) .pp__titre { animation-delay: .2s; }
   .page-projets:not([hidden]) .pp__grille > li { animation-delay: calc(.3s + var(--k) * 80ms); }
-  @media (max-width: 1023px) { .pp__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 767px) { .pp__grille { grid-template-columns: 1fr; gap: 40px; } .pp__compteur { margin-bottom: 40px; } }
+  @media (max-width: 1023px) { .pp__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 24px; } }
+  @media (max-width: 767px) {
+    .pp__grille { grid-template-columns: 1fr; gap: 56px; } .pp__tete { margin-bottom: 48px; gap: 24px; }
+    .pp__tags { margin-bottom: 24px; }
+  }
 
   /* Grand écran : les boutons ronds (maison, son, menu) sur toutes les pages ;
      plus de « Manu », « Home » ni « Menu » dans les coins. */
@@ -22642,39 +22648,52 @@ moteurParcours(document.getElementById('doc-gvq'), {
 </script>
 <section class="page-projets" id="page-projets" aria-label="Projets" hidden>
   <div class="pp">
-    <div class="pp__bulle"><img src="portrait-capuche-600.jpg" alt="" width="64" height="64" draggable="false"><p>Clique sur un projet, il raconte toute l’histoire.<br>Prévois un café. Un vrai.</p></div>
-    <p class="pp__compteur"><span>02</span>Projets</p>
-    <h1 class="pp__titre">Ce que j’ai conçu, <span>et ce qui arrive bientôt.</span></h1>
+    <header class="pp__tete">
+      <p class="pp__compteur"><span>06</span>Projets</p>
+      <h1 class="pp__titre">Ce que j’ai conçu, <span>et ce qui arrive bientôt. Trois études de cas à lire, d’autres en chemin.</span></h1>
+    </header>
     <ul class="pp__grille">
     <li style="--k: 0"><a class="pp__carte" href="#case/loblaw">
-      <span class="pp__panneau"><img src="lob-pharmacienne.webp" alt="" loading="lazy" decoding="async" draggable="false"></span>
-      <span class="pp__ligne"><span class="pp__nom">Shoppers Drug Mart <span>· Pharmacie, logiciel métier</span></span><span class="pp__etat">Étude de cas</span></span>
-      <span class="pp__texte">Healthwatch, le logiciel des pharmaciens depuis 13&nbsp;ans, audité puis revu écran par écran.</span><span class="pp__tag">30 écrans redessinés</span>
+      <span class="pp__panneau"><span class="pp__ecran"><img src="lob-pharmacienne.webp" alt="" loading="lazy" decoding="async" draggable="false"></span></span>
+      <span class="pp__ligne">Shoppers Drug Mart <span>· Pharmacie · 2021–23</span></span>
+      <span class="pp__texte">Healthwatch, le logiciel des pharmaciens depuis 13&nbsp;ans, audité puis revu écran par écran.</span>
+      <span class="pp__tags"><span>UX/UI Design</span><span>Direction visuelle</span><span>30 écrans</span></span>
+      <span class="pp__lien">Lire l’étude →</span>
     </a></li>
     <li style="--k: 1"><a class="pp__carte" href="#case/gvq">
-      <span class="pp__panneau"><img src="gvq-vignette-2000.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:0 50%"></span>
-      <span class="pp__ligne"><span class="pp__nom">Groupe Voyage Québec <span>· Voyage, web</span></span><span class="pp__etat">Étude de cas</span></span>
-      <span class="pp__texte">Avenue Booking, un MVP de réservation pour congrès qui devait convaincre avant d’exister.</span><span class="pp__tag">Conçu seul en 8&nbsp;mois</span>
+      <span class="pp__panneau"><span class="pp__ecran"><img src="gvq-vignette-2000.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:0 50%"></span></span>
+      <span class="pp__ligne">Groupe Voyage Québec <span>· Voyage · 2024</span></span>
+      <span class="pp__texte">Avenue Booking, un MVP de réservation pour congrès, conçu seul en 8&nbsp;mois.</span>
+      <span class="pp__tags"><span>UX/UI Design</span><span>MVP</span><span>Réservation</span></span>
+      <span class="pp__lien">Lire l’étude →</span>
     </a></li>
     <li style="--k: 2"><a class="pp__carte" href="#case/roche">
-      <span class="pp__panneau"><img src="roche-landing-1750.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:100% 50%"></span>
-      <span class="pp__ligne"><span class="pp__nom">Roche Diabetes Care <span>· Santé, campagne web</span></span><span class="pp__etat">Étude de cas</span></span>
-      <span class="pp__texte">L’Upside Challenge&nbsp;: chaque selfie retourné publié déclenchait un don de 5&nbsp;$ à la recherche.</span><span class="pp__tag">Direction artistique</span>
+      <span class="pp__panneau"><span class="pp__ecran"><img src="roche-landing-1750.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:100% 50%"></span></span>
+      <span class="pp__ligne">Roche Diabetes Care <span>· Santé · 2018</span></span>
+      <span class="pp__texte">L’Upside Challenge&nbsp;: chaque selfie retourné publié déclenchait un don à la recherche.</span>
+      <span class="pp__tags"><span>Direction artistique</span><span>UX/UI Design</span><span>Campagne</span></span>
+      <span class="pp__lien">Lire l’étude →</span>
     </a></li>
     <li style="--k: 3"><div class="pp__carte" aria-disabled="true">
-      <span class="pp__panneau"><img src="clinique-beaconsfield-599.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% 0"></span>
-      <span class="pp__ligne"><span class="pp__nom">Clinique Beaconsfield <span>· Santé, web</span></span><span class="pp__etat pp__etat--avenir">À venir</span></span>
+      <span class="pp__panneau"><span class="pp__ecran"><img src="clinique-beaconsfield-599.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% 0"></span></span>
+      <span class="pp__ligne">Clinique Beaconsfield <span>· Santé · Web</span></span>
       <span class="pp__texte">Le site d’une clinique de santé de l’Ouest-de-l’Île.</span>
+      <span class="pp__tags"><span>Site web</span><span>UX/UI Design</span></span>
+      <span class="pp__lien pp__lien--avenir">Étude à venir</span>
     </div></li>
     <li style="--k: 4"><div class="pp__carte" aria-disabled="true">
-      <span class="pp__panneau"><img src="croquis-pieds-1200.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% 60%"></span>
-      <span class="pp__ligne"><span class="pp__nom">Croquis <span>· Illustration</span></span><span class="pp__etat pp__etat--illu">Illustration</span></span>
+      <span class="pp__panneau"><span class="pp__ecran"><img src="croquis-pieds-1200.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% 60%"></span></span>
+      <span class="pp__ligne">Croquis <span>· Illustration</span></span>
       <span class="pp__texte">Études de pieds, au crayon.</span>
+      <span class="pp__tags"><span>Dessin</span><span>Crayon</span></span>
+      <span class="pp__lien pp__lien--avenir">Bientôt</span>
     </div></li>
     <li style="--k: 5"><div class="pp__carte" aria-disabled="true">
-      <span class="pp__panneau"><img src="fizz-1600.jpg" alt="" loading="lazy" decoding="async" draggable="false"></span>
-      <span class="pp__ligne"><span class="pp__nom">Fizz <span>· Illustration</span></span><span class="pp__etat pp__etat--illu">Illustration</span></span>
+      <span class="pp__panneau"><span class="pp__ecran"><img src="fizz-1600.jpg" alt="" loading="lazy" decoding="async" draggable="false"></span></span>
+      <span class="pp__ligne">Fizz <span>· Illustration</span></span>
       <span class="pp__texte">Une illustration imprimée au dos d’un t-shirt.</span>
+      <span class="pp__tags"><span>Illustration</span><span>Impression</span></span>
+      <span class="pp__lien pp__lien--avenir">Bientôt</span>
     </div></li>
     </ul>
   </div>
