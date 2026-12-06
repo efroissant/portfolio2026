@@ -12042,6 +12042,69 @@
     html body .menu-v2 .menu-v2__tete.menu-v2__tete { gap: 16px; }
     html body .menu-v2 .menu-v2__liens.menu-v2__liens { justify-content: flex-start; }
   }
+
+  /* ===== Bio (grand écran) : la page « À propos », sur la grille commune (12 colonnes,
+     marges 64, gouttières 24). Une colonne = (100vw - 392px) / 12. ===== */
+  .ab { display: none; }
+  @media (min-width: 1024px) {
+    html body .stage.bio-ouverte .bio2 :is(.bio2__scene, .bio2__photo) { display: none !important; }
+    html body .stage.bio-ouverte img.avatar-accueil.avatar-accueil { visibility: hidden !important; }
+    html body .stage.bio-ouverte .bio2 .ab {
+      --col: calc((100vw - 392px) / 12);
+      display: block; padding: 88px 64px 96px; color: #161615; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif;
+    }
+    .ab p { margin: 0; }
+    .ab .ab__gris, .ab__texte > p:not(.ab__fort) { color: #8A8784; }
+    .ab__bulle { display: flex; align-items: center; gap: 16px; margin-bottom: 120px; }
+    .ab__bulle img { width: 64px; height: 64px; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
+    .ab__bulle p { display: flex; flex-direction: column; }
+    .ab__compteur { display: flex; align-items: center; gap: 8px; margin-bottom: 48px !important; }
+    .ab__compteur span { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
+    .ab__section { margin-bottom: 160px; }
+    /* 01 : le texte sur 5 colonnes, le parcours et la photo sur les 5 dernières. */
+    .ab__apropos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+    .ab__apropos > .ab__compteur { grid-column: 1 / -1; }
+    .ab__texte { grid-column: 1 / span 5; display: grid; gap: 24px; }
+    .ab__fort { font-weight: 500; }
+    .ab__dispo a, .ab__liens a { color: #161615; }
+    .ab__dispo { margin-top: 16px !important; color: #161615 !important; }
+    .ab__liens { display: flex; gap: 24px; margin-top: 24px !important; }
+    .ab__liens a { color: #8A8784 !important; }
+    .ab a { text-decoration: none !important; transition: color .2s; }
+    .ab a:hover { color: #161615 !important; }
+    .ab__cote { grid-column: 8 / span 5; display: grid; gap: 48px; }
+    .ab__parcours { list-style: none; margin: 0; padding: 0; border-top: 1px solid #E7E5E1; }
+    .ab__parcours li { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-bottom: 1px solid #E7E5E1; color: #8A8784; }
+    .ab__parcours b { font-weight: 500; color: #161615; }
+    .ab__parcours li > span:last-child { flex: none; font-variant-numeric: tabular-nums; }
+    .ab__photo { margin: 0; }
+    .ab__photo img { display: block; width: 100%; height: auto; border-radius: 16px !important; }
+    /* 02 et 03 : une phrase d'entrée sur 5 colonnes, puis trois cartes par rangée (4 colonnes chacune). */
+    .ab__intro { width: calc(var(--col) * 5 + 96px); margin-bottom: 64px !important; font-weight: 500; }
+    .ab__intro .ab__gris { font-weight: 400; }
+    .ab__cartes { list-style: none; margin: 0; padding: 64px 0 0; border-top: 1px solid #E7E5E1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 24px; }
+    .ab__cartes li { display: grid; gap: 8px; align-content: start; padding-right: calc(var(--col) / 2); }
+    .ab__cartes b { font-weight: 500; margin-top: 16px; }
+    .ab__cartes li > span:last-child, .ab__num { color: #8A8784; }
+    .ab__num { font-variant-numeric: tabular-nums; }
+    .ab__liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid #E7E5E1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+    .ab__liste li { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 24px; padding: 16px 0; border-bottom: 1px solid #E7E5E1; }
+    .ab__liste b { grid-column: 1 / span 2; font-weight: 500; }
+    .ab__liste li > span { grid-column: 3 / -1; color: #8A8784; }
+    /* Fin : une phrase centrée et le bouton Contact de l'accueil. */
+    .ab__fin { display: grid; justify-items: center; gap: 32px; padding: 64px 0 32px; text-align: center; }
+    .ab__fin p { width: calc(var(--col) * 4 + 72px); font-weight: 500; text-wrap: balance; }
+    .ab__fin .ab__gris { font-weight: 400; }
+    .ab__contact { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 1.5px solid #1C1917; border-radius: 999px; color: #1C1917 !important; transition: background .3s cubic-bezier(.76, 0, .24, 1), color .3s cubic-bezier(.76, 0, .24, 1) !important; }
+    .ab__contact:hover { background: #1C1917; color: #FFFFFF !important; }
+    .ab a:focus-visible { outline: 2px solid #1C1917; outline-offset: 4px; border-radius: 4px; }
+    /* À l'ouverture, les blocs arrivent comme sur l'accueil, l'un après l'autre. */
+    html body .stage.bio-ouverte .ab :is(.ab__bulle, .ab__apropos > *, .ab__section:not(.ab__apropos)) { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) backwards; }
+    html body .stage.bio-ouverte .ab .ab__apropos > .ab__compteur { animation-delay: .15s; }
+    html body .stage.bio-ouverte .ab .ab__apropos > .ab__texte { animation-delay: .25s; }
+    html body .stage.bio-ouverte .ab .ab__apropos > .ab__cote { animation-delay: .35s; }
+    html body .stage.bio-ouverte .ab .ab__section:not(.ab__apropos) { animation-delay: .45s; }
+  }
 </style>
 </head>
 <body>
@@ -12425,6 +12488,64 @@
     </div>
   </section>
   <section class="bio2" id="bio2" aria-label="Bio">
+    <!-- La bio (grand écran), sur la grille de 12 colonnes : bulle, À propos et parcours,
+         ma façon de concevoir, hors écran, puis un appel au contact. -->
+    <div class="ab">
+      <div class="ab__bulle"><img src="portrait-capuche-600.jpg" alt="" width="64" height="64" draggable="false"><p><span>La version longue.</span><span class="ab__gris">Prévois le café, encore.</span></p></div>
+
+      <section class="ab__section ab__apropos" aria-labelledby="ab-1">
+        <p class="ab__compteur" id="ab-1"><span>01</span>À propos</p>
+        <div class="ab__texte">
+          <p class="ab__fort">Je suis designer UX/UI à Montréal. Depuis six ans, je conçois des produits numériques pour Air Canada, Loblaw, Mattel, Nickelodeon et Roche&nbsp;: un logiciel de pharmacie utilisé au comptoir, une plateforme de réservation pour congrès, une campagne pour le Mois du diabète.</p>
+          <p>Avant le design, j’ai passé dix ans en relation client. J’y ai appris ce qu’aucun cours ne m’aurait appris&nbsp;: quand quelqu’un dit tout haut «&nbsp;Je sais pas où cliquer&nbsp;», ce n’est jamais sa faute. C’est là que mon travail commence.</p>
+          <p>Aujourd’hui, j’étudie aussi la psychologie. Je m’intéresse à ce qui se passe dans la tête des gens juste avant qu’ils cliquent&nbsp;: l’hésitation, le doute, l’erreur qu’on aurait pu éviter.</p>
+          <p>J’ai grandi à la campagne, dans le Nord de la France, en dessinant sans arrêt. Puis Paris, quinze voyages autour du monde, et tout recommencer au Québec en 2013. Deux enfants, une maison, et toujours un crayon pas loin.</p>
+          <p class="ab__dispo">Disponible dès maintenant. <a href="mailto:efroissant@outlook.com" data-ecrire>Écris-moi&nbsp;→</a></p>
+          <p class="ab__liens"><a href="https://www.linkedin.com/in/efroissant/" target="_blank" rel="noopener">LinkedIn&nbsp;↗</a><a href="mailto:efroissant@outlook.com" data-ecrire>Courriel&nbsp;↗</a><a href="#projets">Projets&nbsp;→</a></p>
+        </div>
+        <div class="ab__cote">
+          <ul class="ab__parcours" aria-label="Parcours">
+            <li><span><b>Groupe Voyage Québec</b> · Designer UX/UI</span><span>2024</span></li>
+            <li><span><b>Loblaw Digital — Shoppers</b> · Designer UX/UI</span><span>2021–23</span></li>
+            <li><span><b>Cossette — Roche</b> · DA et UX/UI</span><span>2018</span></li>
+            <li><span><b>Budge Studios</b> · Web, illustration, motion</span><span></span></li>
+            <li><span><b>Relation client</b> · Avant le design</span><span>10 ans</span></li>
+          </ul>
+          <figure class="ab__photo"><img src="livret-mur-photo.jpg" alt="Moi devant un mur blanc sous les palmiers, la main en visière, qui regarde au loin." width="1774" height="887" loading="lazy" draggable="false"></figure>
+        </div>
+      </section>
+
+      <section class="ab__section" aria-labelledby="ab-2">
+        <p class="ab__compteur" id="ab-2"><span>02</span>Ma façon de concevoir</p>
+        <p class="ab__intro">Ce que dix ans au comptoir et la psychologie m’ont appris. <span class="ab__gris">Six principes, tirés de vrais projets.</span></p>
+        <ol class="ab__cartes">
+          <li><span class="ab__num">01</span><b>Intuitif pour qui&nbsp;?</b><span>Personne n’utilise un écran de la même façon. Je pars des habitudes des gens, pas des miennes.</span></li>
+          <li><span class="ab__num">02</span><b>Alerter sans bloquer</b><span>Au comptoir, une erreur probable s’affiche en orange, une dose incohérente en rouge. On prévient sans arrêter le pharmacien.</span></li>
+          <li><span class="ab__num">03</span><b>Retirer avant d’ajouter</b><span>Quarante sessions, c’est trop. Dix à la fois, ça se lit. Je retire plus que j’ajoute.</span></li>
+          <li><span class="ab__num">04</span><b>Les réflexes qui existent déjà</b><span>Sans recherche terrain, je m’appuie sur ce que les gens savent déjà faire ailleurs.</span></li>
+          <li><span class="ab__num">05</span><b>Avancer dans la résistance</b><span>Deux ans sans accès aux utilisateurs&nbsp;: négocier, documenter pour convaincre, avancer quand même.</span></li>
+          <li><span class="ab__num">06</span><b>L’IA comme outil</b><span>Je l’utilise tous les jours, ce site en est la preuve. Mon bon sens fait le reste.</span></li>
+        </ol>
+      </section>
+
+      <section class="ab__section" aria-labelledby="ab-3">
+        <p class="ab__compteur" id="ab-3"><span>03</span>Hors écran</p>
+        <p class="ab__intro">Ce qui me nourrit quand l’ordinateur est fermé. <span class="ab__gris">Souvent, ça finit quand même dans mon travail.</span></p>
+        <ul class="ab__liste">
+          <li><b>Dessin et animation</b><span>Depuis l’enfance, en autodidacte</span></li>
+          <li><b>Psychologie</b><span>Des études en cours, en parallèle du design</span></li>
+          <li><b>Piano</b><span>Appris seul, joué pour moi</span></li>
+          <li><b>City pop japonaise</b><span>Les années 80, dans mes écouteurs</span></li>
+          <li><b>Friperies</b><span>Les trouvailles vintage, le samedi</span></li>
+          <li><b>Généalogie</b><span>Et quelques secrets de famille</span></li>
+        </ul>
+      </section>
+
+      <section class="ab__fin" aria-label="Contact">
+        <p>Un produit à concevoir, un écran qui fait hésiter, un audit à mener&nbsp;? <span class="ab__gris">Dis-moi où ça coince.</span></p>
+        <a class="ab__contact" href="mailto:efroissant@outlook.com" data-ecrire>Contact</a>
+      </section>
+    </div>
     <div class="bio2__scene">
     <div class="bio2__grille bio2__haut">
       <!-- Ancienne bio (gardée) : <p>Quand j’entends «&nbsp;C’est intuitif&nbsp;», je me demande souvent&nbsp;: «&nbsp;Mais intuitif pour qui&nbsp;?&nbsp;» Les personnes qui utilisent une interface n’ont pas toutes les mêmes habitudes ni la même façon de traiter l’information. C’est pourquoi je m’efforce de concevoir des interfaces où chaque personne peut trouver ce qu’elle cherche. <span class="bio2__second">Ma formation en psychologie m’aide à remettre en question mes propres réflexes et à mieux écouter les personnes pour qui je conçois.</span></p> -->
