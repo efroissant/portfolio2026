@@ -12418,10 +12418,10 @@
   <!-- Pied de page : une « page suivante » qui monte quand on continue à défiler au bout d'une page. -->
   <section class="pied" id="pied" aria-label="Pied de page" aria-hidden="true">
     <div class="pied__grille">
-      <div class="pied__groupe"><span class="pied__etiquette">Pages</span><span class="pied__valeur"><a href="./" data-pied="accueil">Projets<sup class="pied__compte" data-compte="projets">6</sup></a><br><a href="#" data-pied="illustration">Illustration<sup class="pied__compte">5</sup></a><br><a href="#profil" data-pied="bio">Bio</a></span></div>
+      <div class="pied__groupe"><span class="pied__etiquette">Pages</span><span class="pied__valeur"><a href="./" data-pied="accueil">Projets<sup class="pied__compte" data-compte="projets">6</sup></a><br><a href="#profil" data-pied="bio">Bio</a></span></div>
       <div class="pied__groupe"><span class="pied__etiquette">Courriel</span><span class="pied__valeur"><a href="mailto:efroissant@outlook.com" data-ecrire>efroissant<br>@outlook.com</a></span></div>
       <div class="pied__groupe"><span class="pied__etiquette">Adresse</span><span class="pied__valeur">Montréal,<br>Québec</span></div>
-      <div class="pied__groupe"><span class="pied__etiquette">Disponibilité</span><span class="pied__valeur">Disponible<br>dès<br>maintenant</span></div>
+      <div class="pied__groupe"><span class="pied__etiquette">Disponibilité</span><span class="pied__valeur">Disponible<br>dès&nbsp;maintenant</span></div>
     </div>
   </section>
   <section class="bio2" id="bio2" aria-label="Bio">
@@ -22653,7 +22653,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
   let bio = stage.classList.contains('bio-ouverte');
   new MutationObserver(() => { const b = stage.classList.contains('bio-ouverte'); if (b !== bio) { bio = b; fermer(); } }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   pied.querySelector('[data-pied="accueil"]').addEventListener('click', (e) => { e.preventDefault(); fermer(); const l = document.querySelector('.nav-index__logo'); if (l) l.click(); });
-  pied.querySelector('[data-pied="illustration"]').addEventListener('click', (e) => { e.preventDefault(); });   // pas encore de page
   pied.querySelector('[data-pied="bio"]').addEventListener('click', (e) => { e.preventDefault(); fermer(); const l = document.querySelector('.nav-index [data-nav="bio"]'); if (l) l.click(); });
 })();
 </script>
