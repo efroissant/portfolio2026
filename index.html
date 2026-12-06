@@ -12026,6 +12026,14 @@
   html body #doc-loblaw .zn .zn__duo > .zn__figure.zn__figure:not(#_) { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
   html body #doc-loblaw .zn .zn__duo > .zn__figure > .zn__panneau:not(#_) { align-self: stretch; }
   html body .stage #doc-loblaw .zn .zn__panneau--demo .sexe.sexe:not(#_):not(#_) { padding: 40px !important; min-height: 436px; }   /* la hauteur avec les trois champs : la rangée ne saute pas */
+
+  /* Accueil (grand écran) : le bloc des chiffres ne prend que la place de son texte, calé à
+     droite sur la marge de 64 px ; les intitulés se rapprochent des réponses (24 px d'écart). */
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { width: auto; grid-template-columns: max-content max-content; column-gap: 24px; }
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 24px; }   /* sous-grille : chaque ligne garde son animation d'arrivée */
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres dd { text-align: right; }
+  }
 </style>
 </head>
 <body>
