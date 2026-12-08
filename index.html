@@ -12133,6 +12133,12 @@
     html body button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"] { background: #1C1917; color: #FFFFFF; }
     html body .grille-calque.grille-calque.est-visible { display: grid !important; }
   }
+
+  /* Accueil (grand écran) : la souris sème des photos qui s'effacent et des emojis qui restent. */
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .grimaces--accueil { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  }
+  @media (max-width: 1023px) { .grimaces--accueil { display: none; } }
 </style>
 </head>
 <body>
@@ -12677,6 +12683,7 @@
   <a class="lien-manu" href="./" aria-label="Manu, accueil">Manu</a>
   <!-- Accueil (grand écran) : bonjour en haut à gauche, boutons ronds au centre, chiffres en bas à droite. -->
   <div class="accueil-v2" aria-label="Accueil">
+    <div class="grimaces grimaces--accueil" aria-hidden="true"></div>
     <div class="accueil-v2__bonjour">
       <img class="accueil-v2__photo" src="portrait-capuche-600.jpg" alt="" width="64" height="64" draggable="false">
       <p><span>Bonjour, je m’appelle Manu.</span><span class="accueil-v2__gris">Je conçois des interfaces.</span></p>
@@ -22908,6 +22915,83 @@ moteurParcours(document.getElementById('doc-gvq'), {
   page.querySelectorAll('[data-zn-case]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault(); history.pushState(null, '', '#case/' + a.dataset.znCase); dispatchEvent(new PopStateEvent('popstate'));
   }));
+})();
+</script>
+<script>
+/* Traînée de la souris sur l'accueil : une photo tous les 48 px (elle passe
+   puis s'efface), un emoji tous les 650 px environ (il reste, huit au plus). */
+(function traineeAccueil() {
+  const calque = document.querySelector('.grimaces--accueil');
+  const stage = document.getElementById('stage');
+  const intro = document.querySelector('.accueil-v2__intro');
+  if (!calque || !stage || !intro) return;
+  const GRIMACES = ['w-16-enfant', 'w-12-bras', 'w-13-dessin', 'w-08-sourire', 'w-15-rousse', 'w-09-petit-chien', 'w-17-moustache', 'w-18-arbre-rouge'];
+  const EMOJIS = ['☁️', '⚡️', '🌧️', '🍼', '🎨', '👶', '🏳️‍🌈', '🧠', '✈️'];
+  const EN_JPEG = new Set(['w-16-enfant', 'w-17-moustache', 'w-18-arbre-rouge']);
+  const fichier = (nom, t) => 'grimaces/' + nom + '-' + t + (EN_JPEG.has(nom) ? '.jpg' : '.webp');
+  const PAS = 48, MAX = 40, TENUE = 600, FONDU = 450, PAS_EMOJI = 650, MAX_EMOJIS = 8;
+  const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const grand = matchMedia('(min-width: 1024px)');
+  let precharge = false, dernier = null, precedent = null, trajet = 0, np = 0, ne = 0, actif = false;
+
+  // L'accueil est à l'écran : rien d'ouvert par-dessus (menu, bio, étude, pied de page).
+  const surAccueil = () => {
+    if (!grand.matches || stage.matches('.menu-v2-ouvert, .bio-ouverte, .pied-visible, .a-un-doc, .carrousel-intro')) return false;
+    const cs = getComputedStyle(intro);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .5) return false;
+    const r = intro.getBoundingClientRect();
+    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+  };
+  const vider = () => { calque.replaceChildren(); dernier = precedent = null; trajet = 0; };
+
+  function poser(x, y, emoji) {
+    const t = document.createElement('div');
+    t.className = 'grimace';
+    if (emoji) { t.classList.add('grimace--emoji'); t.textContent = EMOJIS[ne++ % EMOJIS.length]; }
+    else {
+      const nom = GRIMACES[np++ % GRIMACES.length], img = document.createElement('img');
+      img.src = fichier(nom, 128); img.srcset = fichier(nom, 256) + ' 2x'; img.alt = ''; img.draggable = false;
+      t.appendChild(img);
+    }
+    const rot = (Math.random() * (emoji ? 24 : 12) - (emoji ? 12 : 6)).toFixed(1);
+    const base = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
+    calque.appendChild(t);
+    if (emoji) {
+      const em = calque.querySelectorAll('.grimace--emoji');
+      if (em.length > MAX_EMOJIS) em[0].remove();
+      t.animate(calme() ? [{ transform: base, opacity: 0 }, { transform: base, opacity: 1 }]
+        : [{ transform: base + ' scale(0.4)', opacity: 0 }, { transform: base + ' scale(1.15)', opacity: 1, offset: .6 }, { transform: base + ' scale(1)', opacity: 1 }],
+        { duration: 320, easing: 'ease-out', fill: 'forwards' });
+      return;
+    }
+    const ph = calque.querySelectorAll('.grimace:not(.grimace--emoji)');
+    if (ph.length > MAX) ph[0].remove();
+    t.animate(calme() ? [{ transform: base, opacity: 0 }, { transform: base, opacity: 1 }]
+      : [{ transform: base + ' scale(0.5)', opacity: 0 }, { transform: base + ' scale(1.06)', opacity: 1, offset: .6 }, { transform: base + ' scale(1)', opacity: 1 }],
+      { duration: 300, easing: 'ease-out', fill: 'forwards' });
+    t.animate(calme() ? [{ transform: base, opacity: 1 }, { transform: base, opacity: 0 }]
+      : [{ transform: base + ' scale(1)', opacity: 1 }, { transform: base + ' scale(0.85)', opacity: 0 }],
+      { duration: FONDU, delay: 300 + TENUE, easing: 'ease-in', fill: 'forwards' }).onfinish = () => t.remove();
+  }
+
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const ok = surAccueil();
+    if (!ok) { if (actif) { vider(); actif = false; } return; }
+    actif = true;
+    if (!precharge) { precharge = true; GRIMACES.forEach((g) => { const i = new Image(); i.srcset = fichier(g, 256) + ' 2x'; i.src = fichier(g, 128); }); }
+    const r = calque.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (precedent) trajet += Math.hypot(x - precedent.x, y - precedent.y);
+    precedent = { x, y };
+    if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= PAS) { dernier = { x, y }; poser(x, y, false); }
+    else if (trajet >= PAS_EMOJI) {
+      trajet = 0;
+      const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 70;
+      poser(x + Math.cos(a) * d, y + Math.sin(a) * d, true);
+    }
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { precedent = null; });
 })();
 </script>
 </body>
