@@ -23020,15 +23020,16 @@ moteurParcours(document.getElementById('doc-gvq'), {
   let prochainFondu = 0;
   const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const grand = matchMedia('(min-width: 1024px)');
-  let precharge = false, dernier = null, precedent = null, trajet = 0, np = 0, ne = 0, actif = false;
+  let precharge = false, dernier = null, precedent = null, trajet = 0, np = 0, ne = 0, actif = false, vitesse = 0, dernierTemps = 0;
 
   // La bio est ouverte, sans le menu par-dessus.
   const surAccueil = () => grand.matches && stage.classList.contains('bio-ouverte') && !stage.classList.contains('menu-v2-ouvert');
   const vider = () => { calque.replaceChildren(); dernier = precedent = null; trajet = 0; prochainFondu = 0; };
 
-  function poser(x, y, emoji) {
+  function poser(x, y, emoji, taille) {
     const t = document.createElement('div');
     t.className = 'grimace';
+    if (taille) { const d = Math.round(taille); t.style.width = t.style.height = d + 'px'; t.style.margin = (-d / 2) + 'px 0 0 ' + (-d / 2) + 'px'; }
     if (emoji) { t.classList.add('grimace--emoji'); t.textContent = EMOJIS[ne++ % EMOJIS.length]; }
     else {
       const nom = GRIMACES[np++ % GRIMACES.length], img = document.createElement('img');
@@ -23064,9 +23065,19 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (!precharge) { precharge = true; GRIMACES.forEach((g) => { const i = new Image(); i.srcset = fichier(g, 256) + ' 2x'; i.src = fichier(g, 128); }); }
     const r = calque.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
-    if (precedent) trajet += Math.hypot(x - precedent.x, y - precedent.y);
-    precedent = { x, y };
-    if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= PAS) { dernier = { x, y }; poser(x, y, false); }   // photos seulement, plus d'emojis
+    const now = performance.now();
+    // Un geste = un mouvement sans pause de plus de 350 ms : il repart serré et petit.
+    if (now - dernierTemps > 350) { trajet = 0; vitesse = 0; precedent = null; }
+    if (precedent) {
+      const d = Math.hypot(x - precedent.x, y - precedent.y), dt = Math.max(8, now - dernierTemps);
+      trajet += d; vitesse = vitesse * 0.8 + (d / dt) * 0.2;   // px/ms, lissée
+    }
+    precedent = { x, y }; dernierTemps = now;
+    const p = Math.min(1, trajet / 1400);                 // avancée dans le geste : 0 au début, 1 après ~1400 px
+    const v = Math.min(1, vitesse / 2.5);                 // vitesse : 0 lent, 1 très rapide
+    const ecart = (18 + 62 * p) * (1 - 0.45 * v);         // serrées au début, puis s'écartent ; plus serrées si rapide
+    const taille = (44 + 76 * p) * (1 + 0.4 * v);         // petites au début, puis grossissent ; plus grandes si rapide
+    if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= ecart) { dernier = { x, y }; poser(x, y, false, taille); }   // photos seulement
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { precedent = null; });
 })();
