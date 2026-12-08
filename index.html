@@ -12125,6 +12125,14 @@
 
   /* Accueil : sans le bouton Contact, le dernier paragraphe n'a plus de marge sous lui. */
   html body .stage .accueil-v2 .accueil-v2__intro p:last-child { margin-bottom: 0; }
+
+  /* Le cube en haut à droite (grand écran) fait apparaître la grille de 12 colonnes. */
+  @media (min-width: 1024px) {
+    html body button.grille-bouton.grille-bouton.grille-bouton { display: grid !important; place-items: center; position: fixed; left: auto; bottom: auto; top: 16px; right: 64px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .08); z-index: 2147483001; transition: transform .2s cubic-bezier(.22, 1, .36, 1), background .2s, color .2s; }
+    html body button.grille-bouton.grille-bouton.grille-bouton:hover { transform: scale(1.06); }
+    html body button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"] { background: #1C1917; color: #FFFFFF; }
+    html body .grille-calque.grille-calque.est-visible { display: grid !important; }
+  }
 </style>
 </head>
 <body>
@@ -22847,7 +22855,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <div class="grille-calque" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<button class="grille-bouton" type="button" aria-pressed="false" aria-label="Afficher la grille" title="Grille (G)"></button>
+<button class="grille-bouton" type="button" aria-pressed="false" aria-label="Afficher la grille" title="Grille (G)"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13.6 5v6L8 14.2 2.4 11V5z M2.4 5 8 8.2 13.6 5 M8 8.2v6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
 <script>
 (function grilleCalque() {
   const calque = document.querySelector('.grille-calque'), bouton = document.querySelector('.grille-bouton');
