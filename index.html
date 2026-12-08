@@ -12137,6 +12137,9 @@
   /* Accueil (grand écran) : la souris sème des photos qui s'effacent et des emojis qui restent. */
   @media (min-width: 1024px) {
     html body .stage .accueil-v2 .grimaces--accueil { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    /* Traînée de l'accueil : images nues, sans contour ni ombre. */
+    html body .stage .accueil-v2 .grimaces--accueil .grimace.grimace { border: 0; box-shadow: none; }
+    html body .stage .accueil-v2 .grimaces--accueil .grimace--emoji.grimace--emoji { background: transparent; }
   }
   @media (max-width: 1023px) { .grimaces--accueil { display: none; } }
 
