@@ -12030,7 +12030,8 @@
   /* Accueil (grand écran) : le bloc des chiffres ne prend que la place de son texte, calé à
      droite sur la marge de 64 px ; les intitulés se rapprochent des réponses (24 px d'écart). */
   @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { width: auto; grid-template-columns: max-content max-content; column-gap: 24px; }
+    /* Les chiffres sur les colonnes 9 à 12 : intitulés au début de la colonne 9, réponses alignées à droite sur les colonnes 11-12. */
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { width: calc((100vw - 392px) / 3 + 72px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 24px; }   /* sous-grille : chaque ligne garde son animation d'arrivée */
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres dd { text-align: right; }
   }
