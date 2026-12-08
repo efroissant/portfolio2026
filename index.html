@@ -12143,21 +12143,6 @@
   }
 
 
-  /* Le blob qui se balade (grand écran) : il traverse l'écran de temps en temps, sans jamais capter de clic. */
-  .blob-balade { position: fixed; left: 0; top: 0; z-index: 2147482000; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; opacity: 0; will-change: transform; }
-  .blob-balade svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  /* Style dessin animé des années 80 : aplat jaune, trait brun fin, joues roses. */
-  .blob-balade__forme, .blob-balade__aile path, .blob-balade__queue { fill: #F9DC3C; stroke: #B8860B; stroke-width: .045; stroke-linejoin: round; }
-  .blob-balade__houppe { fill: none; stroke: #B8860B; stroke-width: .045; stroke-linecap: round; }
-  .blob-balade__pattes path { fill: #FFFFFF; stroke: #8C8C8C; stroke-width: .035; stroke-linejoin: round; }
-  .blob-balade__aile path { transform: scale(1.25); transform-origin: inherit; }
-  .blob-balade__aile--g { transform-origin: -0.85px 0; animation: blob-aile-g .18s ease-in-out infinite alternate; }
-  .blob-balade__aile--d { transform-origin: 0.85px 0; animation: blob-aile-d .18s ease-in-out infinite alternate; }
-  @keyframes blob-aile-g { from { transform: rotate(14deg); } to { transform: rotate(-26deg); } }
-  @keyframes blob-aile-d { from { transform: rotate(-14deg); } to { transform: rotate(26deg); } }
-  .blob-balade__bouche { transform-origin: 0 0.02px; animation: blob-bouche 1.6s ease-in-out infinite; }
-  @keyframes blob-bouche { 0%, 100% { transform: scale(1); } 50% { transform: scale(.85, .7); } }
-  @media (max-width: 1023px) { .blob-balade { display: none; } }
 </style>
 </head>
 <body>
@@ -22936,21 +22921,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
   }));
 })();
 </script>
-<div class="blob-balade" aria-hidden="true"><svg viewBox="-1.7 -1.7 3.4 3.4"><g class="blob-balade__corps">
-<g class="blob-balade__pattes"><path d="M-0.32,0.78 L-0.36,1.1 C-0.36,1.2 -0.16,1.2 -0.16,1.1 L-0.14,0.82Z"/><path d="M0.14,0.82 L0.16,1.1 C0.16,1.2 0.36,1.2 0.36,1.1 L0.32,0.78Z"/></g>
-<path class="blob-balade__queue" d="M-0.95,0.45 C-1.35,0.55 -1.55,0.6 -1.5,0.7 C-1.3,0.72 -1.2,0.8 -1.38,0.88 C-1.15,0.95 -0.95,0.85 -0.8,0.7Z"/>
-<g class="blob-balade__aile blob-balade__aile--g"><path d="M-0.95,0 C-1.2,-0.3 -1.35,-0.75 -1.2,-0.95 C-1.12,-0.8 -1.05,-0.85 -1.02,-0.7 C-0.95,-0.82 -0.9,-0.7 -0.88,-0.6 C-0.75,-0.45 -0.7,-0.2 -0.75,0.1Z"/></g>
-<g class="blob-balade__aile blob-balade__aile--d"><path d="M0.95,0 C1.2,-0.3 1.35,-0.75 1.2,-0.95 C1.12,-0.8 1.05,-0.85 1.02,-0.7 C0.95,-0.82 0.9,-0.7 0.88,-0.6 C0.75,-0.45 0.7,-0.2 0.75,0.1Z"/></g>
-<path class="blob-balade__forme"/>
-<path class="blob-balade__houppe" d="M-0.12,-0.86 C-0.1,-1.05 0,-1.1 0.02,-0.95 C0.08,-1.1 0.2,-1.05 0.16,-0.86"/>
-<g class="blob-balade__visage">
-<circle cx="-0.62" cy="-0.42" r="0.045" fill="#FFFFFF"/><circle cx="-0.5" cy="-0.5" r="0.035" fill="#FFFFFF"/><circle cx="-0.68" cy="-0.28" r="0.035" fill="#FFFFFF"/><circle cx="0.66" cy="-0.3" r="0.035" fill="#FFFFFF"/>
-<path d="M-0.38,-0.36 C-0.32,-0.48 -0.18,-0.48 -0.12,-0.36" fill="none" stroke="#3B2A1A" stroke-width=".05" stroke-linecap="round"/>
-<path d="M0.12,-0.36 C0.18,-0.48 0.32,-0.48 0.38,-0.36" fill="none" stroke="#3B2A1A" stroke-width=".05" stroke-linecap="round"/>
-<ellipse cx="-0.42" cy="-0.12" rx="0.14" ry="0.08" fill="#F0A35A"/><ellipse cx="0.44" cy="-0.12" rx="0.14" ry="0.08" fill="#F0A35A"/>
-<g class="blob-balade__bouche"><ellipse cx="0" cy="0.06" rx="0.17" ry="0.3" fill="#D2452F" stroke="#8A2A1C" stroke-width=".035"/><ellipse cx="0" cy="0.16" rx="0.09" ry="0.13" fill="#F6C7B8"/></g>
-</g>
-</g></svg></div>
 <script>
 /* Traînée de la souris sur la bio : une photo tous les 48 px (elle passe
    puis s'efface), un emoji tous les 650 px environ (il reste, huit au plus). */
@@ -23019,79 +22989,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
     }
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { precedent = null; });
-})();
-</script>
-<script>
-/* Blob baladeur (petite créature jaune qui vole) : toutes les 25 à 50 s, il entre par un bord, flâne en
-   ondulant à travers l'écran (environ 14 s), s'écarte un peu de la souris,
-   puis ressort de l'autre côté. Sa forme respire (8 points, Catmull-Rom). */
-(function blobBalade() {
-  const boite = document.querySelector('.blob-balade');
-  const chemin = boite && boite.querySelector('.blob-balade__forme');
-  const visage = boite && boite.querySelector('.blob-balade__visage');
-  if (!chemin) return;
-  const grand = matchMedia('(min-width: 1024px)'), calme = matchMedia('(prefers-reduced-motion: reduce)');
-  const N = 8, pts = Array.from({ length: N }, (_, i) => ({ a: i / N * Math.PI * 2, v: 1.2 + Math.random(), p: Math.random() * 6.28 }));
-  let souris = null, balade = null, pousse = { x: 0, y: 0 };
-  document.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') souris = { x: e.clientX, y: e.clientY }; }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { souris = null; });
-
-  function forme(t, vx, vy) {
-    // S'étire un peu dans le sens de la marche.
-    const v = Math.hypot(vx, vy) || 1, ex = vx / v, ey = vy / v, et = Math.min(.25, v / 400);
-    const P = pts.map((q) => {
-      const ux = Math.cos(q.a), uy = Math.sin(q.a);
-      const r = 1 + .05 * Math.sin(t * q.v + q.p) + .025 * Math.sin(t * q.v * 1.7 + q.p * 2) + et * .5 * Math.abs(ux * ex + uy * ey);
-      return [ux * r * 1.08, uy * r * .9];
-    });
-    let d = `M${P[0][0].toFixed(3)},${P[0][1].toFixed(3)}`;
-    for (let i = 0; i < N; i++) {
-      const p0 = P[(i + N - 1) % N], p1 = P[i], p2 = P[(i + 1) % N], p3 = P[(i + 2) % N];
-      d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(3)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(3)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(3)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(3)} ${p2[0].toFixed(3)},${p2[1].toFixed(3)}`;
-    }
-    chemin.setAttribute('d', d + 'Z');
-  }
-
-  function partir() {
-    if (!grand.matches || calme.matches || document.hidden) return programmer();
-    const W = innerWidth, H = innerHeight, m = 96;
-    // Entre par un bord au hasard, sort par le bord opposé.
-    const horiz = Math.random() < .6, sens = Math.random() < .5 ? 1 : -1;
-    const a = horiz ? { x: sens > 0 ? -m : W + m, y: H * (.2 + Math.random() * .6) } : { x: W * (.2 + Math.random() * .6), y: sens > 0 ? -m : H + m };
-    const b = horiz ? { x: sens > 0 ? W + m : -m, y: H * (.2 + Math.random() * .6) } : { x: W * (.2 + Math.random() * .6), y: sens > 0 ? H + m : -m };
-    balade = { a, b, debut: performance.now(), duree: 12000 + Math.random() * 6000, onde: 40 + Math.random() * 60, freq: 1.5 + Math.random() * 1.5, prec: null };
-    boite.style.opacity = '1';
-  }
-  function programmer(premier) { setTimeout(partir, premier ? 8000 : 25000 + Math.random() * 25000); }
-
-  function boucle(ms) {
-    requestAnimationFrame(boucle);
-    if (!balade) return;
-    const { a, b, debut, duree, onde, freq } = balade;
-    const k = Math.min(1, (ms - debut) / duree);
-    // Trajet légèrement ralenti au milieu (il flâne), avec une ondulation perpendiculaire.
-    const u = k + .08 * Math.sin(k * Math.PI * 2);
-    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
-    const w = Math.sin(u * Math.PI * freq * 2) * onde;
-    let x = a.x + dx * u + nx * w, y = a.y + dy * u + ny * w;
-    // S'écarte de la souris quand elle approche (moins de 160 px).
-    let cx = 0, cy = 0;
-    if (souris) { const ex = x - souris.x, ey = y - souris.y, d = Math.hypot(ex, ey); if (d < 160 && d > 0) { const f = (160 - d) / 160 * 80; cx = ex / d * f; cy = ey / d * f; } }
-    pousse.x += (cx - pousse.x) * .08; pousse.y += (cy - pousse.y) * .08;
-    x += pousse.x; y += pousse.y;
-    const pr = balade.prec || { x, y }; balade.prec = { x, y };
-    forme(ms / 1000, (x - pr.x) * 60, (y - pr.y) * 60);
-    // Le visage regarde un peu vers où il va ; le corps rebondit en volant.
-    const vx = x - pr.x, vy = y - pr.y, vn = Math.hypot(vx, vy) || 1;
-    visage.setAttribute('transform', `translate(${(vx / vn * .14).toFixed(3)} ${(vy / vn * .1).toFixed(3)})`);
-    y += Math.sin(ms / 160) * 4;
-    boite.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    if (k >= 1) { balade = null; boite.style.opacity = '0'; programmer(); }
-  }
-  forme(0, 0, 0);
-  requestAnimationFrame(boucle);
-  programmer(true);
-  window.blobBalade = partir;   // pour le lancer à la main dans la console
 })();
 </script>
 </body>
