@@ -12144,7 +12144,7 @@
   .grimaces--bio { display: none; }
   @media (min-width: 1024px) {
     html body .stage.bio-ouverte .grimaces--bio { display: block; position: absolute; inset: 0; z-index: 36; overflow: hidden; pointer-events: none; }
-    html body .stage .grimaces--bio .grimace.grimace { border: 0; box-shadow: none; }
+    html body .stage .grimaces--bio .grimace.grimace { border: 0; box-shadow: none; border-radius: 50%; }
     html body .stage .grimaces--bio .grimace--emoji.grimace--emoji { background: transparent; }
   }
 
@@ -22970,14 +22970,16 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const EMOJIS = ['☁️', '⚡️', '🌧️', '🍼', '🎨', '👶', '🏳️‍🌈', '🧠', '✈️'];
   const EN_JPEG = new Set(['w-16-enfant', 'w-17-moustache', 'w-18-arbre-rouge']);
   const fichier = (nom, t) => 'grimaces/' + nom + '-' + t + (EN_JPEG.has(nom) ? '.jpg' : '.webp');
-  const PAS = 48, MAX = 40, TENUE = 600, FONDU = 450, PAS_EMOJI = 650, MAX_EMOJIS = 8;
+  const PAS = 48, MAX = 40, TENUE = 220, FONDU = 200, ECART = 55, PAS_EMOJI = 650, MAX_EMOJIS = 8;
+  // File d'effacement : chaque ellipse s'efface après la précédente, jamais avant.
+  let prochainFondu = 0;
   const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const grand = matchMedia('(min-width: 1024px)');
   let precharge = false, dernier = null, precedent = null, trajet = 0, np = 0, ne = 0, actif = false;
 
   // La bio est ouverte, sans le menu par-dessus.
   const surAccueil = () => grand.matches && stage.classList.contains('bio-ouverte') && !stage.classList.contains('menu-v2-ouvert');
-  const vider = () => { calque.replaceChildren(); dernier = precedent = null; trajet = 0; };
+  const vider = () => { calque.replaceChildren(); dernier = precedent = null; trajet = 0; prochainFondu = 0; };
 
   function poser(x, y, emoji) {
     const t = document.createElement('div');
@@ -23006,7 +23008,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
       { duration: 300, easing: 'ease-out', fill: 'forwards' });
     t.animate(calme() ? [{ transform: base, opacity: 1 }, { transform: base, opacity: 0 }]
       : [{ transform: base + ' scale(1)', opacity: 1 }, { transform: base + ' scale(0.85)', opacity: 0 }],
-      { duration: FONDU, delay: 300 + TENUE, easing: 'ease-in', fill: 'forwards' }).onfinish = () => t.remove();
+      { duration: FONDU, delay: (() => { const now = performance.now(); const debut = Math.max(now + 300 + TENUE, prochainFondu + ECART); prochainFondu = debut; return debut - now; })(), easing: 'ease-in', fill: 'forwards' }).onfinish = () => t.remove();
   }
 
   document.addEventListener('pointermove', (e) => {
