@@ -12147,6 +12147,15 @@
   /* Le blob qui se balade (grand écran) : il traverse l'écran de temps en temps, sans jamais capter de clic. */
   .blob-balade { position: fixed; left: 0; top: 0; z-index: 2147482000; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; opacity: 0; will-change: transform; }
   .blob-balade svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  /* Style dessin animé des années 80 : aplat jaune, trait brun fin, joues roses. */
+  .blob-balade__forme, .blob-balade__aile path { fill: #FBD84A; stroke: #8A5A1C; stroke-width: .06; stroke-linejoin: round; }
+  .blob-balade__aile path { fill: #FCE27A; }
+  .blob-balade__aile--g { transform-origin: -0.9px 0; animation: blob-aile-g .22s ease-in-out infinite alternate; }
+  .blob-balade__aile--d { transform-origin: 0.9px 0; animation: blob-aile-d .22s ease-in-out infinite alternate; }
+  @keyframes blob-aile-g { from { transform: rotate(18deg); } to { transform: rotate(-22deg); } }
+  @keyframes blob-aile-d { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+  .blob-balade__bouche { transform-origin: 0 0.14px; animation: blob-bouche 2.4s ease-in-out infinite; }
+  @keyframes blob-bouche { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.4, .5); } }
   @media (max-width: 1023px) { .blob-balade { display: none; } }
 </style>
 </head>
@@ -22926,7 +22935,12 @@ moteurParcours(document.getElementById('doc-gvq'), {
   }));
 })();
 </script>
-<div class="blob-balade" aria-hidden="true"><svg viewBox="-1.5 -1.5 3 3"><defs><linearGradient id="blob-degrade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE2E0"/><stop offset=".5" stop-color="#E4DDFB"/><stop offset="1" stop-color="#D6ECF7"/></linearGradient></defs><path fill="url(#blob-degrade)"/></svg></div>
+<div class="blob-balade" aria-hidden="true"><svg viewBox="-1.6 -1.6 3.2 3.2"><g class="blob-balade__corps">
+<g class="blob-balade__aile blob-balade__aile--g"><path d="M-0.95,-0.1 C-1.45,-0.55 -1.6,-0.05 -1.4,0.2 C-1.3,0.35 -1.05,0.3 -0.9,0.15Z"/></g>
+<g class="blob-balade__aile blob-balade__aile--d"><path d="M0.95,-0.1 C1.45,-0.55 1.6,-0.05 1.4,0.2 C1.3,0.35 1.05,0.3 0.9,0.15Z"/></g>
+<path class="blob-balade__forme"/>
+<g class="blob-balade__visage"><ellipse cx="-0.3" cy="-0.15" rx="0.09" ry="0.13" fill="#3B2A1A"/><ellipse cx="0.3" cy="-0.15" rx="0.09" ry="0.13" fill="#3B2A1A"/><circle cx="-0.27" cy="-0.2" r="0.03" fill="#FFFFFF"/><circle cx="0.33" cy="-0.2" r="0.03" fill="#FFFFFF"/><ellipse cx="-0.52" cy="0.12" rx="0.14" ry="0.07" fill="#F4A08C" opacity=".8"/><ellipse cx="0.52" cy="0.12" rx="0.14" ry="0.07" fill="#F4A08C" opacity=".8"/><ellipse class="blob-balade__bouche" cx="0" cy="0.14" rx="0.08" ry="0.1" fill="#C8553D"/></g>
+</g></svg></div>
 <script>
 /* Traînée de la souris sur l'accueil : une photo tous les 48 px (elle passe
    puis s'efface), un emoji tous les 650 px environ (il reste, huit au plus). */
@@ -23005,12 +23019,13 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <script>
-/* Blob baladeur : toutes les 25 à 50 s, il entre par un bord, flâne en
+/* Blob baladeur (petite créature jaune qui vole) : toutes les 25 à 50 s, il entre par un bord, flâne en
    ondulant à travers l'écran (environ 14 s), s'écarte un peu de la souris,
    puis ressort de l'autre côté. Sa forme respire (8 points, Catmull-Rom). */
 (function blobBalade() {
   const boite = document.querySelector('.blob-balade');
-  const chemin = boite && boite.querySelector('path');
+  const chemin = boite && boite.querySelector('.blob-balade__forme');
+  const visage = boite && boite.querySelector('.blob-balade__visage');
   if (!chemin) return;
   const grand = matchMedia('(min-width: 1024px)'), calme = matchMedia('(prefers-reduced-motion: reduce)');
   const N = 8, pts = Array.from({ length: N }, (_, i) => ({ a: i / N * Math.PI * 2, v: 1.2 + Math.random(), p: Math.random() * 6.28 }));
@@ -23023,7 +23038,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const v = Math.hypot(vx, vy) || 1, ex = vx / v, ey = vy / v, et = Math.min(.25, v / 400);
     const P = pts.map((q) => {
       const ux = Math.cos(q.a), uy = Math.sin(q.a);
-      const r = 1 + .1 * Math.sin(t * q.v + q.p) + .05 * Math.sin(t * q.v * 1.7 + q.p * 2) + et * Math.abs(ux * ex + uy * ey);
+      const r = 1 + .05 * Math.sin(t * q.v + q.p) + .025 * Math.sin(t * q.v * 1.7 + q.p * 2) + et * .5 * Math.abs(ux * ex + uy * ey);
       return [ux * r, uy * r];
     });
     let d = `M${P[0][0].toFixed(3)},${P[0][1].toFixed(3)}`;
@@ -23063,6 +23078,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
     x += pousse.x; y += pousse.y;
     const pr = balade.prec || { x, y }; balade.prec = { x, y };
     forme(ms / 1000, (x - pr.x) * 60, (y - pr.y) * 60);
+    // Le visage regarde un peu vers où il va ; le corps rebondit en volant.
+    const vx = x - pr.x, vy = y - pr.y, vn = Math.hypot(vx, vy) || 1;
+    visage.setAttribute('transform', `translate(${(vx / vn * .14).toFixed(3)} ${(vy / vn * .1).toFixed(3)})`);
+    y += Math.sin(ms / 160) * 4;
     boite.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     if (k >= 1) { balade = null; boite.style.opacity = '0'; programmer(); }
   }
