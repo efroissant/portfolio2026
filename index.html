@@ -12139,6 +12139,12 @@
     html body .stage .accueil-v2 .grimaces--accueil { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
   }
   @media (max-width: 1023px) { .grimaces--accueil { display: none; } }
+
+
+  /* Le blob qui se balade (grand écran) : il traverse l'écran de temps en temps, sans jamais capter de clic. */
+  .blob-balade { position: fixed; left: 0; top: 0; z-index: 2147482000; width: 96px; height: 96px; margin: -48px 0 0 -48px; pointer-events: none; opacity: 0; will-change: transform; }
+  .blob-balade svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  @media (max-width: 1023px) { .blob-balade { display: none; } }
 </style>
 </head>
 <body>
@@ -22917,6 +22923,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   }));
 })();
 </script>
+<div class="blob-balade" aria-hidden="true"><svg viewBox="-1.5 -1.5 3 3"><defs><linearGradient id="blob-degrade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE2E0"/><stop offset=".5" stop-color="#E4DDFB"/><stop offset="1" stop-color="#D6ECF7"/></linearGradient></defs><path fill="url(#blob-degrade)"/></svg></div>
 <script>
 /* Traînée de la souris sur l'accueil : une photo tous les 48 px (elle passe
    puis s'efface), un emoji tous les 650 px environ (il reste, huit au plus). */
@@ -22992,6 +22999,74 @@ moteurParcours(document.getElementById('doc-gvq'), {
     }
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { precedent = null; });
+})();
+</script>
+<script>
+/* Blob baladeur : toutes les 25 à 50 s, il entre par un bord, flâne en
+   ondulant à travers l'écran (environ 14 s), s'écarte un peu de la souris,
+   puis ressort de l'autre côté. Sa forme respire (8 points, Catmull-Rom). */
+(function blobBalade() {
+  const boite = document.querySelector('.blob-balade');
+  const chemin = boite && boite.querySelector('path');
+  if (!chemin) return;
+  const grand = matchMedia('(min-width: 1024px)'), calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const N = 8, pts = Array.from({ length: N }, (_, i) => ({ a: i / N * Math.PI * 2, v: 1.2 + Math.random(), p: Math.random() * 6.28 }));
+  let souris = null, balade = null, pousse = { x: 0, y: 0 };
+  document.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') souris = { x: e.clientX, y: e.clientY }; }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { souris = null; });
+
+  function forme(t, vx, vy) {
+    // S'étire un peu dans le sens de la marche.
+    const v = Math.hypot(vx, vy) || 1, ex = vx / v, ey = vy / v, et = Math.min(.25, v / 400);
+    const P = pts.map((q) => {
+      const ux = Math.cos(q.a), uy = Math.sin(q.a);
+      const r = 1 + .1 * Math.sin(t * q.v + q.p) + .05 * Math.sin(t * q.v * 1.7 + q.p * 2) + et * Math.abs(ux * ex + uy * ey);
+      return [ux * r, uy * r];
+    });
+    let d = `M${P[0][0].toFixed(3)},${P[0][1].toFixed(3)}`;
+    for (let i = 0; i < N; i++) {
+      const p0 = P[(i + N - 1) % N], p1 = P[i], p2 = P[(i + 1) % N], p3 = P[(i + 2) % N];
+      d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(3)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(3)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(3)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(3)} ${p2[0].toFixed(3)},${p2[1].toFixed(3)}`;
+    }
+    chemin.setAttribute('d', d + 'Z');
+  }
+
+  function partir() {
+    if (!grand.matches || calme.matches || document.hidden) return programmer();
+    const W = innerWidth, H = innerHeight, m = 96;
+    // Entre par un bord au hasard, sort par le bord opposé.
+    const horiz = Math.random() < .6, sens = Math.random() < .5 ? 1 : -1;
+    const a = horiz ? { x: sens > 0 ? -m : W + m, y: H * (.2 + Math.random() * .6) } : { x: W * (.2 + Math.random() * .6), y: sens > 0 ? -m : H + m };
+    const b = horiz ? { x: sens > 0 ? W + m : -m, y: H * (.2 + Math.random() * .6) } : { x: W * (.2 + Math.random() * .6), y: sens > 0 ? H + m : -m };
+    balade = { a, b, debut: performance.now(), duree: 12000 + Math.random() * 6000, onde: 40 + Math.random() * 60, freq: 1.5 + Math.random() * 1.5, prec: null };
+    boite.style.opacity = '1';
+  }
+  function programmer(premier) { setTimeout(partir, premier ? 8000 : 25000 + Math.random() * 25000); }
+
+  function boucle(ms) {
+    requestAnimationFrame(boucle);
+    if (!balade) return;
+    const { a, b, debut, duree, onde, freq } = balade;
+    const k = Math.min(1, (ms - debut) / duree);
+    // Trajet légèrement ralenti au milieu (il flâne), avec une ondulation perpendiculaire.
+    const u = k + .08 * Math.sin(k * Math.PI * 2);
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+    const w = Math.sin(u * Math.PI * freq * 2) * onde;
+    let x = a.x + dx * u + nx * w, y = a.y + dy * u + ny * w;
+    // S'écarte de la souris quand elle approche (moins de 160 px).
+    let cx = 0, cy = 0;
+    if (souris) { const ex = x - souris.x, ey = y - souris.y, d = Math.hypot(ex, ey); if (d < 160 && d > 0) { const f = (160 - d) / 160 * 80; cx = ex / d * f; cy = ey / d * f; } }
+    pousse.x += (cx - pousse.x) * .08; pousse.y += (cy - pousse.y) * .08;
+    x += pousse.x; y += pousse.y;
+    const pr = balade.prec || { x, y }; balade.prec = { x, y };
+    forme(ms / 1000, (x - pr.x) * 60, (y - pr.y) * 60);
+    boite.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    if (k >= 1) { balade = null; boite.style.opacity = '0'; programmer(); }
+  }
+  forme(0, 0, 0);
+  requestAnimationFrame(boucle);
+  programmer(true);
+  window.blobBalade = partir;   // pour le lancer à la main dans la console
 })();
 </script>
 </body>
