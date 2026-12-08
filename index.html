@@ -12145,6 +12145,7 @@
   @media (min-width: 1024px) {
     html body .stage.bio-ouverte .grimaces--bio { display: block; position: absolute; inset: 0; z-index: 36; overflow: hidden; pointer-events: none; }
     html body .stage .grimaces--bio .grimace.grimace { border: 0; box-shadow: none; border-radius: 50%; }
+    html body .stage .grimaces--bio .grimace img { opacity: .5; filter: saturate(.7); }   /* pâles : le tracé reste en retrait */
     html body .stage .grimaces--bio .grimace--emoji.grimace--emoji { background: transparent; }
   }
 
@@ -23015,7 +23016,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const EMOJIS = ['☁️', '⚡️', '🌧️', '🍼', '🎨', '👶', '🏳️‍🌈', '🧠', '✈️'];
   const EN_JPEG = new Set(['w-16-enfant', 'w-17-moustache', 'w-18-arbre-rouge']);
   const fichier = (nom, t) => 'grimaces/' + nom + '-' + t + (EN_JPEG.has(nom) ? '.jpg' : '.webp');
-  const PAS = 48, MAX = 40, TENUE = 220, FONDU = 200, ECART = 55, PAS_EMOJI = 650, MAX_EMOJIS = 8;
+  const PAS = 48, MAX = 14, TENUE = 220, FONDU = 200, ECART = 55, PAS_EMOJI = 650, MAX_EMOJIS = 8;
   // File d'effacement : chaque ellipse s'efface après la précédente, jamais avant.
   let prochainFondu = 0;
   const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23075,7 +23076,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     precedent = { x, y }; dernierTemps = now;
     const p = Math.min(1, trajet / 1400);                 // avancée dans le geste : 0 au début, 1 après ~1400 px
     const v = Math.min(1, vitesse / 2.5);                 // vitesse : 0 lent, 1 très rapide
-    const ecart = (18 + 62 * p) * (1 - 0.45 * v);         // serrées au début, puis s'écartent ; plus serrées si rapide
+    const ecart = (40 + 110 * p) * (1 - 0.4 * v);       // espacées pour qu'elles ne prennent pas toute la place         // serrées au début, puis s'écartent ; plus serrées si rapide
     const taille = (44 + 76 * p) * (1 + 0.4 * v);         // petites au début, puis grossissent ; plus grandes si rapide
     if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= ecart) { dernier = { x, y }; poser(x, y, false, taille); }   // photos seulement
   }, { passive: true });
