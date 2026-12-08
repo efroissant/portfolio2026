@@ -11724,7 +11724,7 @@
     html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2 { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
     html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2 { display: none !important; }
     /* Sur la bio : seuls les boutons ronds restent (la maison ramène à l'accueil). */
-    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
+    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
     html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
     .accueil-v2 > * { pointer-events: auto; }
     .accueil-v2__bonjour { position: absolute; left: 64px; top: 88px; display: flex; align-items: center; gap: 16px; }
@@ -11783,7 +11783,7 @@
     .accueil-v2__contact:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
     /* Sur l'accueil, le bonjour remplace « Manu ». */
     html body .stage:not(.bio-ouverte):not(.a-un-doc) .lien-manu.lien-manu { display: none !important; }
-    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
+    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
   }
 
   /* Accueil (grand écran) : les vignettes des projets sont cachées (les projets restent dans Menu → Projets). */
@@ -11835,8 +11835,8 @@
     html body .stage.menu-v2-ouvert .accueil-v2.accueil-v2.accueil-v2 { z-index: 61; display: block !important; transition: none; }
     /* À la fermeture, la nav reste devant le panneau le temps qu'il s'efface (sinon elle disparaît puis réapparaît). */
     html body .stage .accueil-v2.accueil-v2.accueil-v2 { transition: z-index 0s .9s; }
-    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
-    html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { opacity: 0; pointer-events: none; }
+    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
+    html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { opacity: 0; pointer-events: none; }
     /* L'ancien bouton « Menu » en haut à droite n'est plus utile (sauf dans les études de cas). */
     html body .stage.menu-v2-ouvert .note-bas { opacity: 0 !important; }
     html body .stage:not(.a-un-doc) .menubar .nav-index.nav-index { visibility: hidden !important; pointer-events: none !important; }
@@ -12126,15 +12126,14 @@
   /* Accueil : sans le bouton Contact, le dernier paragraphe n'a plus de marge sous lui. */
   html body .stage .accueil-v2 .accueil-v2__intro p:last-child { margin-bottom: 0; }
 
-  /* Le cube en haut à droite (grand écran) fait apparaître la grille de 12 colonnes. */
+  /* Le cube de la grille est un des boutons ronds du haut, à la place du haut-parleur. */
   @media (min-width: 1024px) {
-    html body button.grille-bouton.grille-bouton.grille-bouton { display: grid !important; place-items: center; position: fixed; left: auto; bottom: auto; top: 16px; right: 64px; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .08); z-index: 2147483001; transition: transform .2s cubic-bezier(.22, 1, .36, 1), background .2s, color .2s; }
-    html body button.grille-bouton.grille-bouton.grille-bouton:hover { transform: scale(1.06); }
-    html body button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"] { background: #1C1917; color: #FFFFFF; }
+    html body .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton { display: grid !important; place-items: center; position: static; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; pointer-events: auto; }
+    html body .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"] { background: #1C1917; color: #FFFFFF; }
     html body .grille-calque.grille-calque.est-visible { display: grid !important; }
   }
 
-  /* Bio (grand écran) : la souris sème des photos qui s'effacent et des emojis qui restent ; images nues, sans contour ni ombre. */
+  /* Bio (grand écran) : la souris sème des photos qui s'effacent ; images nues, sans contour ni ombre. */
   .grimaces--bio { display: none; }
   @media (min-width: 1024px) {
     html body .stage.bio-ouverte .grimaces--bio { display: block; position: absolute; inset: 0; z-index: 36; overflow: hidden; pointer-events: none; }
@@ -12143,6 +12142,16 @@
   }
 
 
+
+  /* L'horloge qui s'affole, en haut à droite de l'accueil : centrée sur la hauteur du bonjour
+     (photo de 64 px posée à 88 px), sur les colonnes 10 à 12. Fixe : plus de glisser ni de cadre bleu. */
+  @media (min-width: 1024px) {
+    .stage .accueil-v2 .accueil-v2__horloge { display: flex !important; }   /* plus faible que les règles qui cachent le bonjour (bio, projets) */
+    html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { position: absolute !important; left: auto !important; right: 64px !important; top: 72px !important; width: calc((100vw - 392px) / 4 + 48px); box-sizing: border-box; z-index: 1; pointer-events: auto; cursor: default; font-size: 16px; outline: none !important; box-shadow: none !important; rotate: none; scale: none; transform: none; }
+    html body .stage .accueil-v2 .accueil-v2__horloge + .photo-sel { display: none !important; }
+    html body .stage .accueil-v2 .accueil-v2__horloge { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .32s backwards; }   /* arrive avec le bonjour */
+  }
+  @media (max-width: 1023px) { .accueil-v2__horloge { display: none !important; } }
 </style>
 </head>
 <body>
@@ -12644,17 +12653,6 @@
        ajoute, retire ou modifie un projet. -->
   <section class="projets-liste" aria-label="Projets"><ul></ul></section>
   <div class="projets-vignette" aria-hidden="true"></div>
-  <!-- L'heure à Montréal (grand écran) : en haut à droite au départ, déplaçable. -->
-  <div class="horloge" role="img" aria-label="Heure à Montréal">
-    <svg class="horloge__cadran" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="46" fill="none" stroke="#A8A29E" stroke-width="1"/>
-      <line class="horloge__h" x1="50" y1="50" x2="50" y2="28" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
-      <line class="horloge__m" x1="50" y1="50" x2="50" y2="12" stroke="#1C1917" stroke-width="1.6" stroke-linecap="round"/>
-      <line class="horloge__s" x1="50" y1="58" x2="50" y2="8" stroke="#3AAA4A" stroke-width="1" stroke-linecap="round"/>
-      <circle cx="50" cy="50" r="5" fill="#E8202A"/>
-    </svg>
-    <div class="horloge__texte"><span class="horloge__fuseau">(UTC −5)</span><span class="horloge__ville">Montréal</span></div>
-  </div>
   <!-- Les dossiers du bureau, en une colonne (grand écran), comme une
        arborescence : un clic ouvre le dossier, chaque projet est une feuille.
        Le contenu vient de la liste DOSSIERS dans le script. -->
@@ -12692,9 +12690,20 @@
       <img class="accueil-v2__photo" src="portrait-capuche-600.jpg" alt="" width="64" height="64" draggable="false">
       <p><span>Bonjour, je m’appelle Manu.</span><span class="accueil-v2__gris">Je conçois des interfaces.</span></p>
     </div>
+    <!-- L'heure à Montréal : en haut à droite de l'accueil, au niveau du bonjour ; elle s'affole au survol. -->
+    <div class="horloge accueil-v2__horloge" role="img" aria-label="Heure à Montréal">
+      <svg class="horloge__cadran" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#A8A29E" stroke-width="1"/>
+        <line class="horloge__h" x1="50" y1="50" x2="50" y2="28" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round"/>
+        <line class="horloge__m" x1="50" y1="50" x2="50" y2="12" stroke="#1C1917" stroke-width="1.6" stroke-linecap="round"/>
+        <line class="horloge__s" x1="50" y1="58" x2="50" y2="8" stroke="#3AAA4A" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="5" fill="#E8202A"/>
+      </svg>
+      <div class="horloge__texte"><span class="horloge__fuseau">(UTC −5)</span><span class="horloge__ville">Montréal</span></div>
+    </div>
     <div class="accueil-v2__boutons">
       <button type="button" class="accueil-v2__rond" data-v2="accueil" aria-label="Accueil"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.2 8 2.5l5.5 4.7V13.5H9.8V10H6.2v3.5H2.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
-      <button type="button" class="accueil-v2__rond" data-v2="son" aria-label="Couper le son" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path class="on" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6 6 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path class="off" d="m10.5 6 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+      <button class="accueil-v2__rond grille-bouton" type="button" aria-pressed="false" aria-label="Afficher la grille" title="Grille (G)"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13.6 5v6L8 14.2 2.4 11V5z M2.4 5 8 8.2 13.6 5 M8 8.2v6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
       <button type="button" class="accueil-v2__rond accueil-v2__rond--large" data-v2="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-v2"><svg class="burger-svg" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 5.6h11.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M2.4 10.4h11.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
     </div>
     <div class="accueil-v2__projets" aria-label="Projets"></div>
@@ -22541,7 +22550,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const c = cadre(), b = bioEl();
     const en = v > 0 && v < 1;
     if (c) c.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
-    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
+    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
     if (b) b.style.transform = en ? 'translateY(' + ((1 - v) * 100).toFixed(3) + 'vh)' : '';
     if (v >= 1) stage.classList.remove('passage-bio');
     if (v <= 0 && cx <= 0 && stage.classList.contains('bio-ouverte')) {
@@ -22600,7 +22609,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   // pS : la montée (0 = accueil, innerHeight = carrousel en place) ; pX : la position dans le carrousel.
   let pT = 0, pS = 0, pXT = 0, pX = 0, pRaf = 0, pFige = 0, gl = null, toile = null, legP = null, navP = null, actifP = -1;
   const U = {};
-  const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro');
+  const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro');
   const tailleP = () => Math.round(Math.min(400, innerHeight * 0.46, innerWidth * 0.24));
   // Les voisines restent à l'écran : un petit écart, leur moitié intérieure nette, l'autre se dissout vers le bord.
   const pasP = () => tailleP() * 1.3;
@@ -22776,7 +22785,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     cx = x = o ? 1 : 0;
     stage.classList.remove('passage-bio');
     const c = cadre(), b = bioEl();
-    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = ''; });
+    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = ''; });
   }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   // La hauteur du texte de la bio, pour savoir quand la photo l'emporte.
   const hautBio = document.querySelector('#bio2 .bio2__haut');
@@ -22866,7 +22875,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <div class="grille-calque" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<button class="grille-bouton" type="button" aria-pressed="false" aria-label="Afficher la grille" title="Grille (G)"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13.6 5v6L8 14.2 2.4 11V5z M2.4 5 8 8.2 13.6 5 M8 8.2v6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
 <script>
 (function grilleCalque() {
   const calque = document.querySelector('.grille-calque'), bouton = document.querySelector('.grille-bouton');
@@ -22922,8 +22930,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <script>
-/* Traînée de la souris sur la bio : une photo tous les 48 px (elle passe
-   puis s'efface), un emoji tous les 650 px environ (il reste, huit au plus). */
+/* Traînée de la souris sur la bio : une photo tous les 48 px, qui passe puis s'efface. */
 (function traineeBio() {
   const calque = document.querySelector('.grimaces--bio');
   const stage = document.getElementById('stage');
@@ -22981,12 +22988,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const x = e.clientX - r.left, y = e.clientY - r.top;
     if (precedent) trajet += Math.hypot(x - precedent.x, y - precedent.y);
     precedent = { x, y };
-    if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= PAS) { dernier = { x, y }; poser(x, y, false); }
-    else if (trajet >= PAS_EMOJI) {
-      trajet = 0;
-      const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 70;
-      poser(x + Math.cos(a) * d, y + Math.sin(a) * d, true);
-    }
+    if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= PAS) { dernier = { x, y }; poser(x, y, false); }   // photos seulement, plus d'emojis
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { precedent = null; });
 })();
