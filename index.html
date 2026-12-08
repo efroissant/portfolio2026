@@ -12131,6 +12131,8 @@
   @media (min-width: 1024px) {
     html body .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton { display: grid !important; place-items: center; position: static; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; pointer-events: auto; }
     html body .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"] { background: #1C1917; color: #FFFFFF; }
+    /* Menu ouvert : la grille se ferme, seul le bouton menu passe en noir. */
+    html body .stage.menu-v2-ouvert .accueil-v2 .accueil-v2__rond[data-v2="menu"].accueil-v2__rond { background: #1C1917; color: #FFFFFF; }
     html body .grille-calque.grille-calque.est-visible { display: grid !important; }
   }
 
@@ -22905,12 +22907,21 @@ moteurParcours(document.getElementById('doc-gvq'), {
       anims.forEach((a) => a.cancel()); anims = [];
     }, () => {});
   };
-  bouton.addEventListener('click', basculer);
+  // Pas de grille quand le menu est ouvert : le bouton et la touche G ne font rien,
+  // et ouvrir le menu referme la grille (seul le bouton menu reste noir).
+  const stage = document.getElementById('stage');
+  const menuOuvert = () => !!stage && stage.classList.contains('menu-v2-ouvert');
+  bouton.addEventListener('click', () => { if (!menuOuvert()) basculer(); });
   addEventListener('keydown', (e) => {
     if ((e.key !== 'g' && e.key !== 'G') || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest && e.target.closest('input, textarea, [contenteditable=""], [contenteditable="true"]')) return;
-    basculer();
+    if (!menuOuvert()) basculer();
   });
+  // Dès le clic sur le bouton menu (le menu ne se déclare ouvert qu'après son animation).
+  const btMenu = document.querySelector('.accueil-v2 [data-v2="menu"]');
+  if (btMenu) btMenu.addEventListener('click', () => { if (on && !menuOuvert()) basculer(); }, true);
+  if (stage) new MutationObserver(() => { if (menuOuvert() && on) basculer(); })
+    .observe(stage, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 <script>
