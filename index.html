@@ -12030,10 +12030,11 @@
   /* Accueil (grand écran) : le bloc des chiffres ne prend que la place de son texte, calé à
      droite sur la marge de 64 px ; les intitulés se rapprochent des réponses (24 px d'écart). */
   @media (min-width: 1024px) {
-    /* Les chiffres : une seule liste serrée sur les colonnes 10 à 12 ;
-       intitulés à la largeur du plus long, 40 px, puis les réponses alignées à gauche. */
-    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { right: auto; left: calc(64px + 3 * ((100vw - 392px) / 4 + 72px)); width: auto; grid-template-columns: max-content max-content; column-gap: 40px; }
-    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres > div { column-gap: 40px; }
+    /* Les chiffres sur la grille : intitulés au début de la colonne 10 (colonnes 10-11),
+       réponses au début de la colonne 12. Au moins 40 px entre les deux avec ces textes. */
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { right: auto; left: calc(64px + 3 * ((100vw - 392px) / 4 + 72px)); width: auto; grid-template-columns: calc((100vw - 392px) / 6 + 24px) calc((100vw - 392px) / 12); column-gap: 24px; }
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres > div { column-gap: 24px; }
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres :is(dt, dd) { white-space: nowrap; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres dd { text-align: left; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 24px; }   /* sous-grille : chaque ligne garde son animation d'arrivée */
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres dd { text-align: right; }
