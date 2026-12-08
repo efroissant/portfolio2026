@@ -12030,9 +12030,9 @@
   /* Accueil (grand écran) : le bloc des chiffres ne prend que la place de son texte, calé à
      droite sur la marge de 64 px ; les intitulés se rapprochent des réponses (24 px d'écart). */
   @media (min-width: 1024px) {
-    /* Les chiffres : une seule liste serrée qui commence au début de la colonne 9 ;
+    /* Les chiffres : une seule liste serrée sur les colonnes 10 à 12 ;
        intitulés à la largeur du plus long, 40 px, puis les réponses alignées à gauche. */
-    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { right: auto; left: calc(64px + 2 * ((100vw - 392px) / 3 + 72px) + 48px); width: auto; grid-template-columns: max-content max-content; column-gap: 40px; }
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { right: auto; left: calc(64px + 3 * ((100vw - 392px) / 4 + 72px)); width: auto; grid-template-columns: max-content max-content; column-gap: 40px; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres > div { column-gap: 40px; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres dd { text-align: left; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 24px; }   /* sous-grille : chaque ligne garde son animation d'arrivée */
@@ -12724,8 +12724,8 @@
     <dl class="accueil-v2__chiffres">
       <div><dt>Ville d’origine</dt><dd>Lille (FR)</dd></div>
       <div><dt>À Montréal depuis</dt><dd>2013</dd></div>
-      <div><dt>Dans mes écouteurs</dt><dd>City pop japonaise</dd></div>
-      <div><dt>Décennie préférée</dt><dd>Les années 80</dd></div>
+      <div><dt>En boucle</dt><dd>City pop</dd></div>
+      <div><dt>Décennie préférée</dt><dd>Années 80</dd></div>
     </dl>
   </div>
   <!-- Le menu (grand écran) : un panneau blanc, la liste numérotée au centre. -->
