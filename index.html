@@ -11767,8 +11767,8 @@
     .ap__toile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; cursor: grab; touch-action: pan-y; }
     .ap__toile.est-saisi { cursor: grabbing; }
     .ap__nav { position: absolute; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); pointer-events: auto; }
-    .ap__bouton { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .08); cursor: pointer; transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s; }   /* comme les boutons ronds du haut */
-    .ap__bouton:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .1); }
+    .ap__bouton { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #F2F1EF; color: #1C1917; box-shadow: none; cursor: pointer; transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }   /* comme les boutons ronds du haut */
+    .ap__bouton:hover { background: #E8E6E3; transform: translateY(-1px); }
     .ap__bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
     .ap__legende { position: absolute; left: 50%; display: grid; gap: 4px; justify-items: center; text-align: center; transform: translateX(-50%); transition: opacity .3s; pointer-events: none; }
     .ap__legende span { color: #8A8784; font-weight: 400; }
@@ -12163,6 +12163,17 @@
     html body .stage .accueil-v2 .accueil-v2__horloge { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .32s backwards; }   /* arrive avec le bonjour */
   }
   @media (max-width: 1023px) { .accueil-v2__horloge { display: none !important; } }
+
+  /* Tous les boutons ronds (haut de page et carrousel) : 48 px, fond gris clair, sans ombre.
+     Actif (grille affichée, menu ouvert) : noir. */
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond { height: 48px; background: #F2F1EF; box-shadow: none; transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }
+    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond:hover { background: #E8E6E3; box-shadow: none; }
+    html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton { background: #F2F1EF; }
+    html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton:hover { background: #E8E6E3; }
+    html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"],
+    html body .stage.menu-v2-ouvert .accueil-v2 .accueil-v2__rond[data-v2="menu"].accueil-v2__rond.accueil-v2__rond { background: #1C1917; color: #FFFFFF; }
+  }
 </style>
 </head>
 <body>
