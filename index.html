@@ -12134,14 +12134,13 @@
     html body .grille-calque.grille-calque.est-visible { display: grid !important; }
   }
 
-  /* Accueil (grand écran) : la souris sème des photos qui s'effacent et des emojis qui restent. */
+  /* Bio (grand écran) : la souris sème des photos qui s'effacent et des emojis qui restent ; images nues, sans contour ni ombre. */
+  .grimaces--bio { display: none; }
   @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .grimaces--accueil { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    /* Traînée de l'accueil : images nues, sans contour ni ombre. */
-    html body .stage .accueil-v2 .grimaces--accueil .grimace.grimace { border: 0; box-shadow: none; }
-    html body .stage .accueil-v2 .grimaces--accueil .grimace--emoji.grimace--emoji { background: transparent; }
+    html body .stage.bio-ouverte .grimaces--bio { display: block; position: absolute; inset: 0; z-index: 36; overflow: hidden; pointer-events: none; }
+    html body .stage .grimaces--bio .grimace.grimace { border: 0; box-shadow: none; }
+    html body .stage .grimaces--bio .grimace--emoji.grimace--emoji { background: transparent; }
   }
-  @media (max-width: 1023px) { .grimaces--accueil { display: none; } }
 
 
   /* Le blob qui se balade (grand écran) : il traverse l'écran de temps en temps, sans jamais capter de clic. */
@@ -12541,6 +12540,7 @@
       <div class="pied__groupe"><span class="pied__etiquette">Disponibilité</span><span class="pied__valeur">Disponible<br>dès&nbsp;maintenant</span></div>
     </div>
   </section>
+  <div class="grimaces grimaces--bio" aria-hidden="true"></div>
   <section class="bio2" id="bio2" aria-label="Bio">
     <!-- La bio (grand écran), sur la grille de 12 colonnes : bulle, À propos et parcours,
          ma façon de concevoir, hors écran, puis un appel au contact. -->
@@ -12703,7 +12703,6 @@
   <a class="lien-manu" href="./" aria-label="Manu, accueil">Manu</a>
   <!-- Accueil (grand écran) : bonjour en haut à gauche, boutons ronds au centre, chiffres en bas à droite. -->
   <div class="accueil-v2" aria-label="Accueil">
-    <div class="grimaces grimaces--accueil" aria-hidden="true"></div>
     <div class="accueil-v2__bonjour">
       <img class="accueil-v2__photo" src="portrait-capuche-600.jpg" alt="" width="64" height="64" draggable="false">
       <p><span>Bonjour, je m’appelle Manu.</span><span class="accueil-v2__gris">Je conçois des interfaces.</span></p>
@@ -22953,13 +22952,12 @@ moteurParcours(document.getElementById('doc-gvq'), {
 </g>
 </g></svg></div>
 <script>
-/* Traînée de la souris sur l'accueil : une photo tous les 48 px (elle passe
+/* Traînée de la souris sur la bio : une photo tous les 48 px (elle passe
    puis s'efface), un emoji tous les 650 px environ (il reste, huit au plus). */
-(function traineeAccueil() {
-  const calque = document.querySelector('.grimaces--accueil');
+(function traineeBio() {
+  const calque = document.querySelector('.grimaces--bio');
   const stage = document.getElementById('stage');
-  const intro = document.querySelector('.accueil-v2__intro');
-  if (!calque || !stage || !intro) return;
+  if (!calque || !stage) return;
   const GRIMACES = ['w-16-enfant', 'w-12-bras', 'w-13-dessin', 'w-08-sourire', 'w-15-rousse', 'w-09-petit-chien', 'w-17-moustache', 'w-18-arbre-rouge'];
   const EMOJIS = ['☁️', '⚡️', '🌧️', '🍼', '🎨', '👶', '🏳️‍🌈', '🧠', '✈️'];
   const EN_JPEG = new Set(['w-16-enfant', 'w-17-moustache', 'w-18-arbre-rouge']);
@@ -22969,14 +22967,8 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const grand = matchMedia('(min-width: 1024px)');
   let precharge = false, dernier = null, precedent = null, trajet = 0, np = 0, ne = 0, actif = false;
 
-  // L'accueil est à l'écran : rien d'ouvert par-dessus (menu, bio, étude, pied de page).
-  const surAccueil = () => {
-    if (!grand.matches || stage.matches('.menu-v2-ouvert, .bio-ouverte, .pied-visible, .a-un-doc, .carrousel-intro')) return false;
-    const cs = getComputedStyle(intro);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .5) return false;
-    const r = intro.getBoundingClientRect();
-    return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
-  };
+  // La bio est ouverte, sans le menu par-dessus.
+  const surAccueil = () => grand.matches && stage.classList.contains('bio-ouverte') && !stage.classList.contains('menu-v2-ouvert');
   const vider = () => { calque.replaceChildren(); dernier = precedent = null; trajet = 0; };
 
   function poser(x, y, emoji) {
