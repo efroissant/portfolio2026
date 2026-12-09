@@ -23142,17 +23142,27 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (el._occupe || el._affiche === el._voulu) return;
     if (calme()) { poser(el, i, el._voulu); return; }
     el._occupe = true;
+    // Comme une palette de panneau d'aéroport : la ligne bascule, la nouvelle arrive d'abord à l'envers
+    // (de la dernière lettre à la première), rebascule, puis se pose à l'endroit.
     // Minuteries plutôt que onfinish : une animation interrompue (onglet caché, page Bio) ne bloque jamais la ligne.
-    el.animate([{ transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(500px) rotateX(88deg)', opacity: 0.15 }],
-      { duration: 130, easing: 'cubic-bezier(.55, 0, 1, .45)', fill: 'forwards' });
+    const l = el._voulu, texte = (l === 'fr' ? FR : T[l])[i];
+    const sortir = (d) => { el.getAnimations().forEach((a) => a.cancel()); el.animate([{ transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(500px) rotateX(88deg)', opacity: 0.15 }], { duration: d, easing: 'cubic-bezier(.55, 0, 1, .45)', fill: 'forwards' }); };
+    const entrer = (d) => { el.getAnimations().forEach((a) => a.cancel()); el.animate([{ transform: 'perspective(500px) rotateX(-88deg)', opacity: 0.15 }, { transform: 'perspective(500px) rotateX(6deg)', opacity: 1, offset: 0.75 }, { transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }], { duration: d, easing: 'cubic-bezier(.22, 1, .36, 1)' }); };
+    sortir(120);
     setTimeout(() => {
-      poser(el, i, el._voulu);
-      el.getAnimations().forEach((a) => a.cancel());
-      el.animate([{ transform: 'perspective(500px) rotateX(-88deg)', opacity: 0.15 }, { transform: 'perspective(500px) rotateX(6deg)', opacity: 1, offset: 0.75 }, { transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }],
-        { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-      setTimeout(() => { el._occupe = false; basculer(el, i); }, 220);   // rattrape la dernière ville
-    }, 130);
+      poser(el, i, l); el.textContent = envers(texte); entrer(130);
+      setTimeout(() => {
+        sortir(90);
+        setTimeout(() => {
+          el.textContent = texte; entrer(200);
+          setTimeout(() => { el._occupe = false; basculer(el, i); }, 200);   // rattrape la dernière ville
+        }, 90);
+      }, 150);
+    }, 120);
   }
+  // À l'envers, lettre par lettre (graphèmes : les accents et les signes thaïs ou hindis restent attachés).
+  const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  const envers = (t) => (seg ? [...seg.segment(t)].map((x) => x.segment) : Array.from(t)).reverse().join('');
   cibles.forEach((el) => { el._affiche = 'fr'; });
 })();
 </script>
