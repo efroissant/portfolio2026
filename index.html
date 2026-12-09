@@ -11947,9 +11947,12 @@
   div.pp__carte { cursor: default; }
   a.pp__carte:focus-visible { outline: 2px solid #1C1917; outline-offset: 8px; border-radius: 16px; }
   /* À l'ouverture, chaque élément arrive comme sur l'accueil. */
-  .page-projets:not([hidden]) :is(.pp__compteur, .pp__titre, .pp__grille > li) { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .page-projets:not([hidden]) :is(.pp__compteur, .pp__titre) { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) backwards; }
   .page-projets:not([hidden]) .pp__compteur { animation-delay: .1s; } .page-projets:not([hidden]) .pp__titre { animation-delay: .2s; }
-  .page-projets:not([hidden]) .pp__grille > li { animation-delay: calc(.3s + var(--k) * 80ms); }
+  /* Les cards montent depuis le bas, une par une, quand elles entrent dans l'écran (script « cartesMontent »). */
+  .pp__grille > li.pp-attend { opacity: 0; transform: translateY(120px); }
+  .pp__grille > li.pp-monte { opacity: 1; transform: none; transition: transform 1s cubic-bezier(.22, 1, .36, 1), opacity .6s ease; transition-delay: var(--delai, 0ms); }
+  @media (prefers-reduced-motion: reduce) { .pp__grille > li.pp-attend { opacity: 1; transform: none; } }
   @media (max-width: 1023px) { .pp__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 24px; } }
   @media (max-width: 767px) {
     .pp__grille { grid-template-columns: 1fr; gap: 56px; } .pp__tete { margin-bottom: 48px; gap: 24px; }
@@ -23139,6 +23142,31 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
   const envers = (t) => (seg ? [...seg.segment(t)].map((x) => x.segment) : Array.from(t)).reverse().join('');
   cibles.forEach((el) => { el._affiche = 'fr'; });
+})();
+</script>
+<script>
+/* Page projets : à l'ouverture, les cards montent depuis le bas, en cascade ; celles plus bas montent quand on y arrive. */
+(function cartesMontent() {
+  const page = document.getElementById('page-projets');
+  const cartes = page ? [...page.querySelectorAll('.pp__grille > li')] : [];
+  if (!cartes.length || !('IntersectionObserver' in window)) return;
+  let lot = 0, minuteur = 0;
+  const io = new IntersectionObserver((entrees) => {
+    entrees.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.style.setProperty('--delai', (page.dataset.ouverture ? 300 : 0) + lot++ * 90 + 'ms');   // cascade dans le même lot
+      requestAnimationFrame(() => e.target.classList.add('pp-monte'));
+    });
+    clearTimeout(minuteur); minuteur = setTimeout(() => { lot = 0; delete page.dataset.ouverture; }, 120);
+  }, { root: page, threshold: 0.08 });
+  function preparer() {
+    if (page.hidden) return;
+    cartes.forEach((li) => { li.classList.remove('pp-monte'); li.classList.add('pp-attend'); io.observe(li); });
+    page.dataset.ouverture = '1'; lot = 0;
+  }
+  new MutationObserver(preparer).observe(page, { attributes: true, attributeFilter: ['hidden'] });
+  preparer();
 })();
 </script>
 </body>
