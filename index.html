@@ -12145,8 +12145,6 @@
   .grimaces--bio { display: none; }
   @media (min-width: 1024px) {
     html body .stage.bio-ouverte .grimaces--bio { display: block; position: absolute; inset: 0; z-index: 36; overflow: hidden; pointer-events: none; }
-    html body .stage .grimaces--bio .grimace.grimace { border: 0; box-shadow: none; border-radius: 50%; }
-    html body .stage .grimaces--bio .grimace img { opacity: .85; filter: saturate(.7); }   /* pâles : le tracé reste en retrait */
     html body .stage .grimaces--bio .grimace--emoji.grimace--emoji { background: transparent; }
   }
 
@@ -12190,6 +12188,23 @@
     html body .stage .accueil-v2 .accueil-v2__horloge .horloge__cadran.horloge__cadran { width: calc((100vw - 392px) / 12); height: calc((100vw - 392px) / 12); }
     /* Les textes commencent (ou finissent) une gouttière plus loin : au bord de la colonne voisine. */
     html body .stage .accueil-v2 .accueil-v2__bonjour.accueil-v2__bonjour, html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { gap: 24px !important; column-gap: 24px !important; }
+  }
+
+  /* Tracé de la bio : une pellicule argentique qui se déroule dans le sens de la souris. Chaque image est
+     un photogramme (bandes noires, perforations, numéro orange) ; la photo a le rendu d'un tirage des
+     années 90 : tons chauds, grain, vignettage, parfois une fuite de lumière. */
+  @media (min-width: 1024px) {
+    html body .stage .grimaces--bio .grimace.film { border: 0; border-radius: 2px; box-shadow: 0 3px 10px rgba(0, 0, 0, .18); background: #1A1613; overflow: hidden; display: flex; flex-direction: column; }
+    .film__bande { position: relative; flex: none; height: 17%; background-image: linear-gradient(#EFE9E0, #EFE9E0); background-size: 42% 0; }
+    .film__bande::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 34%; transform: translateY(-50%);
+      background: repeating-linear-gradient(90deg, transparent 0 4px, #F4F1EC 4px 9px, transparent 9px 13px); border-radius: 1px; }
+    .film__num { position: absolute; left: 8%; bottom: 0; transform: translateY(-1px); font: 600 7px/1 ui-monospace, Menlo, monospace; letter-spacing: .06em; color: #F0A23B; opacity: .9; z-index: 1; background: #1A1613; padding: 0 2px; }
+    .film__photo { position: relative; flex: 1; margin: 0 5%; overflow: hidden; border-radius: 1px; }
+    html body .stage .grimaces--bio .film__photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); filter: sepia(.22) saturate(1.2) contrast(1.06) brightness(1.04) hue-rotate(-6deg); }
+    .film__photo::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 18px rgba(40, 20, 0, .45); background: linear-gradient(180deg, rgba(255, 190, 120, .10), rgba(80, 40, 120, .08)); mix-blend-mode: multiply; }
+    .film__photo::after { content: ''; position: absolute; inset: -20%; z-index: 2; pointer-events: none; opacity: .32; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .film__fuite { position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(60% 80% at 100% 10%, rgba(255, 110, 40, .55), rgba(255, 60, 30, .15) 45%, transparent 70%); }
   }
 </style>
 </head>
@@ -22980,7 +22995,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <script>
-/* Traînée de la souris sur la bio : une photo tous les 48 px, qui passe puis s'efface. */
+/* Traînée de la souris sur la bio : une pellicule argentique qui se déroule, photogramme après photogramme, puis s'efface. */
 (function traineeBio() {
   const calque = document.querySelector('.grimaces--bio');
   const stage = document.getElementById('stage');
@@ -23000,17 +23015,27 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const surAccueil = () => grand.matches && stage.classList.contains('bio-ouverte') && !stage.classList.contains('menu-v2-ouvert');
   const vider = () => { calque.replaceChildren(); dernier = precedent = null; trajet = 0; prochainFondu = 0; };
 
-  function poser(x, y, emoji, taille) {
+  function poser(x, y, emoji, taille, angle) {
     const t = document.createElement('div');
     t.className = 'grimace';
     if (taille) { const d = Math.round(taille); t.style.width = t.style.height = d + 'px'; t.style.margin = (-d / 2) + 'px 0 0 ' + (-d / 2) + 'px'; }
     if (emoji) { t.classList.add('grimace--emoji'); t.textContent = EMOJIS[ne++ % EMOJIS.length]; }
     else {
-      const nom = GRIMACES[np++ % GRIMACES.length], img = document.createElement('img');
+      // Photogramme : bande perforée, photo argentique, bande perforée avec le numéro de vue.
+      const n = np++, nom = GRIMACES[n % GRIMACES.length], img = document.createElement('img');
       img.src = fichier(nom, 128); img.srcset = fichier(nom, 256) + ' 2x'; img.alt = ''; img.draggable = false;
-      t.appendChild(img);
+      t.classList.add('film');
+      if (taille) { const w = Math.round(taille * 1.12), h = Math.round(taille * 1.02); t.style.width = w + 'px'; t.style.height = h + 'px'; t.style.margin = (-h / 2) + 'px 0 0 ' + (-w / 2) + 'px'; }
+      const photo = document.createElement('div'); photo.className = 'film__photo'; photo.appendChild(img);
+      if (n % 3 === 1) { const f = document.createElement('i'); f.className = 'film__fuite'; photo.appendChild(f); }   // une fuite de lumière de temps en temps
+      const haut = document.createElement('div'), bas = document.createElement('div'), num = document.createElement('span');
+      haut.className = bas.className = 'film__bande'; num.className = 'film__num'; num.textContent = (n % 36) + 1 + (n % 2 ? 'A' : '') + ' ▸';
+      bas.appendChild(num); t.append(haut, photo, bas);
     }
-    const rot = (Math.random() * (emoji ? 24 : 12) - (emoji ? 12 : 6)).toFixed(1);
+    // Les photogrammes suivent la direction de la souris, comme une pellicule qu'on déroule (jamais à l'envers).
+    let rot;
+    if (!emoji && angle != null) { let a = angle * 180 / Math.PI; if (a > 90) a -= 180; if (a < -90) a += 180; rot = a.toFixed(1); }
+    else rot = (Math.random() * (emoji ? 24 : 12) - (emoji ? 12 : 6)).toFixed(1);
     const base = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
     calque.appendChild(t);
     if (emoji) {
@@ -23051,7 +23076,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const v = Math.min(1, vitesse / 2.5);                 // vitesse : 0 lent, 1 très rapide
     const ecart = (40 + 110 * p) * (1 - 0.4 * v);       // espacées pour qu'elles ne prennent pas toute la place         // serrées au début, puis s'écartent ; plus serrées si rapide
     const taille = (44 + 76 * p) * (1 + 0.4 * v);         // petites au début, puis grossissent ; plus grandes si rapide
-    if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= ecart) { dernier = { x, y }; poser(x, y, false, taille); }   // photos seulement
+    if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= ecart) { const ang = dernier ? Math.atan2(y - dernier.y, x - dernier.x) : null; dernier = { x, y }; poser(x, y, false, taille, ang); }   // photos seulement
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { precedent = null; });
 })();
