@@ -11768,6 +11768,7 @@
     .ap__toile.est-saisi { cursor: grabbing; }
     .ap__nav { position: absolute; left: 50%; display: flex; gap: 8px; transform: translateX(-50%); pointer-events: auto; }
     .ap__bouton { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #F2F1EF; color: #1C1917; box-shadow: none; cursor: pointer; transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }   /* comme les boutons ronds du haut */
+    .ap__bouton--large { width: 72px; }   /* l'œil : même pilule que le burger de la barre principale */
     .ap__bouton:hover { background: #E8E6E3; transform: translateY(-1px); }
     .ap__bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
     .ap__legende { position: absolute; left: 50%; display: grid; gap: 4px; justify-items: center; text-align: center; transform: translateX(-50%); transition: opacity .3s; pointer-events: none; }
@@ -22750,7 +22751,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const ic = (d) => '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">' + d + '</svg>';
     const tr = 'fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"';
     navP.innerHTML = '<button type="button" class="ap__bouton" data-ap="-1" aria-label="Projet précédent">' + ic('<path d="M13 8H3m4-4L3 8l4 4" ' + tr + '/>') + '</button>' +
-      '<button type="button" class="ap__bouton" data-ap="0" aria-label="Ouvrir le projet">' + ic('<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" ' + tr + '/><circle cx="8" cy="8" r="2" fill="currentColor"/>') + '</button>' +
+      '<button type="button" class="ap__bouton ap__bouton--large" data-ap="0" aria-label="Ouvrir le projet">' + ic('<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" ' + tr + '/><circle cx="8" cy="8" r="2" fill="currentColor"/>') + '</button>' +
       '<button type="button" class="ap__bouton" data-ap="1" aria-label="Projet suivant">' + ic('<path d="M3 8h10M9 4l4 4-4 4" ' + tr + '/>') + '</button>';
     legP = document.createElement('div'); legP.className = 'ap__legende'; legP.innerHTML = '<b></b><span></span>';
     zoneP.append(toile, navP, legP);
