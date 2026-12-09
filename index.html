@@ -12181,6 +12181,18 @@
     html body .stage .accueil-v2 :is(.accueil-v2__bonjour p > span, .accueil-v2__intro p, .accueil-v2__chiffres dt) { transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
     html body .stage .accueil-v2 :is(.accueil-v2__bonjour span, .accueil-v2__intro p, .accueil-v2__chiffres dt)[dir="rtl"] { text-align: left; unicode-bidi: plaintext; }
   }
+
+  /* Bonjour : au survol, une loupe en verre liquide suit la souris sur le texte, le grossit et irise ses bords. */
+  .bonjour-loupe { display: none; }
+  @media (min-width: 1024px) and (hover: hover) {
+    html body .stage .accueil-v2 .accueil-v2__bonjour p { position: relative; }
+    html body .stage .accueil-v2 .bonjour-loupe { display: block; position: absolute; left: 0; top: 0; width: 88px; height: 48px; margin: -24px 0 0 -44px; border-radius: 24px; overflow: hidden; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .25s ease;
+      background: rgba(248, 247, 245, .94);
+      box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .9), inset 3px 0 4px rgba(90, 160, 255, .28), inset -3px 0 4px rgba(255, 185, 60, .3), inset 0 3px 5px rgba(255, 255, 255, .95), inset 0 -3px 6px rgba(0, 0, 0, .05), 0 6px 18px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .06); }
+    html body .stage .accueil-v2 .bonjour-loupe.est-visible { opacity: 1; }
+    .bonjour-loupe__texte { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; white-space: nowrap; transform-origin: 0 0; }
+    .bonjour-loupe__texte span { animation: none !important; transform: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -23104,6 +23116,45 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
   const envers = (t) => (seg ? [...seg.segment(t)].map((x) => x.segment) : Array.from(t)).reverse().join('');
   cibles.forEach((el) => { el._affiche = 'fr'; });
+})();
+</script>
+<script>
+/* Bonjour : loupe en verre liquide. Elle suit la souris avec un petit ressort, s'étire dans le sens du
+   mouvement, grossit le texte qu'elle survole et sépare ses couleurs (bleu d'un côté, jaune de l'autre). */
+(function bonjourLoupe() {
+  const p = document.querySelector('.accueil-v2__bonjour p');
+  if (!p || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const loupe = document.createElement('div'); loupe.className = 'bonjour-loupe'; loupe.setAttribute('aria-hidden', 'true');
+  const texte = document.createElement('div'); texte.className = 'bonjour-loupe__texte';
+  loupe.appendChild(texte); p.appendChild(loupe);
+  const G = 1.4, LW = 44, LH = 24;
+  let cx = 0, cy = 0, x = 0, y = 0, vx = 0, vy = 0, dedans = false, raf = 0, copie = '';
+  function recopier() {
+    const h = [...p.children].filter((e) => e !== loupe).map((e) => e.outerHTML).join('');
+    if (h !== copie) { copie = h; texte.innerHTML = h; texte.style.width = p.offsetWidth + 'px'; }
+  }
+  function boucle() {
+    recopier();
+    const ax = (cx - x) * 0.22, ay = (cy - y) * 0.22;
+    vx = vx * 0.55 + ax; vy = vy * 0.55 + ay; x += vx; y += vy;
+    const v = Math.min(1, Math.hypot(vx, vy) / 14);
+    const etire = 1 + Math.min(0.35, Math.abs(vx) * 0.03), ecrase = 1 / Math.sqrt(etire);
+    loupe.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${etire.toFixed(3)}, ${ecrase.toFixed(3)})`;
+    // Le texte grossi : le point sous la souris reste au centre de la loupe ; on compense l'étirement.
+    texte.style.transform = `translate(${LW}px, ${LH}px) scale(${(1 / etire).toFixed(3)}, ${(1 / ecrase).toFixed(3)}) translate(${-LW}px, ${-LH}px) translate(${(LW - x * G).toFixed(1)}px, ${(LH - y * G).toFixed(1)}px) scale(${G})`;
+    const d = (0.8 + v * 2.2).toFixed(2);
+    texte.style.textShadow = `-${d}px 0 rgba(40, 130, 255, .55), ${d}px 0 rgba(255, 170, 0, .55)`;
+    if (dedans || Math.abs(vx) + Math.abs(vy) > 0.05) raf = requestAnimationFrame(boucle); else raf = 0;
+  }
+  function viser(e, saut) {
+    const r = p.getBoundingClientRect();
+    cx = Math.max(0, Math.min(r.width, e.clientX - r.left)); cy = Math.max(12, Math.min(r.height - 12, e.clientY - r.top));
+    if (saut) { x = cx; y = cy; vx = vy = 0; }
+    if (!raf) raf = requestAnimationFrame(boucle);
+  }
+  p.addEventListener('pointerenter', (e) => { dedans = true; viser(e, true); loupe.classList.add('est-visible'); });
+  p.addEventListener('pointermove', (e) => viser(e, false));
+  p.addEventListener('pointerleave', () => { dedans = false; loupe.classList.remove('est-visible'); });
 })();
 </script>
 </body>
