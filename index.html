@@ -11742,7 +11742,7 @@
     .accueil-v2__intro > :nth-child(1) { animation-delay: .5s; } .accueil-v2__intro > :nth-child(2) { animation-delay: .6s; } .accueil-v2__intro > :nth-child(3) { animation-delay: .7s; }
     .accueil-v2__chiffres > div:nth-child(1) { animation-delay: .55s; } .accueil-v2__chiffres > div:nth-child(2) { animation-delay: .63s; }
     .accueil-v2__chiffres > div:nth-child(3) { animation-delay: .71s; } .accueil-v2__chiffres > div:nth-child(4) { animation-delay: .79s; }
-    .accueil-v2__boutons { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; gap: 16px; }
+    .accueil-v2__boutons { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); display: flex; gap: 0; }
     .accueil-v2__boutons { transition: transform .6s cubic-bezier(.76, 0, .24, 1); }
     .stage.menu-v2-ouvert .accueil-v2__boutons { transform: translate(-50%, 32px); }
     .accueil-v2__rond { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .08); cursor: pointer; transition: transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s; }
@@ -11766,7 +11766,7 @@
     .accueil-v2__projets { position: absolute; inset: 0; z-index: -1; overflow: hidden; transform: translateY(100vh); pointer-events: none !important; }
     .ap__toile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; cursor: grab; touch-action: pan-y; }
     .ap__toile.est-saisi { cursor: grabbing; }
-    .ap__nav { position: absolute; left: 50%; display: flex; gap: 16px; transform: translateX(-50%); pointer-events: auto; }
+    .ap__nav { position: absolute; left: 50%; display: flex; gap: 0; transform: translateX(-50%); pointer-events: auto; }
     .ap__bouton { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #F2F1EF; color: #1C1917; box-shadow: none; cursor: pointer; transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }   /* comme les boutons ronds du haut */
     .ap__bouton--large { width: 72px; }   /* l'œil : même pilule que le burger de la barre principale */
     .ap__bouton:hover { background: #E8E6E3; transform: translateY(-1px); }
