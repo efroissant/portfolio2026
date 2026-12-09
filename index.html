@@ -12176,20 +12176,15 @@
     html body .stage.menu-v2-ouvert .accueil-v2 .accueil-v2__rond[data-v2="menu"].accueil-v2__rond.accueil-v2__rond { background: #1C1917; color: #FFFFFF; }
   }
 
-  /* ---------- blurb : trois carrés flous emboîtés au centre de l'accueil (Figma « Blurry Squares », 288 px), passés dans le verre liquide du carrousel ---------- */
+  /* ---------- blurb : neuf cubes de couleur, un arc-en-ciel qui passe en diagonale (du coin haut gauche au coin bas droit) ---------- */
+  @property --teinte { syntax: '<number>'; inherits: true; initial-value: 0; }
   .accueil-v2__blurb { display: none; }
   @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .accueil-v2__blurb { display: block; position: absolute; left: 50%; top: 50%; width: 288px; height: 288px; margin: -144px 0 0 -144px; z-index: 1; pointer-events: none; mix-blend-mode: multiply; animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .4s backwards; }
-    .blurb__filtres { position: absolute; width: 0; height: 0; }
-    .blurb__verre { position: absolute; inset: -64px; clip-path: inset(40px); filter: url(#blurb-verre); animation: blurb-teinte 14s ease-in-out infinite; }
-    @keyframes blurb-teinte { 0%, 100% { rotate: 0deg; } 50% { rotate: 6deg; } }
-    .blurb__carre--int { animation: blurb-couleur 9s ease-in-out infinite; }
-    @keyframes blurb-couleur { 0%, 100% { filter: hue-rotate(0deg); } 33% { filter: hue-rotate(-28deg) saturate(1.2); } 66% { filter: hue-rotate(34deg); } }
-    @media (prefers-reduced-motion: reduce) { .blurb__verre, .blurb__carre--int { animation: none; } }
-    .blurb__carre { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: hidden; }
-    .blurb__carre--ext { width: 288px; height: 288px; background: radial-gradient(circle farthest-corner, rgba(121, 151, 210, .75) 0%, rgba(121, 151, 210, 0) 84.56%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
-    .blurb__carre--mil { width: 205.71px; height: 205.71px; background: radial-gradient(circle farthest-corner, rgba(37, 106, 244, .75) 0%, rgba(37, 106, 244, .0375) 80.29%, rgba(37, 106, 244, 0) 100%); backdrop-filter: blur(12.9px); -webkit-backdrop-filter: blur(12.9px); }
-    .blurb__carre--int { width: 137.14px; height: 137.14px; overflow: visible; background: radial-gradient(circle farthest-corner, rgb(9, 62, 170) 0%, rgba(9, 62, 170, 0) 100%); }
+    html body .stage .accueil-v2 .accueil-v2__blurb { display: block; position: absolute; left: 50%; top: 50%; width: 288px; height: 288px; margin: -144px 0 0 -144px; z-index: 1; pointer-events: none; animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .4s backwards; }
+    .blurb { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; animation: blurb-arc 4.5s linear infinite; }
+    .blurb i { display: block; background: hsl(calc(var(--teinte) - var(--d) * 34) 78% 62%); }
+    @keyframes blurb-arc { from { --teinte: 0; } to { --teinte: 360; } }   /* la couleur part du coin haut gauche et descend vers le bas droit */
+    @media (prefers-reduced-motion: reduce) { .blurb { animation: none; --teinte: 220; } }
   }
 
   /* Accueil polyglotte : l'arabe se lit de droite à gauche mais reste calé à gauche, comme le reste. */
@@ -12737,27 +12732,7 @@
     </div>
     <!-- L'heure à Montréal : en haut à droite de l'accueil, au niveau du bonjour ; elle s'affole au survol. -->
   <div class="accueil-v2__blurb" aria-hidden="true">
-    <svg class="blurb__filtres" width="0" height="0" aria-hidden="true" focusable="false">
-      <!-- Comme le carrousel : verre liquide (ondulation) puis séparation des canaux rouge / bleu (arc-en-ciel). -->
-      <filter id="blurb-verre" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-        <feFlood flood-color="#FFFFFF" result="blanc"/>
-        <feComposite in="SourceGraphic" in2="blanc" operator="over" result="plein"/>
-        <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="4" result="bruit">
-          <animate attributeName="baseFrequency" dur="11s" values="0.011;0.017;0.009;0.011" repeatCount="indefinite"/>
-        </feTurbulence>
-        <feDisplacementMap class="blurb__onde" in="plein" in2="bruit" scale="26" xChannelSelector="R" yChannelSelector="G" result="onde"/>
-        <feColorMatrix in="onde" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
-        <feOffset class="blurb__decal-r" in="r0" dx="-5" dy="1" result="r"/>
-        <feColorMatrix in="onde" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
-        <feColorMatrix in="onde" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
-        <feOffset class="blurb__decal-b" in="b0" dx="5" dy="-1" result="b"/>
-        <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
-        <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>
-      </filter>
-    </svg>
-    <div class="blurb__verre">
-    <div class="blurb__carre blurb__carre--ext"><div class="blurb__carre blurb__carre--mil"><div class="blurb__carre blurb__carre--int"></div></div></div>
-    </div>
+    <div class="blurb"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i></div>
   </div>
     <div class="horloge accueil-v2__horloge" role="img" aria-label="Heure à Montréal">
       <svg class="horloge__cadran" viewBox="0 0 100 100" aria-hidden="true">
@@ -23083,27 +23058,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (!dernier || Math.hypot(x - dernier.x, y - dernier.y) >= ecart) { dernier = { x, y }; poser(x, y, false, taille); }   // photos seulement
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { precedent = null; });
-})();
-</script>
-<script>
-/* Blurb : comme le carrousel, plus la souris va vite, plus le verre ondule et plus les couleurs se séparent. */
-(function blurbVerre() {
-  const onde = document.querySelector('.blurb__onde'), r = document.querySelector('.blurb__decal-r'), b = document.querySelector('.blurb__decal-b');
-  if (!onde || !r || !b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let cible = 0, k = 0, raf = 0, px = null, pt = 0;
-  function boucle() {
-    k += (cible - k) * 0.08; cible *= 0.92;
-    onde.setAttribute('scale', (26 + 54 * k).toFixed(1));
-    const d = 5 + 14 * k;
-    r.setAttribute('dx', (-d).toFixed(1)); b.setAttribute('dx', d.toFixed(1));
-    raf = (k > 0.002 || cible > 0.002) ? requestAnimationFrame(boucle) : 0;
-  }
-  addEventListener('pointermove', (e) => {
-    const t = performance.now();
-    if (px && t - pt < 100) { const v = Math.hypot(e.clientX - px.x, e.clientY - px.y) / Math.max(8, t - pt); cible = Math.min(1, Math.max(cible, v / 3)); }
-    px = { x: e.clientX, y: e.clientY }; pt = t;
-    if (!raf) raf = requestAnimationFrame(boucle);
-  }, { passive: true });
 })();
 </script>
 <script>
