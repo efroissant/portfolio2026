@@ -12209,6 +12209,9 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
     .film__fuite { position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(60% 80% at 100% 10%, rgba(255, 110, 40, .55), rgba(255, 60, 30, .15) 45%, transparent 70%); }
   }
+
+  /* Accueil polyglotte : chaque ligne visible pivote seule. */
+  .ligne-flip { display: block; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
 </style>
 </head>
 <body>
@@ -23132,19 +23135,39 @@ moteurParcours(document.getElementById('doc-gvq'), {
     // (de la dernière lettre à la première), rebascule, puis se pose à l'endroit.
     // Minuteries plutôt que onfinish : une animation interrompue (onglet caché, page Bio) ne bloque jamais la ligne.
     const l = el._voulu, texte = (l === 'fr' ? FR : T[l])[i];
-    const sortir = (d) => { el.getAnimations().forEach((a) => a.cancel()); el.animate([{ transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(500px) rotateX(88deg)', opacity: 0.15 }], { duration: d, easing: 'cubic-bezier(.55, 0, 1, .45)', fill: 'forwards' }); };
-    const entrer = (d) => { el.getAnimations().forEach((a) => a.cancel()); el.animate([{ transform: 'perspective(500px) rotateX(-88deg)', opacity: 0.15 }, { transform: 'perspective(500px) rotateX(6deg)', opacity: 1, offset: 0.75 }, { transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }], { duration: d, easing: 'cubic-bezier(.22, 1, .36, 1)' }); };
-    sortir(120);
+    // Chaque ligne visible bascule pour son compte, en léger décalé : la coupure des lignes dépend de la
+    // largeur de l'écran, alors on la mesure au moment même, pour chaque texte (français, à l'envers, traduit).
+    const DECALE = 35;
+    const cibles = () => el._lignes && el._lignes.length ? el._lignes : [el];
+    const tout = () => { el.getAnimations().forEach((a) => a.cancel()); (el._lignes || []).forEach((x) => x.getAnimations().forEach((a) => a.cancel())); };
+    const sortir = (d) => { const c = cibles(); c.forEach((x, k) => x.animate([{ transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(500px) rotateX(88deg)', opacity: 0.15 }], { duration: d, delay: k * DECALE, easing: 'cubic-bezier(.55, 0, 1, .45)', fill: 'both' })); return d + (c.length - 1) * DECALE; };
+    const entrer = (d) => { const c = cibles(); c.forEach((x, k) => x.animate([{ transform: 'perspective(500px) rotateX(-88deg)', opacity: 0.15 }, { transform: 'perspective(500px) rotateX(6deg)', opacity: 1, offset: 0.75 }, { transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }], { duration: d, delay: k * DECALE, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' })); return d + (c.length - 1) * DECALE; };
+    tout(); el._lignes = enLignes(el, el.textContent);
     setTimeout(() => {
-      poser(el, i, l); el.textContent = envers(texte); entrer(130);
+      poser(el, i, l); el._lignes = enLignes(el, envers(texte));
       setTimeout(() => {
-        sortir(90);
         setTimeout(() => {
-          el.textContent = texte; entrer(200);
-          setTimeout(() => { el._occupe = false; basculer(el, i); }, 200);   // rattrape la dernière ville
-        }, 90);
-      }, 150);
-    }, 120);
+          el._lignes = enLignes(el, texte);
+          setTimeout(() => { el.textContent = texte; el._lignes = null; el._occupe = false; basculer(el, i); }, entrer(200));   // texte remis à plat, puis rattrape la dernière ville
+        }, sortir(90));
+      }, entrer(130) + 20);
+    }, sortir(120));
+  }
+  // Découpe le texte en lignes telles que l'écran les affiche : chaque mot (ou caractère, en japonais, chinois,
+  // thaï…) est mesuré, puis les mots d'une même ligne sont regroupés dans un bloc qui pivote seul.
+  const mots = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'word' }) : null;
+  function enLignes(el, t) {
+    el.textContent = '';
+    const morceaux = (mots ? [...mots.segment(t)].map((x) => x.segment) : t.split(/(\s+)/)).filter((x) => x !== '');
+    const spans = morceaux.map((m) => { const s = document.createElement('span'); s.textContent = m; el.appendChild(s); return s; });
+    const groupes = []; let haut = null;
+    spans.forEach((s) => {
+      const y = s.getBoundingClientRect().top;
+      if (haut === null || (y - haut > 4 && s.textContent.trim())) { groupes.push([]); haut = y; }
+      groupes[groupes.length - 1].push(s.textContent);
+    });
+    el.textContent = '';
+    return groupes.map((g) => { const b = document.createElement('span'); b.className = 'ligne-flip'; b.textContent = g.join(''); el.appendChild(b); return b; });
   }
   // À l'envers, lettre par lettre (graphèmes : les accents et les signes thaïs ou hindis restent attachés).
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
