@@ -12213,18 +12213,6 @@
   /* Accueil polyglotte : chaque ligne visible pivote seule. */
   .ligne-flip { display: block; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
 
-  /* Boutons des deux barres : fond blanc et contour noir de 2 px, comme les cartes claires ; gris clair au survol.
-     Collés, ils partagent leur trait (−2 px) pour qu'il reste à 2 px entre deux boutons. */
-  @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond, html body .ap__bouton.ap__bouton { box-sizing: border-box; background: #FFFFFF; border: 2px solid #1C1917; box-shadow: none; }
-    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond:hover, html body .ap__bouton.ap__bouton:hover { background: #F2F1EF; }
-    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond + .accueil-v2__rond, html body .ap__bouton.ap__bouton + .ap__bouton { margin-left: -2px; }
-    html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton.grille-bouton { box-sizing: border-box; background: #FFFFFF; border: 2px solid #1C1917; margin-left: -2px; }
-    html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton.grille-bouton:hover { background: #F2F1EF; position: relative; z-index: 1; }
-    html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"] { background: #1C1917; color: #FFFFFF; }
-    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond:hover, html body .ap__bouton.ap__bouton:hover, html body .stage .accueil-v2 .accueil-v2__rond:focus-visible { position: relative; z-index: 1; }
-    html body .stage.menu-v2-ouvert .accueil-v2 .accueil-v2__rond[data-v2="menu"].accueil-v2__rond.accueil-v2__rond { background: #1C1917; color: #FFFFFF; }
-  }
 
   /* La barre du haut se cache en remontant quand on descend, et redescend dès qu'on remonte (script « barreAuDefilement »). */
   @media (min-width: 1024px) {
