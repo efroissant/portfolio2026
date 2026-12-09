@@ -23232,7 +23232,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <script>
-/* Arrivée : « Bonjour, je suis Emma » se tape lettre par lettre, « Emma » s'efface pour
+/* Arrivée : « Bonjour, je suis Emmanuel » se tape lettre par lettre, « Emmanuel » s'efface pour
    « Manu! », puis « et je conçois des interfaces. », puis le bouton Envoyer s'enfonce et le reste de l'accueil apparaît.
    Un clic, une touche ou la molette font tout apparaître d'un coup. */
 (function bonjourTape() {
@@ -23304,7 +23304,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
       if (fini) return;
       el.insertBefore(document.createTextNode(c), curseur);
       toc(c === ' ');
-      await attendre(c === ',' || c === ' ' ? 110 + Math.random() * 90 : 45 + Math.random() * 65);
+      await attendre(c === ',' || c === ' ' ? 60 + Math.random() * 50 : 26 + Math.random() * 34);
     }
     libre(true);
   }
@@ -23315,7 +23315,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
       const t = el.firstChild; if (t && t.nodeType === 3) t.textContent = lettres(t.textContent).slice(0, -1).join('');
       if (t && t.nodeType === 3 && !t.textContent) t.remove();
       toc(true);
-      await attendre(32);
+      await attendre(22);
     }
     libre(true);
   }
@@ -23334,18 +23334,18 @@ moteurParcours(document.getElementById('doc-gvq'), {
   ['pointerdown', 'keydown', 'wheel'].forEach((t) => addEventListener(t, couper, { capture: true, passive: true }));
   (async () => {
     l1.append(curseur); libre(true);
-    await attendre(900);
-    const debut = 'Bonjour, je suis ', faux = 'Emma';
+    await attendre(600);
+    const debut = 'Bonjour, je suis ', faux = 'Emmanuel';
     await taper(l1, debut + faux); if (fini) return;
-    await attendre(700); if (fini) return;
+    await attendre(450); if (fini) return;
     fusionner(l1);
     await effacer(l1, lettres(faux).length); if (fini) return;
-    await attendre(250); if (fini) return;
+    await attendre(150); if (fini) return;
     await taper(l1, final1.slice(debut.length)); if (fini) return;
     await attendre(120); if (fini) return;
     await taper(l2, final2); if (fini) return;
     bouton.classList.add('est-pret');
-    await attendre(650); if (fini) return;
+    await attendre(450); if (fini) return;
     terminer();
   })();
 })();
