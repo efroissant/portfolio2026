@@ -23338,15 +23338,15 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (!muet()) { if (frappes && frappes.liste.length) frappe(true, true); else toc(true); }   // l'envoi : juste une touche, frappée plus fort
     bouton.classList.add('est-pret', 'est-appuye');
     setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); }, 140);
+    // Tout s'efface, puis l'accueil réapparaît d'un coup, le bonjour à sa place en haut à gauche.
     setTimeout(() => {
-      // L'avatar et le texte glissent du centre jusqu'à leur place en haut à gauche ; le reste de l'accueil arrive autour.
-      const photo = bloc.querySelector('.accueil-v2__photo'), avant = [photo, p].map((el) => el.getBoundingClientRect());
-      bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = '';
-      [photo, p].forEach((el, k) => {
-        const a = avant[k], b = el.getBoundingClientRect(), sc = k === 0 ? a.width / b.width : 1;
-        el.animate([{ transform: 'translate(' + (a.left - b.left) + 'px, ' + (a.top - b.top) + 'px) scale(' + sc + ')', transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: 900, easing: 'cubic-bezier(.76, 0, .24, 1)' });
-      });
-    }, 380);
+      const sortie = bloc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+      sortie.onfinish = () => {
+        bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = '';
+        sortie.cancel();
+        bloc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
+      };
+    }, 300);
     ['pointerdown', 'keydown', 'wheel'].forEach((t) => removeEventListener(t, couper, true));
   }
   function couper(e) { if (e.type === 'keydown' && e.key === 'Tab') return; terminer(); }
