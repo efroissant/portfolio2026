@@ -23063,12 +23063,12 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const EMOJIS = ['☁️', '⚡️', '🌧️', '🍼', '🎨', '👶', '🏳️‍🌈', '🧠', '✈️'];
   const EN_JPEG = new Set(['w-16-enfant', 'w-17-moustache', 'w-18-arbre-rouge']);
   const fichier = (nom, t) => 'grimaces/' + nom + '-' + t + (EN_JPEG.has(nom) ? '.jpg' : '.webp');
-  // Les vidéos du tracé : cinq clips courts, muets, en boucle. On recycle un petit lot de balises vidéo
+  // Les vidéos du tracé : quatre clips courts, muets, en boucle. On recycle un petit lot de balises vidéo
   // (plus que de vignettes à l'écran), pour ne pas en créer une à chaque pas de souris.
-  const CLIPS = ['traces/trace-1.mp4', 'traces/trace-2.mp4', 'traces/trace-3.mp4', 'traces/trace-4.mp4', 'traces/trace-5.mp4'];
+  const CLIPS = ['traces/trace-1.mp4', 'traces/trace-2.mp4', 'traces/trace-4.mp4', 'traces/trace-5.mp4'];
   const lot = []; let nv = 0;
   function video() {
-    if (lot.length < 20) {
+    if (lot.length < 16) {
       const v = document.createElement('video');
       v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
       v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
