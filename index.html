@@ -12194,7 +12194,7 @@
 
   /* Accueil polyglotte : l'arabe se lit de droite à gauche mais reste calé à gauche, comme le reste. */
   @media (min-width: 1024px) {
-    html body .stage .accueil-v2 :is(.accueil-v2__bonjour p > span, .accueil-v2__intro p, .accueil-v2__chiffres dt) { will-change: transform; }
+    html body .stage .accueil-v2 :is(.accueil-v2__bonjour p > span, .accueil-v2__intro p, .accueil-v2__chiffres dt) { transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
     html body .stage .accueil-v2 :is(.accueil-v2__bonjour span, .accueil-v2__intro p, .accueil-v2__chiffres dt)[dir="rtl"] { text-align: left; unicode-bidi: plaintext; }
   }
 </style>
@@ -23142,16 +23142,23 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (el._occupe || el._affiche === el._voulu) return;
     if (calme()) { poser(el, i, el._voulu); return; }
     el._occupe = true;
-    // Sans rotation : le texte change sur place, d'abord à l'envers (de la dernière lettre à la première),
-    // puis à l'endroit ; chaque changement donne un petit claquement vertical, comme une palette qui tombe.
+    // Comme une palette de panneau d'aéroport : la ligne bascule, la nouvelle arrive d'abord à l'envers
+    // (de la dernière lettre à la première), rebascule, puis se pose à l'endroit.
     // Minuteries plutôt que onfinish : une animation interrompue (onglet caché, page Bio) ne bloque jamais la ligne.
     const l = el._voulu, texte = (l === 'fr' ? FR : T[l])[i];
-    const claquer = () => { el.getAnimations().forEach((a) => a.cancel()); el.animate([{ transform: 'translateY(-3px)', opacity: 0.55 }, { transform: 'translateY(1px)', opacity: 1, offset: 0.6 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 140, easing: 'cubic-bezier(.22, 1, .36, 1)' }); };
-    poser(el, i, l); el.textContent = envers(texte); claquer();
+    const sortir = (d) => { el.getAnimations().forEach((a) => a.cancel()); el.animate([{ transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }, { transform: 'perspective(500px) rotateX(88deg)', opacity: 0.15 }], { duration: d, easing: 'cubic-bezier(.55, 0, 1, .45)', fill: 'forwards' }); };
+    const entrer = (d) => { el.getAnimations().forEach((a) => a.cancel()); el.animate([{ transform: 'perspective(500px) rotateX(-88deg)', opacity: 0.15 }, { transform: 'perspective(500px) rotateX(6deg)', opacity: 1, offset: 0.75 }, { transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }], { duration: d, easing: 'cubic-bezier(.22, 1, .36, 1)' }); };
+    sortir(120);
     setTimeout(() => {
-      el.textContent = texte; claquer();
-      setTimeout(() => { el._occupe = false; basculer(el, i); }, 140);   // rattrape la dernière ville
-    }, 150);
+      poser(el, i, l); el.textContent = envers(texte); entrer(130);
+      setTimeout(() => {
+        sortir(90);
+        setTimeout(() => {
+          el.textContent = texte; entrer(200);
+          setTimeout(() => { el._occupe = false; basculer(el, i); }, 200);   // rattrape la dernière ville
+        }, 90);
+      }, 150);
+    }, 120);
   }
   // À l'envers, lettre par lettre (graphèmes : les accents et les signes thaïs ou hindis restent attachés).
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
