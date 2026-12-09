@@ -22669,7 +22669,8 @@ moteurParcours(document.getElementById('doc-gvq'), {
   let pT = 0, pS = 0, pXT = 0, pX = 0, pRaf = 0, pFige = 0, gl = null, toile = null, legP = null, navP = null, actifP = -1;
   const U = {};
   const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro');
-  const tailleP = () => Math.round(Math.min(400, innerHeight * 0.46, innerWidth * 0.24));
+  // La vignette du centre fait 4 colonnes de la grille (colonnes 5 à 8, 368 px à 1280) ; sur un écran très bas, elle se limite à la moitié de la hauteur.
+  const tailleP = () => Math.round(Math.min((innerWidth - 392) / 3 + 72, innerHeight * 0.5));
   // Les voisines restent à l'écran : un petit écart, leur moitié intérieure nette, l'autre se dissout vers le bord.
   const pasP = () => tailleP() * 1.3;
   const centreYP = () => Math.round(innerHeight * 0.42);
