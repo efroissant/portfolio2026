@@ -12242,10 +12242,10 @@
   .passer-intro:hover { color: #8A8784; }
   .passer-intro.est-parti { opacity: 0; pointer-events: none; }
 
-  /* Les boutons des deux barres se chevauchent de 8 px ; celui qu'on survole passe devant (sans décalage :
+  /* Les boutons des deux barres : 8 px entre eux ; celui qu'on survole passe devant (sans décalage :
      le bouton de la grille garde sinon ses left / bottom d'origine et s'éloignerait). */
   @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond + .accueil-v2__rond, html body .ap__nav > .ap__bouton + .ap__bouton { margin-left: -8px !important; }
+    html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond + .accueil-v2__rond, html body .ap__nav > .ap__bouton + .ap__bouton { margin-left: 8px !important; }
     html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond:is(:hover, :focus-visible), html body .ap__nav > .ap__bouton:is(:hover, :focus-visible) { position: relative; inset: auto; z-index: 1; }
   }
 </style>
