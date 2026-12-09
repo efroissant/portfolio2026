@@ -12248,6 +12248,10 @@
     html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond + .accueil-v2__rond, html body .ap__nav > .ap__bouton + .ap__bouton { margin-left: 8px !important; }
     html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond:is(:hover, :focus-visible), html body .ap__nav > .ap__bouton:is(:hover, :focus-visible) { position: relative; inset: auto; z-index: 1; }
   }
+
+  /* Le tracé de la bio : des vignettes vidéo carrées, coins arrondis, qui jouent en boucle. */
+  html body .stage .grimaces--bio .grimace.trace-video { border: 0; border-radius: 12px; overflow: hidden; background: #EFEFEB; box-shadow: 0 1px 2px rgba(28, 25, 23, .06), 0 8px 24px rgba(28, 25, 23, .1); }
+  html body .stage .grimaces--bio .grimace.trace-video video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -23059,6 +23063,21 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const EMOJIS = ['☁️', '⚡️', '🌧️', '🍼', '🎨', '👶', '🏳️‍🌈', '🧠', '✈️'];
   const EN_JPEG = new Set(['w-16-enfant', 'w-17-moustache', 'w-18-arbre-rouge']);
   const fichier = (nom, t) => 'grimaces/' + nom + '-' + t + (EN_JPEG.has(nom) ? '.jpg' : '.webp');
+  // Les vidéos du tracé : quatre clips courts, muets, en boucle. On recycle un petit lot de balises vidéo
+  // (plus que de vignettes à l'écran), pour ne pas en créer une à chaque pas de souris.
+  const CLIPS = ['traces/trace-1.mp4', 'traces/trace-2.mp4', 'traces/trace-3.mp4', 'traces/trace-4.mp4'];
+  const lot = []; let nv = 0;
+  function video() {
+    if (lot.length < 18) {
+      const v = document.createElement('video');
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.src = CLIPS[lot.length % CLIPS.length];
+      lot.push(v);
+    }
+    const v = lot[nv++ % lot.length];
+    v.remove(); return v;
+  }
   const PAS = 48, MAX = 14, TENUE = 220, FONDU = 200, ECART = 55, PAS_EMOJI = 650, MAX_EMOJIS = 8;
   // File d'effacement : chaque ellipse s'efface après la précédente, jamais avant.
   let prochainFondu = 0;
@@ -23076,21 +23095,14 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (taille) { const d = Math.round(taille); t.style.width = t.style.height = d + 'px'; t.style.margin = (-d / 2) + 'px 0 0 ' + (-d / 2) + 'px'; }
     if (emoji) { t.classList.add('grimace--emoji'); t.textContent = EMOJIS[ne++ % EMOJIS.length]; }
     else {
-      // Photogramme : bande perforée, photo argentique, bande perforée avec le numéro de vue.
-      const n = np++, nom = GRIMACES[n % GRIMACES.length], img = document.createElement('img');
-      img.src = fichier(nom, 128); img.srcset = fichier(nom, 256) + ' 2x'; img.alt = ''; img.draggable = false;
-      t.classList.add('film');
-      if (taille) { const w = Math.round(taille * 1.12), h = Math.round(taille * 1.02); t.style.width = w + 'px'; t.style.height = h + 'px'; t.style.margin = (-h / 2) + 'px 0 0 ' + (-w / 2) + 'px'; }
-      const photo = document.createElement('div'); photo.className = 'film__photo'; photo.appendChild(img);
-      if (n % 3 === 1) { const f = document.createElement('i'); f.className = 'film__fuite'; photo.appendChild(f); }   // une fuite de lumière de temps en temps
-      const haut = document.createElement('div'), bas = document.createElement('div'), num = document.createElement('span');
-      haut.className = bas.className = 'film__bande'; num.className = 'film__num'; num.textContent = (n % 36) + 1 + (n % 2 ? 'A' : '') + ' ▸';
-      bas.appendChild(num); t.append(haut, photo, bas);
+      // Une vignette vidéo qui joue en boucle : un petit bout de séquence, tiré au hasard dans l'un des clips.
+      t.classList.add('trace-video');
+      const v = video();
+      t.appendChild(v);
+      try { if (v.duration) v.currentTime = Math.random() * Math.max(0, v.duration - 0.5); } catch (_) {}
+      v.play().catch(() => {});
     }
-    // Les photogrammes suivent la direction de la souris, comme une pellicule qu'on déroule (jamais à l'envers).
-    let rot;
-    if (!emoji && angle != null) { let a = angle * 180 / Math.PI; if (a > 90) a -= 180; if (a < -90) a += 180; rot = a.toFixed(1); }
-    else rot = (Math.random() * (emoji ? 24 : 12) - (emoji ? 12 : 6)).toFixed(1);
+    const rot = (Math.random() * (emoji ? 24 : 10) - (emoji ? 12 : 5)).toFixed(1);
     const base = `translate(${x}px, ${y}px) rotate(${rot}deg)`;
     calque.appendChild(t);
     if (emoji) {
@@ -23116,7 +23128,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const ok = surAccueil();
     if (!ok) { if (actif) { vider(); actif = false; } return; }
     actif = true;
-    if (!precharge) { precharge = true; GRIMACES.forEach((g) => { const i = new Image(); i.srcset = fichier(g, 256) + ' 2x'; i.src = fichier(g, 128); }); }
+    if (!precharge) { precharge = true; for (let k = 0; k < CLIPS.length; k++) video(); nv = 0; }
     const r = calque.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
     const now = performance.now();
