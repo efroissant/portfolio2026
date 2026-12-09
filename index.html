@@ -12236,6 +12236,11 @@
   /* Pendant l'arrivée : l'avatar au centre de l'écran, la place du texte dessous, la flèche dessous, le tout centré. */
   html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour.accueil-v2__bonjour { position: fixed !important; inset: 0 !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; gap: 24px !important; text-align: center; }
   html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour.accueil-v2__bonjour p { align-items: center; }
+
+  /* « Skip intro » : en bas de l'écran blanc, au centre, gris pâle et souligné. */
+  .passer-intro { position: fixed; left: 50%; bottom: 32px; z-index: 2147483000; transform: translateX(-50%); padding: 8px; border: 0; background: none; color: #C9C5C1; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color .2s, opacity .4s; }
+  .passer-intro:hover { color: #8A8784; }
+  .passer-intro.est-parti { opacity: 0; pointer-events: none; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -23252,6 +23257,9 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'envoyer-tape'; bouton.setAttribute('aria-label', 'Envoyer');
   bouton.innerHTML = '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   bloc.append(bouton);
+  // En bas de l'écran blanc : « Skip intro », pour passer directement à l'accueil.
+  const passer = document.createElement('button'); passer.type = 'button'; passer.className = 'passer-intro'; passer.textContent = 'Skip intro';
+  document.body.append(passer);
   let fini = false, minuterie = 0;
   // Les sons, fabriqués sur place (Web Audio) : un petit clic de touche à chaque lettre, une touche plus forte à l'envoi.
   // Le navigateur peut refuser le son tant qu'on n'a pas encore cliqué sur le site : la frappe reste alors muette.
@@ -23318,6 +23326,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function fusionner(el) { const t = Array.from(el.childNodes).filter((n) => n.nodeType === 3).map((n) => n.textContent).join(''); Array.from(el.childNodes).forEach((n) => { if (n !== curseur) n.remove(); }); el.insertBefore(document.createTextNode(t), curseur); }
   function terminer() {
     if (fini) return; fini = true; clearTimeout(minuterie);
+    passer.classList.add('est-parti'); setTimeout(() => passer.remove(), 400);
     l1.textContent = final1; l2.textContent = final2; curseur.remove();
     if (!muet()) { if (frappes && frappes.liste.length) frappe(true, true); else toc(true); }   // l'envoi : juste une touche, frappée plus fort
     bouton.classList.add('est-pret', 'est-appuye');
