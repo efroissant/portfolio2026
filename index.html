@@ -12181,11 +12181,12 @@
   .accueil-v2__blurb { display: none; }
   @media (min-width: 1024px) {
     html body .stage .accueil-v2 .accueil-v2__blurb { display: block; position: absolute; left: 50%; top: 50%; width: 288px; height: 288px; margin: -144px 0 0 -144px; z-index: 1; pointer-events: none; animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .4s backwards; }
-    .blurb__filtres { position: absolute; width: 0; height: 0; }
-    /* Verre liquide du carrousel : la grille ondule, le rouge et le bleu se séparent sur les bords ; plus fort si la souris va vite.
-       Le cadre est plus grand que la grille puis rogné, pour que les bords du filtre ne se voient pas. */
-    .blurb__verre { position: absolute; inset: -64px; padding: 64px; clip-path: inset(24px); filter: url(#blurb-verre); }
-    html body .stage .accueil-v2 .accueil-v2__blurb { mix-blend-mode: multiply; }
+    /* La toile WebGL couvre tout l'écran, centrée sur la grille : l'étirement peut partir loin vers la souris. */
+    .blurb__toile { position: absolute; left: calc(144px - 50vw); top: calc(144px - 50vh); width: 100vw; height: 100vh; pointer-events: none; }
+    .accueil-v2__blurb.est-gl .blurb { visibility: hidden; }
+    /* La traînée passe derrière les textes et les boutons. */
+    html body .stage .accueil-v2 .accueil-v2__blurb.accueil-v2__blurb { z-index: 0; }
+    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge.horloge, .accueil-v2__intro, .accueil-v2__chiffres, .accueil-v2__boutons) { z-index: 2 !important; }
     .blurb { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; animation: blurb-arc 4.5s linear infinite; }
     .blurb i { display: block; background: hsl(calc(var(--teinte) - var(--d) * 34) 78% 62%); }
     @keyframes blurb-arc { from { --teinte: 0; } to { --teinte: 360; } }   /* la couleur part du coin haut gauche et descend vers le bas droit */
@@ -12737,27 +12738,7 @@
     </div>
     <!-- L'heure à Montréal : en haut à droite de l'accueil, au niveau du bonjour ; elle s'affole au survol. -->
   <div class="accueil-v2__blurb" aria-hidden="true">
-    <svg class="blurb__filtres" width="0" height="0" aria-hidden="true" focusable="false">
-      <!-- Comme le carrousel : verre liquide (ondulation) puis séparation des canaux rouge / bleu (arc-en-ciel). -->
-      <filter id="blurb-verre" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-        <feFlood flood-color="#FFFFFF" result="blanc"/>
-        <feComposite in="SourceGraphic" in2="blanc" operator="over" result="plein"/>
-        <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="4" result="bruit">
-          <animate attributeName="baseFrequency" dur="11s" values="0.011;0.017;0.009;0.011" repeatCount="indefinite"/>
-        </feTurbulence>
-        <feDisplacementMap class="blurb__onde" in="plein" in2="bruit" scale="26" xChannelSelector="R" yChannelSelector="G" result="onde"/>
-        <feColorMatrix in="onde" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r0"/>
-        <feOffset class="blurb__decal-r" in="r0" dx="-5" dy="1" result="r"/>
-        <feColorMatrix in="onde" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
-        <feColorMatrix in="onde" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b0"/>
-        <feOffset class="blurb__decal-b" in="b0" dx="5" dy="-1" result="b"/>
-        <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
-        <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>
-      </filter>
-    </svg>
-    <div class="blurb__verre">
     <div class="blurb"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i></div>
-    </div>
   </div>
     <div class="horloge accueil-v2__horloge" role="img" aria-label="Heure à Montréal">
       <svg class="horloge__cadran" viewBox="0 0 100 100" aria-hidden="true">
@@ -23146,24 +23127,103 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <script>
-/* Blurb : comme le carrousel, plus la souris va vite, plus le verre ondule et plus les couleurs se séparent. */
-(function blurbVerre() {
-  const onde = document.querySelector('.blurb__onde'), r = document.querySelector('.blurb__decal-r'), b = document.querySelector('.blurb__decal-b');
-  if (!onde || !r || !b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let cible = 0, k = 0, raf = 0, px = null, pt = 0;
-  function boucle() {
-    k += (cible - k) * 0.08; cible *= 0.92;
-    onde.setAttribute('scale', (26 + 54 * k).toFixed(1));
-    const d = 5 + 14 * k;
-    r.setAttribute('dx', (-d).toFixed(1)); b.setAttribute('dx', d.toFixed(1));
-    raf = (k > 0.002 || cible > 0.002) ? requestAnimationFrame(boucle) : 0;
+/* Blurb en WebGL : les neuf cubes arc-en-ciel, étirés vers la souris comme les bords du carrousel.
+   Côté souris, la grille reste nette jusqu'au milieu puis s'étire, s'amincit, se traîne et ses canaux
+   rouge et bleu se séparent (arc-en-ciel). Plus la souris est loin (ou rapide), plus ça s'étire. */
+(function blurbEtire() {
+  const boite = document.querySelector('.accueil-v2__blurb');
+  if (!boite || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const toile = document.createElement('canvas'); toile.className = 'blurb__toile'; toile.setAttribute('aria-hidden', 'true');
+  let gl = null;
+  try { gl = toile.getContext('webgl', { antialias: false, premultipliedAlpha: true, alpha: true }); } catch (e) { gl = null; }
+  if (!gl) return;
+  const VS = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
+  const FS = `precision highp float;
+  uniform vec2 R; uniform float D, T, K, S; uniform vec2 DIR;
+  vec3 hsl(float h, float s, float l) {
+    vec3 c = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+    return l + s * (c - 0.5) * (1.0 - abs(2.0 * l - 1.0));
   }
+  vec4 grille(vec2 q) {
+    vec2 a = abs(q);
+    float al = clamp(0.5 - (max(a.x, a.y) - 0.5) * S, 0.0, 1.0);
+    if (al <= 0.0) return vec4(0.0);
+    vec2 c = floor(clamp(q + 0.5, 0.0, 0.9999) * 3.0);
+    float h = (T * 80.0 - (c.x + c.y) * 34.0) / 360.0;
+    return vec4(hsl(fract(h), 0.78, 0.62), al);
+  }
+  void main() {
+    vec2 px = (vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) - R * 0.5) / D / S;   // en tailles de grille, y vers le bas
+    vec2 n = vec2(-DIR.y, DIR.x);
+    float along = dot(px, DIR); vec2 perp = px - along * DIR;
+    float e = 0.5 * (abs(DIR.x) + abs(DIR.y));       // demi-largeur de la grille dans cette direction
+    float u = along / e, u0 = 0.7, L = 0.3 + 2.2 * K;
+    float x = max(0.0, u - u0);
+    float G = (L - (1.0 - u0)) / (L * (1.0 - u0));
+    float su = u <= u0 ? u : u0 + x / (1.0 + x * G);
+    float m = smoothstep(0.0, 1.0, x / L) * K;
+    vec2 sp = perp * (1.0 + 0.35 * m * m) + n * sin(along * 18.0 + T * 3.0) * 0.025 * m;
+    // Stries : chaque fine bande parallèle à l'étirement part plus ou moins loin, comme des fils de couleur.
+    float bande = floor(dot(sp, n) * 90.0);
+    float h1 = fract(sin(bande * 12.9898) * 43758.5453), h2 = fract(sin((bande + 0.5) * 78.233) * 12345.678);
+    su -= (h1 - 0.35) * 0.55 * m;
+    vec2 b = su * e * DIR + sp + n * (h2 - 0.5) * 0.012 * m;
+    float ab = 0.003 + 0.16 * m, sm = 0.3 * m;
+    vec3 col = vec3(0.0); float a = 0.0;
+    for (int j = 0; j < 10; j++) {
+      vec2 o = -DIR * sm * float(j) / 9.0 + n * (float(j) - 4.5) * 0.006 * m;
+      vec4 r = grille(b + o + DIR * ab), g = grille(b + o), bl = grille(b + o - DIR * ab);
+      col += vec3(r.r * r.a, g.g * g.a, bl.b * bl.a);
+      a += max(r.a, max(g.a, bl.a));
+    }
+    float fin = 1.0 - smoothstep(0.65, 1.0, x / L) * step(0.001, K);   // la traînée s'efface au bout
+    col /= 10.0; a /= 10.0;
+    // Dans la traînée, la couleur part en arc-en-ciel le long des stries.
+    vec3 arc = hsl(fract(dot(sp, n) * 2.2 + along * 0.6 + h1 * 0.25 + T * 0.15), 0.95, 0.58);
+    float w = smoothstep(0.05, 0.6, m) * 0.75;
+    col = mix(col, arc * a, w);
+    gl_FragColor = vec4(col, a) * fin;
+  }`;
+  const pr = gl.createProgram();
+  [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(([t, src]) => { const sh = gl.createShader(t); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh); });
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('Blurb : shader', gl.getProgramInfoLog(pr)); return; }
+  gl.useProgram(pr);
+  const tampon = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tampon);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['R', 'D', 'T', 'K', 'S', 'DIR'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+  boite.appendChild(toile); boite.classList.add('est-gl');
+  let W = 0, H = 0, dpr = 1;
+  function taille() {
+    dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr); gl.viewport(0, 0, toile.width, toile.height);
+  }
+  taille(); addEventListener('resize', taille);
+  // Direction et force suivent la souris en douceur.
+  let dx = 1, dy = 0, k = 0, cdx = 1, cdy = 0, ck = 0, vit = 0, px = null, pt = 0;
   addEventListener('pointermove', (e) => {
+    const r = boite.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const vx = e.clientX - cx, vy = e.clientY - cy, d = Math.hypot(vx, vy) || 1;
+    cdx = vx / d; cdy = vy / d;
     const t = performance.now();
-    if (px && t - pt < 100) { const v = Math.hypot(e.clientX - px.x, e.clientY - px.y) / Math.max(8, t - pt); cible = Math.min(1, Math.max(cible, v / 3)); }
+    if (px && t - pt < 100) vit = Math.min(1, Math.max(vit, Math.hypot(e.clientX - px.x, e.clientY - px.y) / Math.max(8, t - pt) / 3));
     px = { x: e.clientX, y: e.clientY }; pt = t;
-    if (!raf) raf = requestAnimationFrame(boucle);
+    ck = Math.min(1, Math.max(0, (d - 150) / 450));
   }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { ck = 0; });
+  const t0 = performance.now();
+  function boucle(t) {
+    requestAnimationFrame(boucle);
+    if (document.hidden || !boite.offsetParent) return;
+    dx += (cdx - dx) * 0.08; dy += (cdy - dy) * 0.08; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
+    vit *= 0.94; k += (Math.min(1, ck + vit * 0.5) - k) * 0.06;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U.R, toile.width, toile.height); gl.uniform1f(U.D, dpr); gl.uniform1f(U.S, 288);
+    gl.uniform1f(U.T, (t - t0) / 1000 * (360 / 80 / 4.5)); gl.uniform1f(U.K, k); gl.uniform2f(U.DIR, dx, dy);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  requestAnimationFrame(boucle);
 })();
 </script>
 </body>
