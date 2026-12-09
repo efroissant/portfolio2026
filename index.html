@@ -11724,7 +11724,7 @@
     html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2 { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
     html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2 { display: none !important; }
     /* Sur la bio : seuls les boutons ronds restent (la maison ramène à l'accueil). */
-    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__blurb, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
+    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
     html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
     .accueil-v2 > * { pointer-events: auto; }
     .accueil-v2__bonjour { position: absolute; left: 64px; top: 88px; display: flex; align-items: center; gap: 16px; }
@@ -11783,7 +11783,7 @@
     .accueil-v2__contact:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
     /* Sur l'accueil, le bonjour remplace « Manu ». */
     html body .stage:not(.bio-ouverte):not(.a-un-doc) .lien-manu.lien-manu { display: none !important; }
-    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__blurb, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
+    html body:has(#page-projets:not([hidden])) .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
   }
 
   /* Accueil (grand écran) : les vignettes des projets sont cachées (les projets restent dans Menu → Projets). */
@@ -11835,8 +11835,8 @@
     html body .stage.menu-v2-ouvert .accueil-v2.accueil-v2.accueil-v2 { z-index: 61; display: block !important; transition: none; }
     /* À la fermeture, la nav reste devant le panneau le temps qu'il s'efface (sinon elle disparaît puis réapparaît). */
     html body .stage .accueil-v2.accueil-v2.accueil-v2 { transition: z-index 0s .9s; }
-    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__blurb, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
-    html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__blurb, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { opacity: 0; pointer-events: none; }
+    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { transition: opacity .5s cubic-bezier(.76, 0, .24, 1); }
+    html body .stage.menu-v2-ouvert .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { opacity: 0; pointer-events: none; }
     /* L'ancien bouton « Menu » en haut à droite n'est plus utile (sauf dans les études de cas). */
     html body .stage.menu-v2-ouvert .note-bas { opacity: 0 !important; }
     html body .stage:not(.a-un-doc) .menubar .nav-index.nav-index { visibility: hidden !important; pointer-events: none !important; }
@@ -12174,23 +12174,6 @@
     html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton:hover { background: #E8E6E3; }
     html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"],
     html body .stage.menu-v2-ouvert .accueil-v2 .accueil-v2__rond[data-v2="menu"].accueil-v2__rond.accueil-v2__rond { background: #1C1917; color: #FFFFFF; }
-  }
-
-  /* ---------- blurb (colonnes 6 et 7 de la grille, carré) : neuf cubes de couleur, un arc-en-ciel qui passe en diagonale (du coin haut gauche au coin bas droit) ---------- */
-  @property --teinte { syntax: '<number>'; inherits: true; initial-value: 0; }
-  .accueil-v2__blurb { display: none; }
-  @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .accueil-v2__blurb { --blurb: calc(2 * (100vw - 392px) / 12 + 24px); display: block; position: absolute; left: 50%; top: 50%; width: var(--blurb); height: var(--blurb); margin: calc(var(--blurb) / -2) 0 0 calc(var(--blurb) / -2); z-index: 1; pointer-events: none; animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .4s backwards; }
-    /* La toile WebGL couvre tout l'écran, centrée sur la grille : l'étirement peut partir loin vers la souris. */
-    .blurb__toile { position: absolute; left: calc(var(--blurb) / 2 - 50vw); top: calc(var(--blurb) / 2 - 50vh); width: 100vw; height: 100vh; pointer-events: none; }
-    .accueil-v2__blurb.est-gl .blurb { visibility: hidden; }
-    /* La traînée passe derrière les textes et les boutons. */
-    html body .stage .accueil-v2 .accueil-v2__blurb.accueil-v2__blurb { z-index: 0; }
-    html body .stage .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge.horloge, .accueil-v2__intro, .accueil-v2__chiffres, .accueil-v2__boutons) { z-index: 2 !important; }
-    .blurb { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; animation: blurb-arc 4.5s linear infinite; }
-    .blurb i { display: block; background: hsl(calc(var(--teinte) - var(--d) * 34) 78% 62%); }
-    @keyframes blurb-arc { from { --teinte: 0; } to { --teinte: 360; } }   /* la couleur part du coin haut gauche et descend vers le bas droit */
-    @media (prefers-reduced-motion: reduce) { .blurb { animation: none; --teinte: 220; } }
   }
 
   /* Accueil polyglotte : l'arabe se lit de droite à gauche mais reste calé à gauche, comme le reste. */
@@ -12737,9 +12720,6 @@
       <p><span>Bonjour, je m’appelle Manu.</span><span class="accueil-v2__gris">Je conçois des interfaces.</span></p>
     </div>
     <!-- L'heure à Montréal : en haut à droite de l'accueil, au niveau du bonjour ; elle s'affole au survol. -->
-  <div class="accueil-v2__blurb" aria-hidden="true">
-    <div class="blurb"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i></div>
-  </div>
     <div class="horloge accueil-v2__horloge" role="img" aria-label="Heure à Montréal">
       <svg class="horloge__cadran" viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="46" fill="none" stroke="#A8A29E" stroke-width="1"/>
@@ -22601,7 +22581,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const c = cadre(), b = bioEl();
     const en = v > 0 && v < 1;
     if (c) c.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : '';
-    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__blurb, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
+    document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = en ? 'translateY(' + (-v * 100).toFixed(3) + 'vh)' : ''; });
     if (b) b.style.transform = en ? 'translateY(' + ((1 - v) * 100).toFixed(3) + 'vh)' : '';
     if (v >= 1) stage.classList.remove('passage-bio');
     if (v <= 0 && cx <= 0 && stage.classList.contains('bio-ouverte')) {
@@ -22660,7 +22640,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   // pS : la montée (0 = accueil, innerHeight = carrousel en place) ; pX : la position dans le carrousel.
   let pT = 0, pS = 0, pXT = 0, pX = 0, pRaf = 0, pFige = 0, gl = null, toile = null, legP = null, navP = null, actifP = -1;
   const U = {};
-  const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__blurb, .accueil-v2__chiffres, .accueil-v2__intro');
+  const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro');
   const tailleP = () => Math.round(Math.min(400, innerHeight * 0.46, innerWidth * 0.24));
   // Les voisines restent à l'écran : un petit écart, leur moitié intérieure nette, l'autre se dissout vers le bord.
   const pasP = () => tailleP() * 1.3;
@@ -22836,7 +22816,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     cx = x = o ? 1 : 0;
     stage.classList.remove('passage-bio');
     const c = cadre(), b = bioEl();
-    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__blurb, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = ''; });
+    if (c) c.style.transform = ''; if (b) b.style.transform = ''; document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets').forEach((el) => { el.style.transform = ''; });
   }).observe(stage, { attributes: true, attributeFilter: ['class'] });
   // La hauteur du texte de la bio, pour savoir quand la photo l'emporte.
   const hautBio = document.querySelector('#bio2 .bio2__haut');
@@ -23124,86 +23104,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
   const envers = (t) => (seg ? [...seg.segment(t)].map((x) => x.segment) : Array.from(t)).reverse().join('');
   cibles.forEach((el) => { el._affiche = 'fr'; });
-})();
-</script>
-<script>
-/* Blurb en WebGL : les neuf cubes arc-en-ciel forment un carré qui flotte. Il ondule comme une forme
-   organique, tourne doucement sur lui-même, se penche vers le curseur et se gonfle de son côté ;
-   un mouvement rapide de la souris le fait frémir davantage. */
-(function blurbFlotte() {
-  const boite = document.querySelector('.accueil-v2__blurb');
-  if (!boite || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const toile = document.createElement('canvas'); toile.className = 'blurb__toile'; toile.setAttribute('aria-hidden', 'true');
-  let gl = null;
-  try { gl = toile.getContext('webgl', { antialias: false, premultipliedAlpha: true, alpha: true }); } catch (e) { gl = null; }
-  if (!gl) return;
-  const VS = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
-  const FS = `precision highp float;
-  uniform vec2 R, M; uniform float D, T, K, V, S;
-  vec3 hsl(float h, float s, float l) {
-    vec3 c = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
-    return l + s * (c - 0.5) * (1.0 - abs(2.0 * l - 1.0));
-  }
-  mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
-  void main() {
-    vec2 px = (vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) - R * 0.5) / D / S;   // en tailles de carré, y vers le bas
-    float t = T;
-    // Flottaison : il monte et descend lentement, dérive un peu, et se penche vers le curseur.
-    vec2 c = vec2(sin(t * 0.4) * 0.008, sin(t * 0.6) * 0.018) + M * 0.025 * K;
-    vec2 p = px - c;
-    p *= rot(sin(t * 0.25) * 0.05 + M.x * 0.03 * K);                      // tourne doucement sur lui-même
-    p /= 1.0 + 0.01 * sin(t * 1.0);                                        // respire
-    // Gonflement vers le curseur : le bord le plus proche s'avance vers lui.
-    vec2 vers = M - c; float lv = length(vers) + 1e-4;
-    float pres = exp(-dot(px - M, px - M) * 3.5) * K;
-    p -= (vers / lv) * pres * 0.07 * smoothstep(-0.2, 0.5, dot(p, vers / lv));
-    // Ondulation organique : les bords et les séparations des cubes bougent comme de la gelée.
-    float amp = 0.012 + 0.02 * V;
-    p += amp * vec2(sin(p.y * 5.0 + t * 0.9) + 0.45 * sin(p.y * 9.0 - t * 1.1 + p.x * 3.0),
-                    sin(p.x * 5.0 - t * 0.8) + 0.45 * sin(p.x * 8.0 + t * 0.9 - p.y * 3.0));
-    float r = 0.07; vec2 q = abs(p) - (0.5 - r);
-    float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-    float a = clamp(0.5 - sd * S * D, 0.0, 1.0);
-    vec2 cel = floor(clamp(p + 0.5, 0.0, 0.9999) * 3.0);
-    vec3 col = hsl(fract((t * 80.0 - (cel.x + cel.y) * 34.0) / 360.0), 0.78, 0.62);
-    gl_FragColor = vec4(col * a, a);
-  }`;
-  const pr = gl.createProgram();
-  [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(([ty, src]) => { const sh = gl.createShader(ty); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh); });
-  gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('Blurb : shader', gl.getProgramInfoLog(pr)); return; }
-  gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['R', 'M', 'D', 'T', 'K', 'V', 'S'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
-  boite.appendChild(toile); boite.classList.add('est-gl');
-  let dpr = 1;
-  function taille() { dpr = Math.min(2, devicePixelRatio || 1); toile.width = Math.round(innerWidth * dpr); toile.height = Math.round(innerHeight * dpr); gl.viewport(0, 0, toile.width, toile.height); }
-  taille(); addEventListener('resize', taille);
-  // Le curseur, en tailles de carré depuis le centre ; tout est lissé pour garder la sensation de flottaison.
-  let mx = 0, my = 0, cmx = 0, cmy = 0, k = 0, ck = 0, v = 0, cv = 0, px = null, pt = 0;
-  addEventListener('pointermove', (e) => {
-    const r = boite.getBoundingClientRect(), S = r.width || 1;
-    cmx = (e.clientX - (r.left + S / 2)) / S; cmy = (e.clientY - (r.top + r.height / 2)) / S;
-    ck = 1 - Math.min(1, Math.max(0, (Math.hypot(cmx, cmy) - 0.4) / 1.8));   // plus le curseur est proche, plus il réagit
-    const t = performance.now();
-    if (px && t - pt < 100) cv = Math.min(1, Math.max(cv, Math.hypot(e.clientX - px.x, e.clientY - px.y) / Math.max(8, t - pt) / 2.5));
-    px = { x: e.clientX, y: e.clientY }; pt = t;
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { ck = 0; });
-  const t0 = performance.now();
-  function boucle(t) {
-    requestAnimationFrame(boucle);
-    if (document.hidden || !boite.offsetParent) return;
-    mx += (cmx - mx) * 0.05; my += (cmy - my) * 0.05; k += (ck - k) * 0.05;
-    cv *= 0.95; v += (cv - v) * 0.08;
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(U.R, toile.width, toile.height); gl.uniform1f(U.D, dpr); gl.uniform1f(U.S, boite.offsetWidth || 172);
-    gl.uniform1f(U.T, (t - t0) / 1000); gl.uniform2f(U.M, mx, my); gl.uniform1f(U.K, k); gl.uniform1f(U.V, v);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  }
-  requestAnimationFrame(boucle);
 })();
 </script>
 </body>
