@@ -23127,10 +23127,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <script>
-/* Blurb en WebGL : les neuf cubes arc-en-ciel, étirés vers la souris comme les bords du carrousel.
-   Côté souris, la grille reste nette jusqu'au milieu puis s'étire, s'amincit, se traîne et ses canaux
-   rouge et bleu se séparent (arc-en-ciel). Plus la souris est loin (ou rapide), plus ça s'étire. */
-(function blurbEtire() {
+/* Blurb en WebGL : les neuf cubes arc-en-ciel forment un carré qui flotte. Il ondule comme une forme
+   organique, tourne doucement sur lui-même, se penche vers le curseur et se gonfle de son côté ;
+   un mouvement rapide de la souris le fait frémir davantage. */
+(function blurbFlotte() {
   const boite = document.querySelector('.accueil-v2__blurb');
   if (!boite || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const toile = document.createElement('canvas'); toile.className = 'blurb__toile'; toile.setAttribute('aria-hidden', 'true');
@@ -23139,88 +23139,68 @@ moteurParcours(document.getElementById('doc-gvq'), {
   if (!gl) return;
   const VS = 'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }';
   const FS = `precision highp float;
-  uniform vec2 R; uniform float D, T, K, S; uniform vec2 DIR;
+  uniform vec2 R, M; uniform float D, T, K, V, S;
   vec3 hsl(float h, float s, float l) {
     vec3 c = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
     return l + s * (c - 0.5) * (1.0 - abs(2.0 * l - 1.0));
   }
-  vec4 grille(vec2 q) {
-    vec2 a = abs(q);
-    float al = clamp(0.5 - (max(a.x, a.y) - 0.5) * S, 0.0, 1.0);
-    if (al <= 0.0) return vec4(0.0);
-    vec2 c = floor(clamp(q + 0.5, 0.0, 0.9999) * 3.0);
-    float h = (T * 80.0 - (c.x + c.y) * 34.0) / 360.0;
-    return vec4(hsl(fract(h), 0.78, 0.62), al);
-  }
+  mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
   void main() {
-    vec2 px = (vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) - R * 0.5) / D / S;   // en tailles de grille, y vers le bas
-    vec2 n = vec2(-DIR.y, DIR.x);
-    float along = dot(px, DIR); vec2 perp = px - along * DIR;
-    float e = 0.5 * (abs(DIR.x) + abs(DIR.y));       // demi-largeur de la grille dans cette direction
-    float u = along / e, u0 = 0.7, L = 0.3 + 2.2 * K;
-    float x = max(0.0, u - u0);
-    float G = (L - (1.0 - u0)) / (L * (1.0 - u0));
-    float su = u <= u0 ? u : u0 + x / (1.0 + x * G);
-    float m = smoothstep(0.0, 1.0, x / L) * K;
-    vec2 sp = perp * (1.0 + 0.35 * m * m) + n * sin(along * 18.0 + T * 3.0) * 0.025 * m;
-    // Stries : chaque fine bande parallèle à l'étirement part plus ou moins loin, comme des fils de couleur.
-    float bande = floor(dot(sp, n) * 90.0);
-    float h1 = fract(sin(bande * 12.9898) * 43758.5453), h2 = fract(sin((bande + 0.5) * 78.233) * 12345.678);
-    su -= (h1 - 0.35) * 0.55 * m;
-    vec2 b = su * e * DIR + sp + n * (h2 - 0.5) * 0.012 * m;
-    float ab = 0.003 + 0.16 * m, sm = 0.3 * m;
-    vec3 col = vec3(0.0); float a = 0.0;
-    for (int j = 0; j < 10; j++) {
-      vec2 o = -DIR * sm * float(j) / 9.0 + n * (float(j) - 4.5) * 0.006 * m;
-      vec4 r = grille(b + o + DIR * ab), g = grille(b + o), bl = grille(b + o - DIR * ab);
-      col += vec3(r.r * r.a, g.g * g.a, bl.b * bl.a);
-      a += max(r.a, max(g.a, bl.a));
-    }
-    float fin = 1.0 - smoothstep(0.65, 1.0, x / L) * step(0.001, K);   // la traînée s'efface au bout
-    col /= 10.0; a /= 10.0;
-    // Dans la traînée, la couleur part en arc-en-ciel le long des stries.
-    vec3 arc = hsl(fract(dot(sp, n) * 2.2 + along * 0.6 + h1 * 0.25 + T * 0.15), 0.95, 0.58);
-    float w = smoothstep(0.05, 0.6, m) * 0.75;
-    col = mix(col, arc * a, w);
-    gl_FragColor = vec4(col, a) * fin;
+    vec2 px = (vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) - R * 0.5) / D / S;   // en tailles de carré, y vers le bas
+    float t = T;
+    // Flottaison : il monte et descend lentement, dérive un peu, et se penche vers le curseur.
+    vec2 c = vec2(sin(t * 0.55) * 0.02, sin(t * 0.8) * 0.045) + M * 0.06 * K;
+    vec2 p = px - c;
+    p *= rot(sin(t * 0.35) * 0.14 + M.x * 0.08 * K);                      // tourne doucement sur lui-même
+    p /= 1.0 + 0.025 * sin(t * 1.3);                                        // respire
+    // Gonflement vers le curseur : le bord le plus proche s'avance vers lui.
+    vec2 vers = M - c; float lv = length(vers) + 1e-4;
+    float pres = exp(-dot(px - M, px - M) * 3.5) * K;
+    p -= (vers / lv) * pres * 0.16 * smoothstep(-0.2, 0.5, dot(p, vers / lv));
+    // Ondulation organique : les bords et les séparations des cubes bougent comme de la gelée.
+    float amp = 0.03 + 0.05 * V;
+    p += amp * vec2(sin(p.y * 5.0 + t * 1.4) + 0.45 * sin(p.y * 9.0 - t * 1.1 + p.x * 3.0),
+                    sin(p.x * 5.0 - t * 1.2) + 0.45 * sin(p.x * 8.0 + t * 0.9 - p.y * 3.0));
+    float r = 0.07; vec2 q = abs(p) - (0.5 - r);
+    float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+    float a = clamp(0.5 - sd * S * D, 0.0, 1.0);
+    vec2 cel = floor(clamp(p + 0.5, 0.0, 0.9999) * 3.0);
+    vec3 col = hsl(fract((t * 80.0 - (cel.x + cel.y) * 34.0) / 360.0), 0.78, 0.62);
+    gl_FragColor = vec4(col * a, a);
   }`;
   const pr = gl.createProgram();
-  [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(([t, src]) => { const sh = gl.createShader(t); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh); });
+  [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(([ty, src]) => { const sh = gl.createShader(ty); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh); });
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('Blurb : shader', gl.getProgramInfoLog(pr)); return; }
   gl.useProgram(pr);
-  const tampon = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tampon);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ['R', 'D', 'T', 'K', 'S', 'DIR'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
+  const U = {}; ['R', 'M', 'D', 'T', 'K', 'V', 'S'].forEach((k) => { U[k] = gl.getUniformLocation(pr, k); });
   boite.appendChild(toile); boite.classList.add('est-gl');
-  let W = 0, H = 0, dpr = 1;
-  function taille() {
-    dpr = Math.min(1.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-    toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr); gl.viewport(0, 0, toile.width, toile.height);
-  }
+  let dpr = 1;
+  function taille() { dpr = Math.min(2, devicePixelRatio || 1); toile.width = Math.round(innerWidth * dpr); toile.height = Math.round(innerHeight * dpr); gl.viewport(0, 0, toile.width, toile.height); }
   taille(); addEventListener('resize', taille);
-  // Direction et force suivent la souris en douceur.
-  let dx = 1, dy = 0, k = 0, cdx = 1, cdy = 0, ck = 0, vit = 0, px = null, pt = 0;
+  // Le curseur, en tailles de carré depuis le centre ; tout est lissé pour garder la sensation de flottaison.
+  let mx = 0, my = 0, cmx = 0, cmy = 0, k = 0, ck = 0, v = 0, cv = 0, px = null, pt = 0;
   addEventListener('pointermove', (e) => {
-    const r = boite.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const vx = e.clientX - cx, vy = e.clientY - cy, d = Math.hypot(vx, vy) || 1;
-    cdx = vx / d; cdy = vy / d;
+    const r = boite.getBoundingClientRect(), S = r.width || 1;
+    cmx = (e.clientX - (r.left + S / 2)) / S; cmy = (e.clientY - (r.top + r.height / 2)) / S;
+    ck = 1 - Math.min(1, Math.max(0, (Math.hypot(cmx, cmy) - 0.4) / 1.8));   // plus le curseur est proche, plus il réagit
     const t = performance.now();
-    if (px && t - pt < 100) vit = Math.min(1, Math.max(vit, Math.hypot(e.clientX - px.x, e.clientY - px.y) / Math.max(8, t - pt) / 3));
+    if (px && t - pt < 100) cv = Math.min(1, Math.max(cv, Math.hypot(e.clientX - px.x, e.clientY - px.y) / Math.max(8, t - pt) / 2.5));
     px = { x: e.clientX, y: e.clientY }; pt = t;
-    ck = Math.min(1, Math.max(0, (d - 150) / 450));
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { ck = 0; });
   const t0 = performance.now();
   function boucle(t) {
     requestAnimationFrame(boucle);
     if (document.hidden || !boite.offsetParent) return;
-    dx += (cdx - dx) * 0.08; dy += (cdy - dy) * 0.08; const l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
-    vit *= 0.94; k += (Math.min(1, ck + vit * 0.5) - k) * 0.06;
+    mx += (cmx - mx) * 0.05; my += (cmy - my) * 0.05; k += (ck - k) * 0.05;
+    cv *= 0.95; v += (cv - v) * 0.08;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(U.R, toile.width, toile.height); gl.uniform1f(U.D, dpr); gl.uniform1f(U.S, boite.offsetWidth || 288);
-    gl.uniform1f(U.T, (t - t0) / 1000 * (360 / 80 / 4.5)); gl.uniform1f(U.K, k); gl.uniform2f(U.DIR, dx, dy);
+    gl.uniform2f(U.R, toile.width, toile.height); gl.uniform1f(U.D, dpr); gl.uniform1f(U.S, boite.offsetWidth || 368);
+    gl.uniform1f(U.T, (t - t0) / 1000); gl.uniform2f(U.M, mx, my); gl.uniform1f(U.K, k); gl.uniform1f(U.V, v);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   requestAnimationFrame(boucle);
