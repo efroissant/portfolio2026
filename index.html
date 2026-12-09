@@ -12252,6 +12252,9 @@
   /* Le tracé de la bio : des vignettes vidéo carrées, coins arrondis, qui jouent en boucle. */
   html body .stage .grimaces--bio .grimace.trace-video { border: 0; border-radius: 12px; overflow: hidden; background: #EFEFEB; box-shadow: 0 1px 2px rgba(28, 25, 23, .06), 0 8px 24px rgba(28, 25, 23, .1); }
   html body .stage .grimaces--bio .grimace.trace-video video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+  /* La traînée de la bio ne s'affiche jamais sur la page Projets. */
+  html body:has(#page-projets:not([hidden])) .stage .grimaces--bio { display: none !important; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -23071,8 +23074,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const grand = matchMedia('(min-width: 1024px)');
   let precharge = false, dernier = null, precedent = null, trajet = 0, np = 0, ne = 0, actif = false, vitesse = 0, dernierTemps = 0;
 
-  // La bio est ouverte, sans le menu par-dessus.
-  const surAccueil = () => grand.matches && stage.classList.contains('bio-ouverte') && !stage.classList.contains('menu-v2-ouvert');
+  // La bio est ouverte, seule : ni le menu, ni la page Projets, ni une étude de cas par-dessus.
+  const pageProjets = document.getElementById('page-projets');
+  const surAccueil = () => grand.matches && stage.classList.contains('bio-ouverte') && !stage.classList.contains('menu-v2-ouvert')
+    && !stage.classList.contains('a-un-doc') && !(pageProjets && !pageProjets.hidden) && !/^#case\//.test(location.hash);
   const vider = () => { calque.replaceChildren(); dernier = precedent = null; trajet = 0; prochainFondu = 0; };
 
   function poser(x, y, emoji, taille, angle) {
