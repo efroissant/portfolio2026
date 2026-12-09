@@ -11056,7 +11056,7 @@
        la même place qu'avant (colonne 4). */
     html body .stage #doc-loblaw.doc.doc:not(.doc--edito) { left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; }
     html body .stage #doc-loblaw.doc:not(.doc--edito) .parcours-rail {
-      transform: translateX(calc(64px + 3 * (max(72px, (100vw - 392px) / 12) + 24px))) scale(.8) !important;
+      transform: translateX(calc(var(--m) + 3 * (max(72px, (100vw - var(--hors)) / 12) + 24px))) scale(.8) !important;
       transform-origin: 0 var(--echelle-y, 50%) !important;
     }
     html body .stage #doc-loblaw.doc:not(.doc--edito) .doc__win.doc__win { -webkit-mask-image: none !important; mask-image: none !important; }
@@ -11348,7 +11348,7 @@
      fil entre les cartes, numéros d'étape, flèches, titres en Geist 44, texte en 20. */
   @media (min-width: 1024px) {
     html body .stage #doc-roche.doc.doc.doc { left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; --cobalt: #1C1917 !important; }
-    html body .stage #doc-roche.doc .parcours-rail { transform: translateX(calc(64px + 3 * (max(72px, (100vw - 392px) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
+    html body .stage #doc-roche.doc .parcours-rail { transform: translateX(calc(var(--m) + 3 * (max(72px, (100vw - var(--hors)) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
     html body .stage #doc-roche.doc .doc__win.doc__win { -webkit-mask-image: none !important; mask-image: none !important; }
     html body .stage #doc-roche.doc .panneaux-voile, html body .stage #doc-roche.doc .panneaux-curseur { display: none !important; }
     html body .stage #doc-roche.doc .doc__page.doc__page > svg.uc__fil { display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; z-index: 0 !important; pointer-events: none; overflow: visible !important; fill: none; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; width: auto; height: auto; }
@@ -11505,7 +11505,7 @@
      fil entre les cartes, numéros d'étape, flèches, titres en Geist 44, texte en 20. */
   @media (min-width: 1024px) {
     html body .stage #doc-gvq.doc.doc.doc { left: 0 !important; right: 0 !important; width: auto !important; max-width: none !important; --cobalt: #1C1917 !important; }
-    html body .stage #doc-gvq.doc .parcours-rail { transform: translateX(calc(64px + 3 * (max(72px, (100vw - 392px) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
+    html body .stage #doc-gvq.doc .parcours-rail { transform: translateX(calc(var(--m) + 3 * (max(72px, (100vw - var(--hors)) / 12) + 24px))) scale(.8) !important; transform-origin: 0 50% !important; }
     html body .stage #doc-gvq.doc .doc__win.doc__win { -webkit-mask-image: none !important; mask-image: none !important; }
     html body .stage #doc-gvq.doc .panneaux-voile, html body .stage #doc-gvq.doc .panneaux-curseur { display: none !important; }
     html body .stage #doc-gvq.doc .doc__page.doc__page > svg.uc__fil { display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; z-index: 0 !important; pointer-events: none; overflow: visible !important; fill: none; background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; box-shadow: none !important; width: auto; height: auto; }
@@ -11727,7 +11727,7 @@
     html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
     html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
     .accueil-v2 > * { pointer-events: auto; }
-    .accueil-v2__bonjour { position: absolute; left: 64px; top: 88px; display: flex; align-items: center; gap: 16px; }
+    .accueil-v2__bonjour { position: absolute; left: var(--m); top: 88px; display: flex; align-items: center; gap: 16px; }
     .accueil-v2__photo { width: 64px; height: 64px; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
     .accueil-v2__bonjour p { margin: 0; display: flex; flex-direction: column; }
     .accueil-v2__gris { color: #8A8784; font-weight: 400; }
@@ -11757,7 +11757,7 @@
     .accueil-v2__rond .off { display: none; }
     .accueil-v2__rond[aria-pressed="true"] .on { display: none; }
     .accueil-v2__rond[aria-pressed="true"] .off { display: inline; }
-    .accueil-v2__chiffres { position: absolute; right: 64px; bottom: 64px; width: 312px; margin: 0; display: grid; gap: 0; }
+    .accueil-v2__chiffres { position: absolute; right: var(--m); bottom: 64px; width: 312px; margin: 0; display: grid; gap: 0; }
     .accueil-v2__chiffres div { display: flex; justify-content: space-between; gap: 24px; }
     .accueil-v2__chiffres dt { color: #8A8784; font-weight: 400; }
     .accueil-v2__chiffres dd { margin: 0; }
@@ -11774,7 +11774,7 @@
     .ap__legende { position: absolute; left: 50%; display: grid; gap: 4px; justify-items: center; text-align: center; transform: translateX(-50%); transition: opacity .3s; pointer-events: none; }
     .ap__legende span { color: #8A8784; font-weight: 400; }
     /* Intro en bas à gauche : deux paragraphes (noir puis gris) et un bouton Contact au contour noir. */
-    .accueil-v2__intro { position: absolute; left: 64px; bottom: 64px; width: 456px; }
+    .accueil-v2__intro { position: absolute; left: var(--m); bottom: 64px; width: 456px; }
     .accueil-v2__intro p { margin: 0 0 24px; }
     .accueil-v2__intro p + p { color: #8A8784; font-weight: 400; margin-bottom: 32px; }
     /* Un seul interlignage sur tout l'accueil : 16 px sur 24 px, sans écart en plus entre les lignes. */
@@ -11921,7 +11921,7 @@
   /* Page Projets : compteur et intro centrés, puis une grille de cartes (3 × 4 colonnes sur 12) :
      panneau gris avec le visuel posé comme un écran, nom · secteur · année, phrase,
      étiquettes grises et lien en bas, aligné d'une carte à l'autre. */
-  @media (min-width: 768px) { html body .page-projets.page-projets { padding: 120px 64px 96px; } }
+  @media (min-width: 768px) { html body .page-projets.page-projets { padding: 120px var(--m) 96px; } }
   .pp { font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #161615; }
   .pp__tete { display: grid; justify-items: center; gap: 32px; margin: 0 auto 80px; text-align: center; }
   .pp__compteur { display: flex; align-items: center; gap: 8px; margin: 0; }
@@ -11977,14 +11977,14 @@
   /* Grille commune (grand écran) : 12 colonnes, marges de 64 px, gouttières de 24 px.
      Une colonne = (largeur - 128 - 11 × 24) / 12. */
   @media (min-width: 1024px) {
-    html body .grille-calque { padding: 0 64px; }
+    html body .grille-calque { padding: 0 var(--m); }
     /* Accueil : le texte sur 4 colonnes, les chiffres sur les 4 dernières. */
-    html body .stage .accueil-v2 .accueil-v2__intro.accueil-v2__intro { width: calc((100% - 392px) / 3 + 72px); }   /* 4 colonnes */
-    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres { width: calc((100% - 392px) / 3 + 72px); }
+    html body .stage .accueil-v2 .accueil-v2__intro.accueil-v2__intro { width: calc((100% - var(--hors)) / 3 + 72px); }   /* 4 colonnes */
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres { width: calc((100% - var(--hors)) / 3 + 72px); }
     /* Projets : la bulle au même endroit que le bonjour de l'accueil. */
     html body .page-projets.page-projets { padding-top: 88px; }
     /* Étude Shoppers : mêmes marges que l'accueil ; texte sur 6 colonnes centrées. */
-    html body #doc-loblaw .zn.zn { --zn-large: calc(100% - 128px); --zn-etroit: calc((100% - 392px) / 2 + 120px); }
+    html body #doc-loblaw .zn.zn { --zn-large: calc(100% - 2 * var(--m)); --zn-etroit: calc((100% - var(--hors)) / 2 + 120px); }
     html body #doc-loblaw .zn .zn__tete.zn__tete { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
     html body #doc-loblaw .zn .zn__tete > .zn__tete-gauche { grid-column: 1 / span 7; }
     html body #doc-loblaw .zn .zn__tete > .zn__fiche { grid-column: 9 / span 4; }
@@ -11993,7 +11993,7 @@
 
   @media (min-width: 1024px) {
     /* Le bloc Info / Services des études : 3 colonnes, à la marge de 64 px. */
-    html body .stage :is(#doc-gvq, #doc-roche).doc .uc-info.uc-info { left: 64px !important; width: calc(max(72px, (100vw - 392px) / 12) * 3 + 48px) !important; }
+    html body .stage :is(#doc-gvq, #doc-roche).doc .uc-info.uc-info { left: var(--m) !important; width: calc(max(72px, (100vw - var(--hors)) / 12) * 3 + 48px) !important; }
   }
 
   /* Formulaire patient (étude Shoppers) : un titre, et des listes au même
@@ -12036,7 +12036,7 @@
   @media (min-width: 1024px) {
     /* Les chiffres sur la grille : intitulés au début de la colonne 10 (colonnes 10-11),
        réponses au début de la colonne 12. Au moins 40 px entre les deux avec ces textes. */
-    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { right: auto; left: calc(64px + 3 * ((100vw - 392px) / 4 + 72px)); width: auto; grid-template-columns: calc((100vw - 392px) / 6 + 24px) calc((100vw - 392px) / 12); column-gap: 24px; }
+    html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres { right: auto; left: calc(var(--m) + 3 * ((100vw - var(--hors)) / 4 + 72px)); width: auto; grid-template-columns: calc((100vw - var(--hors)) / 6 + 24px) calc((100vw - var(--hors)) / 12); column-gap: 24px; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres > div { column-gap: 24px; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres :is(dt, dd) { white-space: nowrap; }
     html body .stage .accueil-v2 .accueil-v2__chiffres.accueil-v2__chiffres.accueil-v2__chiffres dd { text-align: left; }
@@ -12047,20 +12047,20 @@
   /* Menu (grand écran) : le contenu sur les 4 colonnes du centre de la grille (5 à 8) ;
      photo, numéros et liens partagent le même bord gauche, sur la ligne de la colonne 5. */
   @media (min-width: 1024px) {
-    html body .menu-v2 .menu-v2__contenu.menu-v2__contenu { width: max(368px, calc((100vw - 392px) / 3 + 72px)); max-width: none; }
+    html body .menu-v2 .menu-v2__contenu.menu-v2__contenu { width: max(368px, calc((100vw - var(--hors)) / 3 + 72px)); max-width: none; }
     html body .menu-v2 .menu-v2__tete.menu-v2__tete { gap: 16px; }
     html body .menu-v2 .menu-v2__liens.menu-v2__liens { justify-content: flex-start; }
   }
 
   /* ===== Bio (grand écran) : la page « À propos », sur la grille commune (12 colonnes,
-     marges 64, gouttières 24). Une colonne = (100vw - 392px) / 12. ===== */
+     marges 64, gouttières 24). Une colonne = (100vw - var(--hors)) / 12. ===== */
   .ab { display: none; }
   @media (min-width: 1024px) {
     html body .stage.bio-ouverte .bio2 :is(.bio2__scene, .bio2__photo) { display: none !important; }
     html body .stage.bio-ouverte img.avatar-accueil.avatar-accueil { visibility: hidden !important; }
     html body .stage.bio-ouverte .bio2 .ab {
-      --col: calc((100vw - 392px) / 12);
-      display: block; padding: 88px 64px 96px; color: #161615; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif;
+      --col: calc((100vw - var(--hors)) / 12);
+      display: block; padding: 88px var(--m) 96px; color: #161615; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif;
     }
     .ab p { margin: 0; }
     .ab .ab__gris, .ab__texte > p:not(.ab__fort) { color: #8A8784; }
@@ -12157,7 +12157,7 @@
   @media (min-width: 1024px) {
     .stage .accueil-v2 .accueil-v2__horloge { display: flex !important; }   /* plus faible que les règles qui cachent le bonjour (bio, projets) */
     /* En miroir du bonjour : cadran de 64 px (comme l'avatar) collé à la marge de droite, texte 16/24 à sa gauche, aligné à droite. */
-    html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { position: absolute !important; left: auto !important; right: 64px !important; top: 88px !important; width: auto; height: 64px; box-sizing: border-box; z-index: 1; background: none; padding: 0; border-radius: 0; flex-direction: row-reverse; align-items: center; gap: 16px; pointer-events: auto; cursor: default; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: normal; outline: none !important; box-shadow: none !important; rotate: none; scale: none; transform: none; }
+    html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { position: absolute !important; left: auto !important; right: var(--m) !important; top: 88px !important; width: auto; height: 64px; box-sizing: border-box; z-index: 1; background: none; padding: 0; border-radius: 0; flex-direction: row-reverse; align-items: center; gap: 16px; pointer-events: auto; cursor: default; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: normal; outline: none !important; box-shadow: none !important; rotate: none; scale: none; transform: none; }
     html body .stage .accueil-v2 .accueil-v2__horloge .horloge__cadran { width: 64px; height: 64px; }
     html body .stage .accueil-v2 .accueil-v2__horloge .horloge__texte { display: flex; flex-direction: column; justify-content: center; align-self: center; padding: 0; min-width: 0; text-align: right; }
     html body .stage .accueil-v2 .accueil-v2__horloge .horloge__ville { order: -1; color: #1C1917; }   /* la ville en noir d'abord, le fuseau en gris dessous, comme le bonjour */
@@ -12186,9 +12186,9 @@
 
   /* Avatar et cadran de l'horloge : la largeur d'une colonne de la grille (74 px à 1280). */
   @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .accueil-v2__photo { width: calc((100vw - 392px) / 12); height: calc((100vw - 392px) / 12); flex: none; }
-    html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { height: calc((100vw - 392px) / 12) !important; }
-    html body .stage .accueil-v2 .accueil-v2__horloge .horloge__cadran.horloge__cadran { width: calc((100vw - 392px) / 12); height: calc((100vw - 392px) / 12); }
+    html body .stage .accueil-v2 .accueil-v2__photo { width: calc((100vw - var(--hors)) / 12); height: calc((100vw - var(--hors)) / 12); flex: none; }
+    html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { height: calc((100vw - var(--hors)) / 12) !important; }
+    html body .stage .accueil-v2 .accueil-v2__horloge .horloge__cadran.horloge__cadran { width: calc((100vw - var(--hors)) / 12); height: calc((100vw - var(--hors)) / 12); }
     /* Les textes commencent (ou finissent) une gouttière plus loin : au bord de la colonne voisine. */
     html body .stage .accueil-v2 .accueil-v2__bonjour.accueil-v2__bonjour, html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { gap: 24px !important; column-gap: 24px !important; }
   }
@@ -12287,6 +12287,11 @@
   }
   /* Tablette : des lignes de texte plus courtes, pour la lecture. */
   @media (min-width: 768px) and (max-width: 1023px) { .profil .ab--mobile :is(.ab__texte, .ab__fin p) { max-width: 600px; } }
+
+  /* Marges latérales du site : 64 px, doublées (128 px) sur les grands écrans type iMac.
+     --hors = les deux marges + les 11 gouttières de 24 px ; une colonne = (100vw - --hors) / 12. */
+  :root { --m: 64px; --hors: calc(2 * var(--m) + 264px); }
+  @media (min-width: 1920px) { :root { --m: 128px; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
