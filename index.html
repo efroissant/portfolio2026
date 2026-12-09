@@ -23251,6 +23251,33 @@ moteurParcours(document.getElementById('doc-gvq'), {
   bouton.innerHTML = '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   bloc.append(bouton);
   let fini = false, minuterie = 0;
+  // Les sons, fabriqués sur place (Web Audio) : un petit clic de touche à chaque lettre, un « fffuit » à l'envoi.
+  // Le navigateur peut refuser le son tant qu'on n'a pas encore cliqué sur le site : la frappe reste alors muette.
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ac = null, bruit = null;
+  try { if (AC) { ac = new AC(); if (ac.state !== 'running') ac.resume().catch(() => {}); const n = ac.sampleRate; bruit = ac.createBuffer(1, n, n); const d = bruit.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } } catch (_) { ac = null; }
+  const muet = () => !ac || ac.state !== 'running' || html.classList.contains('son-coupe');
+  function souffle(t0, duree, filtre, f0, f1, q, v0) {
+    const src = ac.createBufferSource(); src.buffer = bruit; src.playbackRate.value = 0.8 + Math.random() * 0.4;
+    const f = ac.createBiquadFilter(); f.type = filtre; f.Q.value = q; f.frequency.setValueAtTime(f0, t0); if (f1 !== f0) f.frequency.exponentialRampToValueAtTime(f1, t0 + duree);
+    const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v0, t0 + Math.min(0.004, duree / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + duree);
+    src.connect(f).connect(g).connect(ac.destination); src.start(t0, Math.random() * 0.5); src.stop(t0 + duree + 0.02);
+  }
+  function toc(espace) {
+    if (muet()) return;
+    const t = ac.currentTime, h = espace ? 1600 : 2600 + Math.random() * 1600;
+    souffle(t, 0.028, 'bandpass', h, h, 1.4, 0.32);                    // le clic de la touche
+    souffle(t + 0.004, espace ? 0.07 : 0.045, 'lowpass', 600, 600, 0.7, 0.12);   // le petit choc sourd en dessous
+  }
+  function fuit() {
+    if (muet()) return;
+    const t = ac.currentTime;
+    souffle(t, 0.34, 'bandpass', 500, 3800, 1.2, 0.22);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(520, t + 0.05); o.frequency.exponentialRampToValueAtTime(1040, t + 0.2);
+    g.gain.setValueAtTime(0.0001, t + 0.05); g.gain.exponentialRampToValueAtTime(0.14, t + 0.07); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    o.connect(g).connect(ac.destination); o.start(t + 0.05); o.stop(t + 0.32);
+  }
   const attendre = (ms) => new Promise((r) => { minuterie = setTimeout(r, ms); });
   const libre = (oui) => curseur.classList.toggle('est-libre', oui);
   const lettres = (t) => Array.from(t);
@@ -23259,6 +23286,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     for (const c of lettres(t)) {
       if (fini) return;
       el.insertBefore(document.createTextNode(c), curseur);
+      toc(c === ' ');
       await attendre(c === ',' || c === ' ' ? 110 + Math.random() * 90 : 45 + Math.random() * 65);
     }
     libre(true);
@@ -23269,6 +23297,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
       if (fini) return;
       const t = el.firstChild; if (t && t.nodeType === 3) t.textContent = lettres(t.textContent).slice(0, -1).join('');
       if (t && t.nodeType === 3 && !t.textContent) t.remove();
+      toc(true);
       await attendre(32);
     }
     libre(true);
@@ -23278,6 +23307,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function terminer() {
     if (fini) return; fini = true; clearTimeout(minuterie);
     l1.textContent = final1; l2.textContent = final2; curseur.remove();
+    fuit();
     bouton.classList.add('est-pret', 'est-appuye');
     setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); html.classList.remove('intro-tape'); p.style.minWidth = ''; l2.style.minHeight = ''; }, 140);
     setTimeout(() => bouton.remove(), 600);
