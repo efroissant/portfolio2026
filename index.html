@@ -12255,6 +12255,38 @@
 
   /* La traînée de la bio ne s'affiche jamais sur la page Projets. */
   html body:has(#page-projets:not([hidden])) .stage .grimaces--bio { display: none !important; }
+
+  /* Bio sur mobile : la même page que sur grand écran (bulle, À propos, photo, contact),
+     recopiée dans le panneau mobile et ramenée sur une colonne. L'ancienne bio mobile est masquée. */
+  .profil .ab--mobile { display: none; }
+  @media (max-width: 1023px) {
+    html body .stage .profil .profil__bio { display: none !important; }
+    html body .stage .profil .ab--mobile { display: block; padding: 24px 0 32px; color: #161615; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; text-transform: none; letter-spacing: normal; }
+    .profil .ab--mobile p { margin: 0; }
+    .profil .ab--mobile :is(.ab__gris, .ab__texte > p:not(.ab__fort)) { color: #8A8784; }
+    .profil .ab--mobile .ab__bulle { display: flex; align-items: center; gap: 16px; margin-bottom: 64px; }
+    .profil .ab--mobile .ab__bulle img { flex: none; width: 64px; height: 64px; clip-path: circle(50%); object-fit: cover; object-position: 50% 20%; }
+    .profil .ab--mobile .ab__bulle p { display: flex; flex-direction: column; }
+    .profil .ab--mobile .ab__compteur { display: flex; align-items: center; gap: 8px; margin-bottom: 32px !important; }
+    .profil .ab--mobile .ab__compteur span { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
+    .profil .ab--mobile .ab__apropos { display: grid; gap: 48px; margin-bottom: 96px; }
+    .profil .ab--mobile .ab__apropos > .ab__compteur { margin-bottom: -16px !important; }
+    .profil .ab--mobile .ab__texte { display: grid; gap: 24px; }
+    .profil .ab--mobile .ab__fort { font-weight: 500; }
+    .profil .ab--mobile .ab__dispo { margin-top: 16px !important; color: #161615 !important; }
+    .profil .ab--mobile .ab__liens { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 8px !important; }
+    .profil .ab--mobile a { text-decoration: none !important; color: #161615; }
+    .profil .ab--mobile .ab__liens a { color: #8A8784 !important; }
+    .profil .ab--mobile .ab__photo { margin: 0; }
+    .profil .ab--mobile .ab__photo img { display: block; width: 100%; height: auto; }
+    .profil .ab--mobile .ab__fin { display: grid; justify-items: center; gap: 32px; padding: 32px 0; text-align: center; }
+    .profil .ab--mobile .ab__fin p { font-weight: 500; text-wrap: balance; }
+    .profil .ab--mobile .ab__fin .ab__gris { font-weight: 400; }
+    .profil .ab--mobile .ab__contact { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border: 1.5px solid #1C1917; border-radius: 999px; color: #1C1917 !important; }
+    .profil .ab--mobile .ab__contact:active { background: #1C1917; color: #FFFFFF !important; }
+  }
+  /* Tablette : des lignes de texte plus courtes, pour la lecture. */
+  @media (min-width: 768px) and (max-width: 1023px) { .profil .ab--mobile :is(.ab__texte, .ab__fin p) { max-width: 600px; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -23370,6 +23402,20 @@ moteurParcours(document.getElementById('doc-gvq'), {
     await attendre(450); if (fini) return;
     terminer();
   })();
+})();
+</script>
+<script>
+/* Bio mobile : on recopie la bio de grand écran (.ab) dans le panneau mobile, pour un seul contenu. */
+(function bioMobile() {
+  const source = document.querySelector('.bio2 .ab'), panneau = document.querySelector('aside.profil');
+  if (!source || !panneau || panneau.querySelector('.ab--mobile')) return;
+  const copie = source.cloneNode(true);
+  copie.classList.add('ab--mobile');
+  copie.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id'));
+  copie.querySelectorAll('[aria-labelledby]').forEach((e) => e.removeAttribute('aria-labelledby'));
+  copie.querySelectorAll('img').forEach((i) => { i.loading = 'lazy'; });
+  const bio = panneau.querySelector('.profil__bio');
+  if (bio) bio.after(copie); else panneau.appendChild(copie);
 })();
 </script>
 </body>
