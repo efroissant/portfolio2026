@@ -11984,11 +11984,11 @@
     /* Projets : la bulle au même endroit que le bonjour de l'accueil. */
     html body .page-projets.page-projets { padding-top: 88px; }
     /* Étude Shoppers : mêmes marges que l'accueil ; texte sur 6 colonnes centrées. */
-    html body #doc-loblaw .zn.zn { --zn-large: calc(100% - 2 * var(--marge-site)); --zn-etroit: calc((100% - var(--hors)) / 2 + 120px); }
+    html body #doc-loblaw .zn.zn { --zn-large: min(1296px, calc(100% - 2 * var(--marge-site)));   /* visuels à 1296 px au plus, centrés (comme Walkie d'Adam Perlis) */ --zn-etroit: calc((100% - var(--hors)) / 2 + 120px); }
     html body #doc-loblaw .zn .zn__tete.zn__tete { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
     html body #doc-loblaw .zn .zn__tete > .zn__tete-gauche { grid-column: 1 / span 7; }
     html body #doc-loblaw .zn .zn__tete > .zn__fiche { grid-column: 9 / span 4; }
-    html body #doc-loblaw .zn .zn__duo.zn__duo { gap: 24px; }
+    html body #doc-loblaw .zn .zn__duo.zn__duo { gap: 16px; }   /* paires : 2 × 640 px à pleine largeur */
   }
 
   @media (min-width: 1024px) {
