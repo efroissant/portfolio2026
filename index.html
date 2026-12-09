@@ -23273,10 +23273,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v0, t0 + Math.min(0.004, duree / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t0 + duree);
     src.connect(f).connect(g).connect(ac.destination); src.start(t0, Math.random() * 0.5); src.stop(t0 + duree + 0.02);
   }
-  // Le clavier : un vrai enregistrement (musique/clavier.m4a, une trentaine de frappes). On y repère chaque frappe,
+  // Le clavier : un vrai enregistrement (musique/clavier-doux.m4a, une trentaine de frappes). On y repère chaque frappe,
   // puis chaque lettre en joue une au hasard ; les plus fortes (la barre d'espace) servent aux espaces et à l'effacement.
   let frappes = null, grosses = null;
-  if (ac) fetch('musique/clavier.m4a').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, ko) => ac.decodeAudioData(b, ok, ko))).then((buf) => {
+  if (ac) fetch('musique/clavier-doux.m4a').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, ko) => ac.decodeAudioData(b, ok, ko))).then((buf) => {
     const d = buf.getChannelData(0), sr = buf.sampleRate, pas = Math.round(sr * 0.005), env = [];
     for (let i = 0; i < d.length; i += pas) { let m = 0; for (let j = i; j < Math.min(i + pas, d.length); j++) m = Math.max(m, Math.abs(d[j])); env.push(m); }
     const pic = Math.max(...env), debuts = [];
