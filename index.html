@@ -12214,11 +12214,6 @@
   .ligne-flip { display: block; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
 
 
-  /* La barre du haut se cache en remontant quand on descend, et redescend dès qu'on remonte (script « barreAuDefilement »). */
-  @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .accueil-v2__boutons.accueil-v2__boutons { transition: transform .6s cubic-bezier(.76, 0, .24, 1), top .5s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
-    html body .stage.barre-cachee:not(.menu-v2-ouvert) .accueil-v2 .accueil-v2__boutons.accueil-v2__boutons { top: -72px; opacity: 0; pointer-events: none; }
-  }
 </style>
 </head>
 <body>
@@ -22818,10 +22813,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function poserP(v) {
     const H = innerHeight, k = Math.min(1, pS / H);
     enHaut().forEach((el) => { el.style.transform = k > 0 ? 'translateY(' + (-k * 100).toFixed(3) + 'vh)' : ''; });
-    // La barre du haut ne bouge pas tant que l'avatar et la pendule montent vers elle ; dès qu'ils arrivent à sa hauteur,
-    // ils la poussent : les trois sortent de l'écran ensemble.
-    const barre = document.querySelector('.accueil-v2__boutons'), avatar = document.querySelector('.accueil-v2__bonjour');
-    if (barre && avatar) { const ecart = avatar.offsetTop - (barre.offsetTop - (parseFloat(barre.style.marginTop) || 0)), pousse = Math.max(0, k * H - ecart); barre.style.marginTop = pousse > 0 ? (-pousse).toFixed(1) + 'px' : ''; }
     zoneP.style.transform = 'translateY(' + ((1 - k) * 100).toFixed(3) + 'vh)';
     if (k > 0) dessinerP(v);
   }
@@ -23209,38 +23200,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
   }
   new MutationObserver(preparer).observe(page, { attributes: true, attributeFilter: ['hidden'] });
   preparer();
-})();
-</script>
-<script>
-/* La barre du haut : elle remonte et disparaît quand on descend (molette, pavé tactile ou défilement d'une page),
-   et redescend dès qu'on remonte. Elle reste toujours là quand le menu est ouvert. */
-(function barreAuDefilement() {
-  const stage = document.getElementById('stage');
-  if (!stage) return;
-  let cumul = 0, cachee = false;
-  const derniers = new WeakMap();
-  function sens(d) {
-    if (stage.classList.contains('menu-v2-ouvert')) { cumul = 0; montrer(true); return; }
-    if ((d > 0) !== (cumul > 0)) cumul = 0;   // changement de sens : on repart de zéro
-    cumul += d;
-    if (cumul > 24) montrer(false); else if (cumul < -8) montrer(true);
-  }
-  function montrer(oui) { if (cachee === !oui) return; cachee = !oui; stage.classList.toggle('barre-cachee', cachee); }
-  // Sur l'accueil, la molette fait monter le carrousel : là, c'est l'avatar et la pendule qui poussent la barre.
-  const accueil = () => !location.hash && !stage.classList.contains('bio-ouverte') && !stage.classList.contains('a-un-doc');
-  addEventListener('wheel', (e) => { if (accueil()) { cumul = 0; montrer(true); return; } if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) sens(e.deltaY); }, { passive: true, capture: true });
-  // Les pages qui défilent (projets, études de cas, bio) : on suit leur position, pour le défilement au clavier ou à la barre.
-  document.addEventListener('scroll', (e) => {
-    const el = e.target === document ? document.scrollingElement : e.target;
-    if (!el || typeof el.scrollTop !== 'number') return;
-    const avant = derniers.get(el), y = el.scrollTop; derniers.set(el, y);
-    if (avant === undefined) return;
-    if (y <= 0) { cumul = 0; montrer(true); return; }   // tout en haut : la barre revient
-    sens(y - avant);
-  }, { passive: true, capture: true });
-  // En changeant de page, la barre réapparaît.
-  addEventListener('hashchange', () => { cumul = 0; montrer(true); });
-  addEventListener('popstate', () => { cumul = 0; montrer(true); });
 })();
 </script>
 </body>
