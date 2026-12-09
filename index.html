@@ -12176,11 +12176,11 @@
     html body .stage.menu-v2-ouvert .accueil-v2 .accueil-v2__rond[data-v2="menu"].accueil-v2__rond.accueil-v2__rond { background: #1C1917; color: #FFFFFF; }
   }
 
-  /* ---------- blurb (colonnes 5 à 8 de la grille, carré) : neuf cubes de couleur, un arc-en-ciel qui passe en diagonale (du coin haut gauche au coin bas droit) ---------- */
+  /* ---------- blurb (colonnes 6 et 7 de la grille, carré) : neuf cubes de couleur, un arc-en-ciel qui passe en diagonale (du coin haut gauche au coin bas droit) ---------- */
   @property --teinte { syntax: '<number>'; inherits: true; initial-value: 0; }
   .accueil-v2__blurb { display: none; }
   @media (min-width: 1024px) {
-    html body .stage .accueil-v2 .accueil-v2__blurb { --blurb: calc(4 * (100vw - 392px) / 12 + 72px); display: block; position: absolute; left: 50%; top: 50%; width: var(--blurb); height: var(--blurb); margin: calc(var(--blurb) / -2) 0 0 calc(var(--blurb) / -2); z-index: 1; pointer-events: none; animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .4s backwards; }
+    html body .stage .accueil-v2 .accueil-v2__blurb { --blurb: calc(2 * (100vw - 392px) / 12 + 24px); display: block; position: absolute; left: 50%; top: 50%; width: var(--blurb); height: var(--blurb); margin: calc(var(--blurb) / -2) 0 0 calc(var(--blurb) / -2); z-index: 1; pointer-events: none; animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .4s backwards; }
     /* La toile WebGL couvre tout l'écran, centrée sur la grille : l'étirement peut partir loin vers la souris. */
     .blurb__toile { position: absolute; left: calc(var(--blurb) / 2 - 50vw); top: calc(var(--blurb) / 2 - 50vh); width: 100vw; height: 100vh; pointer-events: none; }
     .accueil-v2__blurb.est-gl .blurb { visibility: hidden; }
@@ -23199,7 +23199,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     mx += (cmx - mx) * 0.05; my += (cmy - my) * 0.05; k += (ck - k) * 0.05;
     cv *= 0.95; v += (cv - v) * 0.08;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(U.R, toile.width, toile.height); gl.uniform1f(U.D, dpr); gl.uniform1f(U.S, boite.offsetWidth || 368);
+    gl.uniform2f(U.R, toile.width, toile.height); gl.uniform1f(U.D, dpr); gl.uniform1f(U.S, boite.offsetWidth || 172);
     gl.uniform1f(U.T, (t - t0) / 1000); gl.uniform2f(U.M, mx, my); gl.uniform1f(U.K, k); gl.uniform1f(U.V, v);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
