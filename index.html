@@ -12226,12 +12226,12 @@
   .curseur-tape { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.2em; background: #1C1917; }
   .curseur-tape.est-libre { animation: curseur-clignote 1s steps(1) infinite; }
   @keyframes curseur-clignote { 50% { opacity: 0; } }
-  .envoyer-tape { flex: none; align-self: flex-end; display: grid; place-items: center; width: 48px; height: 48px; margin-left: 8px; padding: 0; border: 0; border-radius: 999px; background: #F2F1EF; color: #A8A29E; cursor: pointer;
-    transition: background .25s, color .25s, transform .15s cubic-bezier(.22, 1, .36, 1), opacity .4s; animation: bonjour-arrivee .8s cubic-bezier(.22, 1, .36, 1) .25s backwards; }
-  html body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #1C1917; }   /* le bonjour : les deux lignes en noir */
+  .envoyer-tape { position: absolute; left: calc((100vw - 392px) / 12 * 4 + 72px - 48px); bottom: 0; display: grid; place-items: center; width: 48px; height: 48px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #F2F1EF; color: #A8A29E; cursor: pointer;
+    transition: background .25s, color .25s, transform .12s ease-out, opacity .4s; }
+  html body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #1C1917; font-weight: inherit; }   /* le bonjour : les deux lignes en noir, même graisse */
   .envoyer-tape.est-pret { background: #1C1917; color: #FFFFFF; }
   .envoyer-tape.est-appuye { transform: scale(.86); }
-  .envoyer-tape.est-parti { opacity: 0; transform: scale(.6); pointer-events: none; }
+  .envoyer-tape.est-parti { opacity: 0; pointer-events: none; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -23242,8 +23242,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const [l1, l2] = p ? p.querySelectorAll(':scope > span') : [];
   if (!l1 || !l2) { html.classList.remove('intro-tape'); return; }
   const final1 = l1.textContent, final2 = l2.textContent;
-  // Le bloc garde la largeur du texte final : le bouton ne bouge pas pendant la frappe.
-  p.style.minWidth = p.offsetWidth + 'px';
   const h2 = l2.offsetHeight; l2.style.minHeight = h2 + 'px';   // la 2e ligne garde sa place : le bloc ne saute pas
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
   const curseur = document.createElement('span'); curseur.className = 'curseur-tape'; curseur.setAttribute('aria-hidden', 'true');
@@ -23309,7 +23307,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     l1.textContent = final1; l2.textContent = final2; curseur.remove();
     fuit();
     bouton.classList.add('est-pret', 'est-appuye');
-    setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); html.classList.remove('intro-tape'); p.style.minWidth = ''; l2.style.minHeight = ''; }, 140);
+    setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); html.classList.remove('intro-tape'); l2.style.minHeight = ''; }, 140);
     setTimeout(() => bouton.remove(), 600);
     ['pointerdown', 'keydown', 'wheel'].forEach((t) => removeEventListener(t, couper, true));
   }
