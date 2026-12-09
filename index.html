@@ -23253,7 +23253,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   bouton.innerHTML = '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   bloc.append(bouton);
   let fini = false, minuterie = 0;
-  // Les sons, fabriqués sur place (Web Audio) : un petit clic de touche à chaque lettre, un « fffuit » à l'envoi.
+  // Les sons, fabriqués sur place (Web Audio) : un petit clic de touche à chaque lettre, une touche plus forte à l'envoi.
   // Le navigateur peut refuser le son tant qu'on n'a pas encore cliqué sur le site : la frappe reste alors muette.
   const AC = window.AudioContext || window.webkitAudioContext;
   let ac = null, bruit = null;
@@ -23277,10 +23277,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
     frappes = { buf, liste: liste.filter((x) => !x.fort) }; grosses = liste.filter((x) => x.fort);
     if (!grosses.length) grosses = frappes.liste;
   }).catch(() => {});
-  function frappe(espace) {
+  function frappe(espace, fort) {
     const choix = espace ? grosses : frappes.liste, f = choix[Math.floor(Math.random() * choix.length)], t = ac.currentTime;
     const src = ac.createBufferSource(); src.buffer = frappes.buf; src.playbackRate.value = 0.96 + Math.random() * 0.08;
-    const g = ac.createGain(), v = f.gain * 0.9; g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + f.duree - 0.012); g.gain.linearRampToValueAtTime(0, t + f.duree);
+    const g = ac.createGain(), v = f.gain * (fort ? 1.8 : 0.9); g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + f.duree - 0.012); g.gain.linearRampToValueAtTime(0, t + f.duree);
     src.connect(g).connect(ac.destination); src.start(t, f.t, f.duree + 0.01);
   }
   function toc(espace) {
@@ -23289,15 +23289,6 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const t = ac.currentTime, h = espace ? 1600 : 2600 + Math.random() * 1600;
     souffle(t, 0.028, 'bandpass', h, h, 1.4, 0.32);                    // le clic de la touche
     souffle(t + 0.004, espace ? 0.07 : 0.045, 'lowpass', 600, 600, 0.7, 0.12);   // le petit choc sourd en dessous
-  }
-  function fuit() {
-    if (muet()) return;
-    const t = ac.currentTime;
-    souffle(t, 0.34, 'bandpass', 500, 3800, 1.2, 0.22);
-    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
-    o.frequency.setValueAtTime(520, t + 0.05); o.frequency.exponentialRampToValueAtTime(1040, t + 0.2);
-    g.gain.setValueAtTime(0.0001, t + 0.05); g.gain.exponentialRampToValueAtTime(0.14, t + 0.07); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-    o.connect(g).connect(ac.destination); o.start(t + 0.05); o.stop(t + 0.32);
   }
   const attendre = (ms) => new Promise((r) => { minuterie = setTimeout(r, ms); });
   const libre = (oui) => curseur.classList.toggle('est-libre', oui);
@@ -23328,7 +23319,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function terminer() {
     if (fini) return; fini = true; clearTimeout(minuterie);
     l1.textContent = final1; l2.textContent = final2; curseur.remove();
-    fuit();
+    if (!muet()) { if (frappes && frappes.liste.length) frappe(true, true); else toc(true); }   // l'envoi : juste une touche, frappée plus fort
     bouton.classList.add('est-pret', 'est-appuye');
     setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); }, 140);
     setTimeout(() => {
