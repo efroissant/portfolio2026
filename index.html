@@ -12182,6 +12182,15 @@
     html body .stage .accueil-v2 :is(.accueil-v2__bonjour p > span, .accueil-v2__intro p, .accueil-v2__chiffres dt) { transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
     html body .stage .accueil-v2 :is(.accueil-v2__bonjour span, .accueil-v2__intro p, .accueil-v2__chiffres dt)[dir="rtl"] { text-align: left; unicode-bidi: plaintext; }
   }
+
+  /* Avatar et cadran de l'horloge : la largeur d'une colonne de la grille (74 px à 1280). */
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .accueil-v2__photo { width: calc((100vw - 392px) / 12); height: calc((100vw - 392px) / 12); flex: none; }
+    html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { height: calc((100vw - 392px) / 12) !important; }
+    html body .stage .accueil-v2 .accueil-v2__horloge .horloge__cadran.horloge__cadran { width: calc((100vw - 392px) / 12); height: calc((100vw - 392px) / 12); }
+    /* Les textes commencent (ou finissent) une gouttière plus loin : au bord de la colonne voisine. */
+    html body .stage .accueil-v2 .accueil-v2__bonjour.accueil-v2__bonjour, html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { gap: 24px !important; column-gap: 24px !important; }
+  }
 </style>
 </head>
 <body>
