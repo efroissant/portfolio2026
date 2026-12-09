@@ -12214,6 +12214,9 @@
   .ligne-flip { display: block; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; }
 
 
+
+  /* L'œil de la nav du carrousel cligne depuis son centre. */
+  .ap__oeil { transform-box: fill-box; transform-origin: 50% 50%; }
 </style>
 </head>
 <body>
@@ -22785,11 +22788,18 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const ic = (d) => '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">' + d + '</svg>';
     const tr = 'fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"';
     navP.innerHTML = '<button type="button" class="ap__bouton" data-ap="-1" aria-label="Projet précédent">' + ic('<path d="M13 8H3m4-4L3 8l4 4" ' + tr + '/>') + '</button>' +
-      '<button type="button" class="ap__bouton ap__bouton--large" data-ap="0" aria-label="Ouvrir le projet">' + ic('<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" ' + tr + '/><circle cx="8" cy="8" r="2" fill="currentColor"/>') + '</button>' +
+      '<button type="button" class="ap__bouton ap__bouton--large" data-ap="0" aria-label="Ouvrir le projet">' + ic('<g class="ap__oeil"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" ' + tr + '/><circle cx="8" cy="8" r="2" fill="currentColor"/></g>') + '</button>' +
       '<button type="button" class="ap__bouton" data-ap="1" aria-label="Projet suivant">' + ic('<path d="M3 8h10M9 4l4 4-4 4" ' + tr + '/>') + '</button>';
     legP = document.createElement('div'); legP.className = 'ap__legende'; legP.innerHTML = '<b></b><span></span>';
     zoneP.append(toile, navP, legP);
-    navP.addEventListener('click', (e) => { const b = e.target.closest('[data-ap]'); if (!b) return; const k = +b.dataset.ap; if (k) allerP(k); else ouvrirP(); });
+    navP.addEventListener('click', (e) => { const b = e.target.closest('[data-ap]'); if (!b) return; const k = +b.dataset.ap; if (k) { allerP(k); cligner(); } else ouvrirP(); });
+    // À chaque flèche, l'œil du milieu cligne une fois : la paupière se ferme vite et se rouvre un peu plus lentement.
+    function cligner() {
+      const o = navP.querySelector('.ap__oeil');
+      if (!o || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      o.getAnimations().forEach((a) => a.cancel());
+      o.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.08)', offset: 0.4 }, { transform: 'scaleY(1)' }], { duration: 260, easing: 'ease-in-out' });
+    }
     // Glisser pour faire défiler ; un simple clic sur la vignette du centre l'ouvre.
     let x0 = null, xd = 0, bouge = false;
     toile.addEventListener('pointerdown', (e) => { x0 = e.clientX; xd = pXT; bouge = false; toile.setPointerCapture(e.pointerId); toile.classList.add('est-saisi'); });
