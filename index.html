@@ -12241,6 +12241,12 @@
   .passer-intro { position: fixed; left: 50%; bottom: 32px; z-index: 2147483000; transform: translateX(-50%); padding: 8px; border: 0; background: none; color: #C9C5C1; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color .2s, opacity .4s; }
   .passer-intro:hover { color: #8A8784; }
   .passer-intro.est-parti { opacity: 0; pointer-events: none; }
+
+  /* Les boutons des deux barres se chevauchent de 4 px ; celui qu'on survole passe devant. */
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond + .accueil-v2__rond, html body .ap__nav > .ap__bouton + .ap__bouton { margin-left: -4px !important; }
+    html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond:is(:hover, :focus-visible), html body .ap__nav > .ap__bouton:is(:hover, :focus-visible) { position: relative; z-index: 1; }
+  }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
