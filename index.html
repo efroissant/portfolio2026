@@ -23288,15 +23288,15 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function frappe(espace, fort) {
     const choix = espace ? grosses : frappes.liste, f = choix[Math.floor(Math.random() * choix.length)], t = ac.currentTime;
     const src = ac.createBufferSource(); src.buffer = frappes.buf; src.playbackRate.value = 0.96 + Math.random() * 0.08;
-    const g = ac.createGain(), v = f.gain * (fort ? 0.5 : 0.25);   // subtil : en fond, à peine audible g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + f.duree - 0.012); g.gain.linearRampToValueAtTime(0, t + f.duree);
+    const g = ac.createGain(), v = f.gain * (fort ? 0.25 : 0.12);   // subtil : en fond, à peine audible g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + f.duree - 0.012); g.gain.linearRampToValueAtTime(0, t + f.duree);
     src.connect(g).connect(ac.destination); src.start(t, f.t, f.duree + 0.01);
   }
   function toc(espace) {
     if (muet()) return;
     if (frappes && frappes.liste.length) { frappe(espace); return; }
     const t = ac.currentTime, h = espace ? 1600 : 2600 + Math.random() * 1600;
-    souffle(t, 0.028, 'bandpass', h, h, 1.4, 0.09);                    // le clic de la touche
-    souffle(t + 0.004, espace ? 0.07 : 0.045, 'lowpass', 600, 600, 0.7, 0.035);   // le petit choc sourd en dessous
+    souffle(t, 0.028, 'bandpass', h, h, 1.4, 0.045);                    // le clic de la touche
+    souffle(t + 0.004, espace ? 0.07 : 0.045, 'lowpass', 600, 600, 0.7, 0.018);   // le petit choc sourd en dessous
   }
   const attendre = (ms) => new Promise((r) => { minuterie = setTimeout(r, ms); });
   const libre = (oui) => curseur.classList.toggle('est-libre', oui);
