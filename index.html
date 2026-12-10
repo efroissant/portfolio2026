@@ -23348,7 +23348,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const passer = document.createElement('button'); passer.type = 'button'; passer.className = 'passer-intro'; passer.textContent = 'Skip intro';
   document.body.append(passer);
   let fini = false, minuterie = 0;
-  const sonArrivee = new Audio('musique/chargement.m4a'); sonArrivee.preload = 'auto'; sonArrivee.volume = 0.6;   // joué quand l'accueil apparaît
+  const sonArrivee = new Audio('musique/arrivee.m4a'); sonArrivee.preload = 'auto'; sonArrivee.volume = 0.6;   // joué quand l'accueil apparaît
   // Les sons, fabriqués sur place (Web Audio) : un petit clic de touche à chaque lettre, une touche plus forte à l'envoi.
   // Le navigateur peut refuser le son tant qu'on n'a pas encore cliqué sur le site : la frappe reste alors muette.
   const AC = window.AudioContext || window.webkitAudioContext;
