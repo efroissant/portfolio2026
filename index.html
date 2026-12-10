@@ -23493,7 +23493,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
 })();
 </script>
 <script>
-/* Les boutons ronds de la nav (accueil, menu, grille) : un petit « tic » à chaque survol, pour chacun des boutons.
+/* Les boutons ronds de la nav (accueil, menu, grille) et les liens du menu (Accueil, Projets, Bio, Contact) : un petit « tic » à chaque survol.
    Web Audio : le son part sans délai et peut se superposer quand on passe vite d'un bouton à l'autre.
    Le navigateur garde le son muet tant qu'on n'a pas encore cliqué ou tapé sur le site. */
 (function ticNav() {
@@ -23510,7 +23510,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   ['pointerdown', 'keydown', 'touchstart'].forEach((g) => addEventListener(g, preparer, { capture: true, passive: true }));
   let dernier = null;
   document.addEventListener('pointerover', (e) => {
-    const b = e.target.closest && e.target.closest('.accueil-v2__rond');
+    const b = e.target.closest && e.target.closest('.accueil-v2__rond, .menu-v2__liste a');   // boutons ronds et liens du menu
     if (b === dernier) return;
     dernier = b;
     if (!b || e.pointerType === 'touch' || document.documentElement.classList.contains('son-coupe')) return;
