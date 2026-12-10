@@ -23446,7 +23446,11 @@ moteurParcours(document.getElementById('doc-gvq'), {
         bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = '';
         sortie.cancel();
         if (!html.classList.contains('son-coupe')) { sonArrivee.currentTime = 0; sonArrivee.play().catch(() => {}); }   // la flèche est partie, l'accueil apparaît
-        bloc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
+        // L'avatar et le texte montent comme les autres éléments de l'accueil (même mouvement, même rythme).
+        const monte = [{ opacity: 0, transform: 'translateY(16px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
+        [[bloc.querySelector('.accueil-v2__photo'), 250], [l1, 320], [l2, 400]].forEach(([el, d]) => {
+          if (el) el.animate(monte, { duration: 1000, delay: d, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
+        });
       };
     }, 300);
     ['pointerdown', 'keydown', 'wheel'].forEach((t) => removeEventListener(t, couper, true));
