@@ -12358,6 +12358,8 @@
   .pp__ecran.pp__ecran { border-radius: var(--r-visuel); }
   /* Études : la page commence 8 px sous les boutons du haut (16 + 48 + 8), rien ne passe dessous. */
   @media (min-width: 1024px) { html body .stage.stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc.doc.doc:not(#_):not(#_):not(#_) { top: 72px !important; bottom: 0 !important; height: auto !important; } }
+  /* Starter screen : l'ondulation au clic de la flèche. */
+  .ondulation-envoi { position: fixed; z-index: 100; box-sizing: border-box; border: 1.5px solid #1C1917; border-radius: 999px; pointer-events: none; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -23672,6 +23674,16 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
     if (!muet()) { if (frappes && frappes.liste.length) frappe(true, true); else toc(true); }   // l'envoi : juste une touche, frappée plus fort
     bouton.classList.add('est-pret', 'est-appuye');
     setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); }, 140);
+    // Une petite ondulation part de la flèche : deux cercles fins qui s'élargissent et s'effacent.
+    const rb = bouton.getBoundingClientRect();
+    if (rb.width && !matchMedia('(prefers-reduced-motion: reduce)').matches) [[0, 2.4], [110, 3.4]].forEach(([delai, taille]) => {
+      const o = document.createElement('span'); o.className = 'ondulation-envoi';
+      o.style.cssText = 'left:' + (rb.left + rb.width / 2) + 'px;top:' + (rb.top + rb.height / 2) + 'px;width:' + rb.width + 'px;height:' + rb.height + 'px';
+      document.body.append(o);
+      o.animate([{ transform: 'translate(-50%, -50%) scale(1)' }, { transform: 'translate(-50%, -50%) scale(' + taille + ')' }],
+        { duration: 800, delay: delai, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' });
+      o.animate([{ opacity: 0.5 }, { opacity: 0 }], { duration: 800, delay: delai, easing: 'linear', fill: 'both' }).onfinish = () => o.remove();
+    });
     // Tout s'efface, puis l'accueil réapparaît d'un coup, le bonjour à sa place en haut à gauche.
     setTimeout(() => {
       const sortie = bloc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
