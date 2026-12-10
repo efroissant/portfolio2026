@@ -12228,7 +12228,8 @@
   @keyframes curseur-clignote { 50% { opacity: 0; } }
   .envoyer-tape { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #F2F1EF; color: #A8A29E; cursor: pointer;
     transition: background .25s, color .25s, transform .12s ease-out, opacity .4s; }
-  html body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #1C1917; font-weight: inherit; }   /* le bonjour : les deux lignes en noir, même graisse */
+  html body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #8A8784; font-weight: inherit; }   /* le bonjour : 1re ligne en noir, 2e en gris, même graisse */
+  html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #1C1917; }   /* l'écran de départ garde ses deux lignes en noir */
   .envoyer-tape.est-pret { background: #1C1917; color: #FFFFFF; }
   .envoyer-tape.est-appuye { transform: scale(.86); }
   .envoyer-tape.est-parti { opacity: 0; pointer-events: none; }
