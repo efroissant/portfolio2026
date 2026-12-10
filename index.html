@@ -23485,5 +23485,35 @@ moteurParcours(document.getElementById('doc-gvq'), {
   if (bio) bio.after(copie); else panneau.appendChild(copie);
 })();
 </script>
+<script>
+/* Les boutons ronds de la nav (accueil, menu, grille) : un petit « tic » à chaque survol, pour chacun des boutons.
+   Web Audio : le son part sans délai et peut se superposer quand on passe vite d'un bouton à l'autre.
+   Le navigateur garde le son muet tant qu'on n'a pas encore cliqué ou tapé sur le site. */
+(function ticNav() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  let ac = null, tampon = null, charge = null;
+  function preparer() {
+    if (!ac) ac = new AC();
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    if (!charge) charge = fetch('musique/tick.m4a').then((r) => r.arrayBuffer())
+      .then((b) => new Promise((ok, ko) => ac.decodeAudioData(b, ok, ko))).then((t) => { tampon = t; }).catch(() => {});
+  }
+  preparer();   // le son est chargé dès l'arrivée : le premier survol n'attend pas
+  ['pointerdown', 'keydown', 'touchstart'].forEach((g) => addEventListener(g, preparer, { capture: true, passive: true }));
+  let dernier = null;
+  document.addEventListener('pointerover', (e) => {
+    const b = e.target.closest && e.target.closest('.accueil-v2__rond');
+    if (b === dernier) return;
+    dernier = b;
+    if (!b || e.pointerType === 'touch' || document.documentElement.classList.contains('son-coupe')) return;
+    preparer();
+    if (!tampon || ac.state !== 'running') return;
+    const src = ac.createBufferSource(), g = ac.createGain();
+    src.buffer = tampon; g.gain.value = 0.5;
+    src.connect(g).connect(ac.destination); src.start();
+  });
+})();
+</script>
 </body>
 </html>
