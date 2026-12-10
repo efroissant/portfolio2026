@@ -23600,7 +23600,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   const passer = document.createElement('button'); passer.type = 'button'; passer.className = 'passer-intro'; passer.textContent = 'Skip intro';
   document.body.append(passer);
   let fini = false, minuterie = 0;
-  const sonEnvoi = new Audio('musique/envoi.m4a'); sonEnvoi.preload = 'auto'; sonEnvoi.volume = 0.8;   // la flèche du starter screen
+  const sonEnvoi = new Audio('musique/envoi.m4a'); sonEnvoi.preload = 'auto'; sonEnvoi.volume = 0.25;   // la flèche du starter screen
   // Les sons, fabriqués sur place (Web Audio) : un petit clic de touche à chaque lettre, une touche plus forte à l'envoi.
   // Le navigateur peut refuser le son tant qu'on n'a pas encore cliqué sur le site : la frappe reste alors muette.
   const AC = window.AudioContext || window.webkitAudioContext;
