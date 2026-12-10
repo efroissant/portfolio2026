@@ -20074,7 +20074,7 @@ document.querySelectorAll('.dossier--cartes').forEach((d) => {
   });
   // Le son de la pendule : il tourne en boucle tant qu'elle s'affole (les textes changent), et s'éteint en douceur à la sortie.
   const sonPendule = new Audio('musique/pendule.m4a'); sonPendule.loop = true; sonPendule.preload = 'auto';
-  const VOL_PENDULE = 0.5; let fondu = 0;
+  const VOL_PENDULE = 0.85; let fondu = 0;
   el.addEventListener('pointerenter', () => {
     if (calme() || document.documentElement.classList.contains('son-coupe')) return;
     clearInterval(fondu); sonPendule.volume = VOL_PENDULE; sonPendule.currentTime = 0; sonPendule.play().catch(() => {});
@@ -23510,7 +23510,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     preparer();
     if (!tampon || ac.state !== 'running') return;
     const src = ac.createBufferSource(), g = ac.createGain();
-    src.buffer = tampon; g.gain.value = 0.5;
+    src.buffer = tampon; g.gain.value = 0.35;
     src.connect(g).connect(ac.destination); src.start();
   });
 })();
