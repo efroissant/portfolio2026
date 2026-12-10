@@ -22914,10 +22914,29 @@ moteurParcours(document.getElementById('doc-gvq'), {
     zoneP.style.transform = 'translateY(' + ((1 - k) * 100).toFixed(3) + 'vh)';
     if (k > 0) dessinerP(v);
   }
+  // Le son de roulette : il part quand les vignettes se mettent à défiler et s'éteint en fondu quand elles s'arrêtent.
+  const roulette = new Audio('musique/roulette.m4a'); roulette.preload = 'auto';
+  const VOL_ROULETTE = 0.5; let rouletteJoue = false, rouletteFondu = 0;
+  roulette.addEventListener('ended', () => { rouletteJoue = false; });   // fini tout seul : il pourra repartir au prochain défilement
+  function rouletteDemarre() {
+    if (document.documentElement.classList.contains('son-coupe')) return;
+    clearInterval(rouletteFondu); rouletteFondu = 0; roulette.volume = VOL_ROULETTE;
+    if (rouletteJoue) return;
+    rouletteJoue = true; roulette.currentTime = 0; roulette.play().catch(() => { rouletteJoue = false; });
+  }
+  function rouletteArrete() {
+    if (!rouletteJoue || rouletteFondu) return;
+    let pas = 12;   // compté à part : sur iPhone le volume ne se règle pas, le son s'arrête quand même
+    rouletteFondu = setInterval(() => {
+      if (--pas <= 0) { clearInterval(rouletteFondu); rouletteFondu = 0; roulette.pause(); rouletteJoue = false; roulette.volume = VOL_ROULETTE; }
+      else roulette.volume = VOL_ROULETTE * pas / 12;
+    }, 25);
+  }
   function boucleP() {
     pS += (pT - pS) * 0.12; if (Math.abs(pT - pS) < 0.5) pS = pT;
     const avant = pX;
     pX += (pXT - pX) * 0.085; if (Math.abs(pXT - pX) < 0.3) pX = pXT;
+    if (Math.abs(pX - avant) > 0.5) rouletteDemarre(); else if (pX === pXT) rouletteArrete();
     poserP(pX - avant);
     pRaf = (pS !== pT || pX !== pXT) ? requestAnimationFrame(boucleP) : 0;
   }
@@ -22934,7 +22953,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     return true;
   }
   // En quittant l'accueil (bio, étude, menu), on remet tout en place.
-  function remettreP() { if (!zoneP || estAccueil()) return; cancelAnimationFrame(pRaf); pRaf = 0; pT = pS = 0; poserP(0); }
+  function remettreP() { if (!zoneP || estAccueil()) return; rouletteArrete(); cancelAnimationFrame(pRaf); pRaf = 0; pT = pS = 0; poserP(0); }
   new MutationObserver(remettreP).observe(stage, { attributes: true, attributeFilter: ['class'] });
   addEventListener('hashchange', remettreP); addEventListener('popstate', () => setTimeout(remettreP, 0));
   // La bio ouverte ou fermée autrement (menu, liens) : on se met d'accord.
