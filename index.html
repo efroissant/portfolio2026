@@ -20072,6 +20072,20 @@ document.querySelectorAll('.dossier--cartes').forEach((d) => {
     });
     setTimeout(() => { aiguilles.forEach((g) => { g.a.style.transition = ''; }); affole = false; tic(); }, 680);
   });
+  // Le son de la pendule : il tourne en boucle tant qu'elle s'affole (les textes changent), et s'éteint en douceur à la sortie.
+  const sonPendule = new Audio('musique/pendule.m4a'); sonPendule.loop = true; sonPendule.preload = 'auto';
+  const VOL_PENDULE = 0.5; let fondu = 0;
+  el.addEventListener('pointerenter', () => {
+    if (calme() || document.documentElement.classList.contains('son-coupe')) return;
+    clearInterval(fondu); sonPendule.volume = VOL_PENDULE; sonPendule.currentTime = 0; sonPendule.play().catch(() => {});
+  });
+  el.addEventListener('pointerleave', () => {
+    clearInterval(fondu);
+    let pas = 8;   // compté à part : sur iPhone le volume ne se règle pas, le son s'arrête quand même
+    fondu = setInterval(() => {
+      if (--pas <= 0) { clearInterval(fondu); sonPendule.pause(); sonPendule.volume = VOL_PENDULE; } else sonPendule.volume = VOL_PENDULE * pas / 8;
+    }, 25);
+  });
 
   // Comme les photos (Frame 35) : survol = filet bleu ; clic = sélection avec
   // le nom, les carrés pour agrandir, les ronds pour arrondir, la rotation
