@@ -12356,6 +12356,8 @@
     html body .stage #doc-loblaw.doc .zn .zn__duo .zn__panneau--demo > :is(.dose, .sexe):not(#_):not(#_) { height: auto; }
   }
   .pp__ecran.pp__ecran { border-radius: var(--r-visuel); }
+  /* Études : la page commence 8 px sous les boutons du haut (16 + 48 + 8), rien ne passe dessous. */
+  @media (min-width: 1024px) { html body .stage.stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc.doc.doc:not(#_):not(#_):not(#_) { top: 72px !important; bottom: 0 !important; height: auto !important; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
