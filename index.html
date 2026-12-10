@@ -22891,7 +22891,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     // Glisser pour faire défiler ; un simple clic sur la vignette du centre l'ouvre.
     let x0 = null, xd = 0, bouge = false;
     toile.addEventListener('pointerdown', (e) => { x0 = e.clientX; xd = pXT; bouge = false; toile.setPointerCapture(e.pointerId); toile.classList.add('est-saisi'); });
-    toile.addEventListener('pointermove', (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) bouge = true; pXT = xd - dx * 1.4; demarrerP(); });
+    toile.addEventListener('pointermove', (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { bouge = true; glisseP = true; } pXT = xd - dx * 1.4; demarrerP(); });
     toile.addEventListener('pointerup', (e) => {
       if (x0 === null) return; toile.classList.remove('est-saisi'); x0 = null;
       if (bouge) { pXT = Math.round(pXT / pasP()) * pasP(); demarrerP(); return; }
@@ -22916,7 +22916,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   }
   // Le son de roulette : il part quand les vignettes se mettent à défiler et s'éteint en fondu quand elles s'arrêtent.
   const roulette = new Audio('musique/roulette.m4a'); roulette.preload = 'auto';
-  const VOL_ROULETTE = 0.5; let rouletteJoue = false, rouletteFondu = 0;
+  const VOL_ROULETTE = 0.5; let rouletteJoue = false, rouletteFondu = 0, glisseP = false;   // glisseP : seul le glisser à la souris ou au doigt fait tourner la roulette
   roulette.addEventListener('ended', () => { rouletteJoue = false; });   // fini tout seul : il pourra repartir au prochain défilement
   function rouletteDemarre() {
     if (document.documentElement.classList.contains('son-coupe')) return;
@@ -22936,7 +22936,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     pS += (pT - pS) * 0.12; if (Math.abs(pT - pS) < 0.5) pS = pT;
     const avant = pX;
     pX += (pXT - pX) * 0.085; if (Math.abs(pXT - pX) < 0.3) pX = pXT;
-    if (Math.abs(pX - avant) > 0.5) rouletteDemarre(); else if (pX === pXT) rouletteArrete();
+    if (Math.abs(pX - avant) > 0.5) { if (glisseP) rouletteDemarre(); } else if (pX === pXT) { rouletteArrete(); glisseP = false; }
     poserP(pX - avant);
     pRaf = (pS !== pT || pX !== pXT) ? requestAnimationFrame(boucleP) : 0;
   }
