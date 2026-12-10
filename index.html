@@ -23344,7 +23344,8 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function frappe(espace, fort) {
     const choix = espace ? grosses : frappes.liste, f = choix[Math.floor(Math.random() * choix.length)], t = ac.currentTime;
     const src = ac.createBufferSource(); src.buffer = frappes.buf; src.playbackRate.value = 0.96 + Math.random() * 0.08;
-    const g = ac.createGain(), v = f.gain * (fort ? 0.25 : 0.12);   // subtil : en fond, à peine audible g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + f.duree - 0.012); g.gain.linearRampToValueAtTime(0, t + f.duree);
+    const g = ac.createGain(), v = f.gain * (fort ? 0.25 : 0.12);   // subtil : en fond, à peine audible
+    g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + f.duree - 0.012); g.gain.linearRampToValueAtTime(0, t + f.duree);
     src.connect(g).connect(ac.destination); src.start(t, f.t, f.duree + 0.01);
   }
   function toc(espace) {
@@ -23430,6 +23431,24 @@ moteurParcours(document.getElementById('doc-gvq'), {
   copie.querySelectorAll('img').forEach((i) => { i.loading = 'lazy'; });
   const bio = panneau.querySelector('.profil__bio');
   if (bio) bio.after(copie); else panneau.appendChild(copie);
+})();
+</script>
+<script>
+/* Son de chargement : joué une fois, quand toute la page (images, polices, vidéos) a fini de charger.
+   Les navigateurs bloquent souvent le son avant le premier geste : dans ce cas il part au premier clic ou à la première touche.
+   Rien ne joue si le son est coupé. */
+(function sonChargement() {
+  const son = new Audio('musique/chargement.m4a'); son.preload = 'auto'; son.volume = 0.6;
+  let joue = false;
+  const gestes = ['pointerdown', 'keydown', 'touchstart'];
+  function retirer() { gestes.forEach((g) => removeEventListener(g, essayer, true)); }
+  function essayer() {
+    if (joue) return;
+    if (document.documentElement.classList.contains('son-coupe')) { joue = true; retirer(); return; }
+    son.play().then(() => { joue = true; retirer(); }).catch(() => {});
+  }
+  function auChargement() { essayer(); gestes.forEach((g) => addEventListener(g, essayer, { capture: true, passive: true })); }
+  if (document.readyState === 'complete') auChargement(); else addEventListener('load', auChargement, { once: true });
 })();
 </script>
 </body>
