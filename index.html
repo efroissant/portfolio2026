@@ -23592,7 +23592,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const r = maison.getBoundingClientRect();
     bulle.style.left = Math.round(r.left + r.width / 2) + 'px'; bulle.style.top = Math.round(r.bottom + 14) + 'px';
     bulle.classList.remove('est-visible'); void bulle.offsetWidth; bulle.classList.add('est-visible');
-    clearTimeout(minuterie); minuterie = setTimeout(() => bulle.classList.remove('est-visible'), 2200);
+    clearTimeout(minuterie); minuterie = setTimeout(() => bulle.classList.remove('est-visible'), 1200);
   }, true);
   addEventListener('scroll', () => bulle.classList.remove('est-visible'), { passive: true });
 })();
