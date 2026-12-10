@@ -23147,7 +23147,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
     if (document.documentElement.classList.contains('son-coupe')) return;
     clearInterval(rouletteFondu); rouletteFondu = 0; roulette.volume = VOL_ROULETTE;
     if (rouletteJoue) return;
-    rouletteJoue = true; roulette.currentTime = 0; roulette.play().catch(() => { rouletteJoue = false; });
+    rouletteJoue = true; roulette.currentTime = 1; /* on saute la 1re seconde : un clic isolé */ roulette.play().catch(() => { rouletteJoue = false; });
   }
   function rouletteArrete(vite) {
     if (!rouletteJoue) return;
