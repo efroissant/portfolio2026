@@ -12290,8 +12290,8 @@
 
   /* Marges latérales du site : 64 px, doublées (128 px) sur les grands écrans type iMac.
      --hors = les deux marges + les 11 gouttières de 24 px ; une colonne = (100vw - --hors) / 12. */
-  :root { --marge-site: 64px; --hors: calc(2 * var(--marge-site) + 264px); }
-  @media (min-width: 1920px) { :root { --marge-site: 128px; } }
+  /* Comme Adam Perlis : la grille fait au plus 1 296 px de large, centrée ; au-delà, l'espace en plus va dans les marges. */
+  :root { --marge-site: max(64px, (100vw - 1296px) / 2); --hors: calc(2 * var(--marge-site) + 264px); }
   /* Grands écrans type iMac : le texte courant (16/24) passe en 18/28. */
   @media (min-width: 1920px) {
     html body :is(
