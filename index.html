@@ -21504,7 +21504,7 @@ document.addEventListener('click', (e) => {
       const r = el.getBoundingClientRect(), o = sexe.getBoundingClientRect();
       souris.style.transform = 'translate(' + Math.round(r.left - o.left + r.width * dx) + 'px,' + Math.round(r.top - o.top + r.height / 2) + 'px)';
     };
-    const clic = async () => { souris.classList.add('clic'); await attendre(160); souris.classList.remove('clic'); };
+    const clic = async () => { souris.classList.add('clic'); if (window.sonClicDemo) window.sonClicDemo(); await attendre(160); souris.classList.remove('clic'); };   // chaque appui du curseur fait « clic »
     while (visibles.has(sexe)) {
       remettre(); souris.classList.remove('visible');
       await attendre(1200); if (!visibles.has(sexe)) break;
@@ -23825,6 +23825,18 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
     }).catch(() => {});
   }
   ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, charger, { capture: true, passive: true }));
+  // Clic de souris des démos (formulaire patient) : le même son que les boutons du site, plus bas.
+  let clicBuf = null;
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, () => {
+    if (clicBuf || !ac) return; clicBuf = 'chargement';
+    fetch('musique/clic.m4a').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, ko) => ac.decodeAudioData(b, ok, ko))).then((b) => { clicBuf = b; }).catch(() => { clicBuf = null; });
+  }, { passive: true }));
+  window.sonClicDemo = () => {
+    if (!ac || !(clicBuf instanceof AudioBuffer) || ac.state !== 'running' || html.classList.contains('son-coupe')) return;
+    const src = ac.createBufferSource(); src.buffer = clicBuf;
+    const g = ac.createGain(); g.gain.value = 0.35;
+    src.connect(g).connect(ac.destination); src.start();
+  };
   window.sonFrappe = (espace) => {
     if (!ac || !frappes || ac.state !== 'running' || html.classList.contains('son-coupe')) return;
     const choix = espace ? frappes.fortes : frappes.douces, f = choix[Math.floor(Math.random() * choix.length)], t = ac.currentTime;
