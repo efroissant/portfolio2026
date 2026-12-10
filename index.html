@@ -23601,7 +23601,6 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   document.body.append(passer);
   let fini = false, minuterie = 0;
   const sonEnvoi = new Audio('musique/envoi.m4a'); sonEnvoi.preload = 'auto'; sonEnvoi.volume = 0.8;   // la flèche du starter screen
-  const sonArrivee = new Audio('musique/arrivee.m4a'); sonArrivee.preload = 'auto'; sonArrivee.volume = 0.6;   // joué quand l'accueil apparaît
   // Les sons, fabriqués sur place (Web Audio) : un petit clic de touche à chaque lettre, une touche plus forte à l'envoi.
   // Le navigateur peut refuser le son tant qu'on n'a pas encore cliqué sur le site : la frappe reste alors muette.
   const AC = window.AudioContext || window.webkitAudioContext;
@@ -23680,7 +23679,6 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
         l1.textContent = final1; l2.textContent = final2;   // l'accueil retrouve ses deux lignes
         bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = '';
         sortie.cancel();
-        if (!html.classList.contains('son-coupe')) { sonArrivee.currentTime = 0; sonArrivee.play().catch(() => {}); }   // la flèche est partie, l'accueil apparaît
         // L'avatar et le texte montent comme les autres éléments de l'accueil (même mouvement, même rythme).
         const monte = [{ opacity: 0, transform: 'translateY(16px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
         [[bloc.querySelector('.accueil-v2__photo'), 250], [l1, 320], [l2, 400]].forEach(([el, d]) => {
