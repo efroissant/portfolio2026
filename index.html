@@ -23357,6 +23357,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const [l1, l2] = p ? p.querySelectorAll(':scope > span') : [];
   if (!l1 || !l2) { html.classList.remove('intro-tape'); return; }
   const final1 = l1.textContent, final2 = l2.textContent;
+  const depart2 = 'Ceci est mon portfolio.';
   const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';   // la 2e ligne garde sa place : le bloc ne saute pas
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
   const curseur = document.createElement('span'); curseur.className = 'curseur-tape'; curseur.setAttribute('aria-hidden', 'true');
@@ -23435,7 +23436,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function terminer() {
     if (fini) return; fini = true; clearTimeout(minuterie);
     passer.classList.add('est-parti'); setTimeout(() => passer.remove(), 400);
-    l1.textContent = final1; l2.textContent = final2; curseur.remove();
+    l1.textContent = final1; l2.textContent = depart2; curseur.remove();   // la phrase de départ reste jusqu'au fondu
     if (!muet()) { if (frappes && frappes.liste.length) frappe(true, true); else toc(true); }   // l'envoi : juste une touche, frappée plus fort
     bouton.classList.add('est-pret', 'est-appuye');
     setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); }, 140);
@@ -23443,6 +23444,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     setTimeout(() => {
       const sortie = bloc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
       sortie.onfinish = () => {
+        l2.textContent = final2;   // l'accueil retrouve sa 2e ligne
         bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = '';
         sortie.cancel();
         if (!html.classList.contains('son-coupe')) { sonArrivee.currentTime = 0; sonArrivee.play().catch(() => {}); }   // la flèche est partie, l'accueil apparaît
@@ -23468,7 +23470,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     await attendre(150); if (fini) return;
     await taper(l1, final1.slice(debut.length)); if (fini) return;
     await attendre(120); if (fini) return;
-    await taper(l2, final2); if (fini) return;
+    await taper(l2, depart2); if (fini) return;   // l'écran de départ a sa propre 2e ligne ; l'accueil garde la sienne
     bouton.classList.add('est-pret');
     await attendre(450); if (fini) return;
     terminer();
