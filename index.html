@@ -11724,7 +11724,7 @@
     html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2 { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
     html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2 { display: none !important; }
     /* Sur la bio : seuls les boutons ronds restent (la maison ramène à l'accueil). */
-    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets) { display: none !important; }
+    html body .stage.bio-ouverte:not(.passage-bio) .accueil-v2 :is(.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__projets, .perso) { display: none !important; }
     html body .stage.pied-visible .accueil-v2 { translate: 0 calc(var(--pied, 0) * -100vh); }
     .accueil-v2 > * { pointer-events: auto; }
     .accueil-v2__bonjour { position: absolute; left: var(--marge-site); top: 88px; display: flex; align-items: center; gap: 16px; }
@@ -12304,6 +12304,40 @@
       .nav-index__nom
     ):not(#_) { font-size: 18px !important; line-height: 28px !important; }
   }
+
+  /* ===== Mini-Manu : la petite mascotte de l'accueil (en bas, au centre). Il suit la souris des yeux,
+     cligne, et parle dans une bulle quand on clique dessus. ===== */
+  .perso { display: none; }
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .perso { display: block; position: absolute; left: 50%; bottom: 64px; width: 104px; margin-left: -52px; z-index: 2;
+      animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .5s backwards; }
+    html.intro-tape body .stage .accueil-v2 .perso { visibility: hidden; animation: none; }
+    .perso__bouton { display: block; width: 104px; height: 114px; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .perso__bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 4px; border-radius: 16px; }
+    .perso__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .perso__tete { transform-origin: 60px 100px; animation: perso-souffle 3.2s ease-in-out infinite; }
+    .perso__bouton:hover .perso__tete { animation-play-state: paused; }
+    .perso__yeux { transition: transform .12s linear; }
+    .perso__oeil { transform-box: fill-box; transform-origin: center; transition: transform .08s ease; }
+    .perso.cligne .perso__oeil { transform: scaleY(.12); }
+    .perso__clin { opacity: 0; }
+    .perso__sourcils path { transition: transform .2s cubic-bezier(.22, 1, .36, 1); }
+    .perso__joues { opacity: .3; transition: opacity .3s; }
+    .perso__bouche { transform-box: fill-box; transform-origin: center; transition: ry .06s; }
+    .perso__bouton:hover .perso__sourcils path, .perso.surpris .perso__sourcils path { transform: translateY(-3px); }
+    .perso.clin .perso__oeil-d { opacity: 0; } .perso.clin .perso__clin { opacity: 1; }
+    .perso.timide .perso__joues { opacity: .7; }
+    .perso.saute .perso__svg { animation: perso-saut .5s cubic-bezier(.22, 1, .36, 1); }
+    @keyframes perso-souffle { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-1.5deg); } }
+    @keyframes perso-saut { 0% { transform: none; } 30% { transform: translateY(-14px) scale(1.04, .97); } 60% { transform: translateY(0) scale(1.03, .96); } 100% { transform: none; } }
+    .perso__bulle { position: absolute; left: 50%; bottom: calc(100% + 10px); width: max-content; max-width: 264px; margin: 0; padding: 10px 14px; transform: translateX(-50%) translateY(6px) scale(.96);
+      background: #FFFFFF; color: #1C1917; border-radius: 16px; box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .3), 0 0 0 1px rgba(0, 0, 0, .05);
+      font: 500 14px/20px "Geist", "Helvetica Neue", Arial, sans-serif; text-align: center; opacity: 0; pointer-events: none;
+      transition: opacity .2s ease, transform .3s cubic-bezier(.22, 1, .36, 1); }
+    .perso__bulle::after { content: ""; position: absolute; left: 50%; top: 100%; width: 12px; height: 12px; margin: -6px 0 0 -6px; background: #FFFFFF; transform: rotate(45deg); box-shadow: 1px 1px 0 rgba(0, 0, 0, .05); }
+    .perso.parle .perso__bulle { opacity: 1; transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .perso__tete, .perso.saute .perso__svg { animation: none !important; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -12859,6 +12893,40 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
       <div><dt>En boucle</dt><dd>City pop</dd></div>
       <div><dt>Décennies préférées</dt><dd>80s–90s</dd></div>
     </dl>
+    <div class="perso" aria-live="polite">
+      <p class="perso__bulle" role="status"></p>
+      <button type="button" class="perso__bouton" aria-label="Mini-Manu : clique pour qu’il te parle">
+        <svg class="perso__svg" viewBox="0 0 120 132" aria-hidden="true">
+          <g class="perso__corps">
+            <path d="M14 132 Q16 104 60 100 Q104 104 106 132 Z" fill="#1E2A44"/>
+            <path d="M44 103 Q60 116 76 103" fill="none" stroke="#2C3A5A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M52 108 v12 M68 108 v12" stroke="#E7E5E1" stroke-width="2" stroke-linecap="round"/>
+          </g>
+          <g class="perso__tete">
+            <rect x="51" y="86" width="18" height="16" rx="6" fill="#E3B08C"/>
+            <circle cx="26" cy="60" r="7" fill="#E3B08C"/><circle cx="94" cy="60" r="7" fill="#E3B08C"/>
+            <circle cx="60" cy="58" r="34" fill="#EDC1A0"/>
+            <g class="perso__cheveux" fill="#3B2A22">
+              <circle cx="34" cy="38" r="11"/><circle cx="46" cy="27" r="12"/><circle cx="60" cy="23" r="12"/><circle cx="74" cy="27" r="12"/><circle cx="86" cy="38" r="11"/>
+              <circle cx="27" cy="50" r="8"/><circle cx="93" cy="50" r="8"/><circle cx="40" cy="33" r="9"/><circle cx="80" cy="33" r="9"/><circle cx="54" cy="31" r="9"/><circle cx="67" cy="31" r="9"/>
+              <circle cx="66" cy="16" r="7"/><circle cx="50" cy="17" r="6"/>
+            </g>
+            <path class="perso__barbe" d="M27 60 Q27 99 60 100 Q93 99 93 60 Q88 79 60 81 Q32 79 27 60 Z" fill="#4A3428"/>
+            <ellipse class="perso__bouche" cx="60" cy="86" rx="6.5" ry="1.6" fill="#7A2E2E"/>
+            <path d="M47 80 Q60 73 73 80 Q60 77 47 80 Z" fill="#3B2A22"/>
+            <g class="perso__joues" fill="#E8796A"><circle cx="39" cy="70" r="5"/><circle cx="81" cy="70" r="5"/></g>
+            <g class="perso__sourcils" stroke="#3B2A22" stroke-width="3" stroke-linecap="round" fill="none">
+              <path class="perso__sourcil-g" d="M41 47 Q47 44 52 46"/><path class="perso__sourcil-d" d="M68 46 Q73 44 79 47"/>
+            </g>
+            <g class="perso__yeux" fill="#1C1917">
+              <ellipse class="perso__oeil perso__oeil-g" cx="47" cy="58" rx="3.6" ry="4.6"/>
+              <ellipse class="perso__oeil perso__oeil-d" cx="73" cy="58" rx="3.6" ry="4.6"/>
+              <path class="perso__clin" d="M68 59 Q73 54 78 59" fill="none" stroke="#1C1917" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
   </div>
   <!-- Le menu (grand écran) : un panneau blanc, la liste numérotée au centre. -->
   <div class="menu-v2" id="menu-v2" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
@@ -23526,6 +23594,74 @@ moteurParcours(document.getElementById('doc-gvq'), {
     src.buffer = tampon; g.gain.value = 0.35;
     src.connect(g).connect(ac.destination); src.start();
   });
+})();
+</script>
+<script>
+/* Mini-Manu : les yeux suivent la souris, il cligne de temps en temps, et à chaque clic il dit une phrase
+   dans une bulle, lettre par lettre, avec des petits bips (Web Audio, rien à télécharger). Le son coupé du site est respecté. */
+(function miniManu() {
+  const perso = document.querySelector('.perso');
+  if (!perso) return;
+  const bouton = perso.querySelector('.perso__bouton'), bulle = perso.querySelector('.perso__bulle');
+  const yeux = perso.querySelector('.perso__yeux'), bouche = perso.querySelector('.perso__bouche');
+  const PHRASES = [
+    ['Salut ! Moi, c’est Mini-Manu.', 'content'],
+    ['Le grand, à gauche ? C’est lui qui m’a imaginé.', 'clin'],
+    ['Encore ? J’adore qu’on me clique.', 'timide'],
+    ['Psst… survole la pendule, en haut à droite.', 'clin'],
+    ['Ses projets sont juste en dessous. Fais défiler !', 'content'],
+    ['Lille, Montréal… et maintenant ton écran.', 'surpris'],
+    ['De la city pop dans les oreilles, toujours.', 'content'],
+    ['Il est dispo dès maintenant. Écris-lui !', 'surpris'],
+  ];
+  let n = 0, gen = 0, ac = null, minuterieBulle = 0;
+  const muet = () => document.documentElement.classList.contains('son-coupe');
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // Les yeux suivent le pointeur (2,5 px au plus).
+  addEventListener('pointermove', (e) => {
+    const r = bouton.getBoundingClientRect(); if (!r.width) return;
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * .45), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300) * 2.5;
+    yeux.style.transform = 'translate(' + (dx / d * k).toFixed(2) + 'px,' + (dy / d * k).toFixed(2) + 'px)';
+  }, { passive: true });
+
+  // Il cligne des yeux toutes les 2 à 6 secondes (parfois deux fois de suite).
+  (function cligner() {
+    setTimeout(async () => {
+      perso.classList.add('cligne'); await pause(110); perso.classList.remove('cligne');
+      if (Math.random() < .25) { await pause(140); perso.classList.add('cligne'); await pause(110); perso.classList.remove('cligne'); }
+      cligner();
+    }, 2000 + Math.random() * 4000);
+  })();
+
+  function bip() {
+    if (muet()) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'square'; o.frequency.setValueAtTime(420 + Math.random() * 140, t);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.035, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + .06);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .07);
+    } catch (e) {}
+  }
+
+  async function parler() {
+    const moi = ++gen, [texte, humeur] = PHRASES[n++ % PHRASES.length];
+    perso.classList.remove('content', 'clin', 'timide', 'surpris', 'saute');
+    void perso.offsetWidth; perso.classList.add('saute', humeur, 'parle');
+    clearTimeout(minuterieBulle); bulle.textContent = '';
+    if (ac && ac.state === 'suspended') ac.resume();
+    const lettres = Array.from(texte);
+    for (let i = 0; i < lettres.length; i++) {
+      if (moi !== gen) return;
+      bulle.textContent += lettres[i];
+      if (lettres[i] !== ' ') { if (i % 2 === 0) bip(); bouche.setAttribute('ry', (2 + Math.random() * 3.5).toFixed(1)); }
+      await pause(/[.,!?…]/.test(lettres[i]) ? 140 : 32);
+    }
+    bouche.setAttribute('ry', '1.6');
+    minuterieBulle = setTimeout(() => { if (moi === gen) perso.classList.remove('parle', 'clin', 'timide', 'surpris'); }, 2600);
+  }
+  bouton.addEventListener('click', parler);
 })();
 </script>
 </body>
