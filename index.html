@@ -22892,8 +22892,10 @@ moteurParcours(document.getElementById('doc-gvq'), {
     let x0 = null, xd = 0, bouge = false;
     toile.addEventListener('pointerdown', (e) => { x0 = e.clientX; xd = pXT; bouge = false; toile.setPointerCapture(e.pointerId); toile.classList.add('est-saisi'); });
     toile.addEventListener('pointermove', (e) => { if (x0 === null) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { bouge = true; glisseP = true; } pXT = xd - dx * 1.4; demarrerP(); });
+    const lacheP = () => { if (glisseP) { glisseP = false; rouletteArrete(true); } };   // la roulette s'arrête dès qu'on lâche
+    toile.addEventListener('pointercancel', () => { lacheP(); x0 = null; toile.classList.remove('est-saisi'); });
     toile.addEventListener('pointerup', (e) => {
-      if (x0 === null) return; toile.classList.remove('est-saisi'); x0 = null;
+      if (x0 === null) return; toile.classList.remove('est-saisi'); x0 = null; lacheP();
       if (bouge) { pXT = Math.round(pXT / pasP()) * pasP(); demarrerP(); return; }
       const S = tailleP(), r = toile.getBoundingClientRect();
       if (Math.abs(e.clientX - r.left - r.width / 2) < S / 2 && Math.abs(e.clientY - r.top - centreYP()) < S / 2) ouvrirP();
@@ -22924,12 +22926,13 @@ moteurParcours(document.getElementById('doc-gvq'), {
     if (rouletteJoue) return;
     rouletteJoue = true; roulette.currentTime = 0; roulette.play().catch(() => { rouletteJoue = false; });
   }
-  function rouletteArrete() {
-    if (!rouletteJoue || rouletteFondu) return;
-    let pas = 12;   // compté à part : sur iPhone le volume ne se règle pas, le son s'arrête quand même
+  function rouletteArrete(vite) {
+    if (!rouletteJoue) return;
+    if (rouletteFondu) { if (!vite) return; clearInterval(rouletteFondu); rouletteFondu = 0; }
+    let pas = vite ? 4 : 12;   // au lâcher : fondu éclair de 100 ms   // compté à part : sur iPhone le volume ne se règle pas, le son s'arrête quand même
     rouletteFondu = setInterval(() => {
       if (--pas <= 0) { clearInterval(rouletteFondu); rouletteFondu = 0; roulette.pause(); rouletteJoue = false; roulette.volume = VOL_ROULETTE; }
-      else roulette.volume = VOL_ROULETTE * pas / 12;
+      else roulette.volume = VOL_ROULETTE * pas / (vite ? 4 : 12);
     }, 25);
   }
   function boucleP() {
