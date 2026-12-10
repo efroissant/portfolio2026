@@ -23567,7 +23567,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
 </script>
 <script>
 /* Arrivée : « Salut, moi c’est Emmanu » se tape lettre par lettre, « Emmanu » s'efface pour
-   « Manu ! », puis « Voici mon portfolio ! », puis le bouton Envoyer s'enfonce et le reste de l'accueil apparaît.
+   « Manu », puis « Voici mon portfolio ! », puis le bouton Envoyer s'enfonce et le reste de l'accueil apparaît.
    Un clic, une touche ou la molette font tout apparaître d'un coup. */
 (function bonjourTape() {
   const html = document.documentElement;
@@ -23576,7 +23576,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   const [l1, l2] = p ? p.querySelectorAll(':scope > span') : [];
   if (!l1 || !l2) { html.classList.remove('intro-tape'); return; }
   const final1 = l1.textContent, final2 = l2.textContent;
-  const depart1 = 'Salut, moi c’est Manu\u00a0!', depart2 = 'Voici mon portfolio\u00a0!';   // l'écran de départ a ses propres phrases ; l'accueil garde les siennes
+  const depart1 = 'Salut, moi c’est Manu', depart2 = 'Voici mon portfolio\u00a0!';   // l'écran de départ a ses propres phrases ; l'accueil garde les siennes
   const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';   // la 2e ligne garde sa place : le bloc ne saute pas
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
   const curseur = document.createElement('span'); curseur.className = 'curseur-tape'; curseur.setAttribute('aria-hidden', 'true');
