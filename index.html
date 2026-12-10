@@ -20067,10 +20067,10 @@ document.querySelectorAll('.dossier--cartes').forEach((d) => {
     const vrais = [((p.hour % 12) + p.minute / 60) * 30, (p.minute + p.second / 60) * 6, p.second * 6];
     aiguilles.forEach((g, i) => {
       const d = ((vrais[i] - g.angle) % 360 + 540) % 360 - 180;
-      g.a.style.transition = 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)';
+      g.a.style.transition = 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1)';   // même durée que le retour des textes
       g.a.style.transform = 'rotate(' + (g.angle + d).toFixed(1) + 'deg)';
     });
-    setTimeout(() => { aiguilles.forEach((g) => { g.a.style.transition = ''; }); affole = false; tic(); }, 680);
+    setTimeout(() => { aiguilles.forEach((g) => { g.a.style.transition = ''; }); affole = false; tic(); }, 320);
   });
   // Le son de la pendule : il tourne en boucle tant qu'elle s'affole (les textes changent), et s'éteint en douceur à la sortie.
   const sonPendule = new Audio('musique/pendule.m4a'); sonPendule.loop = true; sonPendule.preload = 'auto';
@@ -23221,6 +23221,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   const intro = racine.querySelector('.accueil-v2__intro');
   addEventListener('horloge-ville', (e) => {
     const l = (e.detail && LANGUE[e.detail.zone]) || 'fr';
+    if (!e.detail || !e.detail.zone) { retourFrancais(); return; }
     if (l === actuelle) return;
     // L'intro est calée en bas : une traduction plus courte la ferait commencer plus bas. On garde la hauteur
     // du français pendant que les langues défilent, pour que le texte parte toujours de la même ligne.
@@ -23230,6 +23231,19 @@ moteurParcours(document.getElementById('doc-gvq'), {
     actuelle = l;
     cibles.forEach((el, i) => { el._voulu = l; setTimeout(() => basculer(el, i), i * 45); });   // en cascade, ligne après ligne
   });
+  // En quittant l'horloge : les bascules en cours s'arrêtent net et tout revient au français d'un coup,
+  // en 300 ms, en même temps que les aiguilles.
+  function retourFrancais() {
+    clearTimeout(liberer); actuelle = 'fr';
+    cibles.forEach((el, i) => {
+      el._gen = (el._gen || 0) + 1; el._voulu = 'fr'; el._occupe = false;
+      el.getAnimations().forEach((a) => a.cancel()); el._lignes = null;
+      if (el._affiche === 'fr' && el.textContent === FR[i]) return;
+      poser(el, i, 'fr');
+      if (!calme()) el.animate([{ transform: 'perspective(500px) rotateX(-60deg)', opacity: 0.15 }, { transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    });
+    if (intro) intro.style.minHeight = '';
+  }
   // Comme un panneau d'affichage d'aéroport : la ligne bascule vers l'arrière, le texte change, la nouvelle retombe.
   const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   function poser(el, i, l) {
@@ -23244,7 +23258,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     // Comme une palette de panneau d'aéroport : la ligne bascule, la nouvelle arrive d'abord à l'envers
     // (de la dernière lettre à la première), rebascule, puis se pose à l'endroit.
     // Minuteries plutôt que onfinish : une animation interrompue (onglet caché, page Bio) ne bloque jamais la ligne.
-    const l = el._voulu, texte = (l === 'fr' ? FR : T[l])[i];
+    const l = el._voulu, texte = (l === 'fr' ? FR : T[l])[i], gen = el._gen || 0, vivant = () => (el._gen || 0) === gen;
     // Chaque ligne visible bascule pour son compte, en léger décalé : la coupure des lignes dépend de la
     // largeur de l'écran, alors on la mesure au moment même, pour chaque texte (français, à l'envers, traduit).
     const DECALE = 35;
@@ -23254,11 +23268,14 @@ moteurParcours(document.getElementById('doc-gvq'), {
     const entrer = (d) => { const c = cibles(); c.forEach((x, k) => x.animate([{ transform: 'perspective(500px) rotateX(-88deg)', opacity: 0.15 }, { transform: 'perspective(500px) rotateX(6deg)', opacity: 1, offset: 0.75 }, { transform: 'perspective(500px) rotateX(0deg)', opacity: 1 }], { duration: d, delay: k * DECALE, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' })); return d + (c.length - 1) * DECALE; };
     tout(); el._lignes = enLignes(el, el.textContent);
     setTimeout(() => {
+      if (!vivant()) return;
       poser(el, i, l); el._lignes = enLignes(el, envers(texte));
       setTimeout(() => {
+        if (!vivant()) return;
         setTimeout(() => {
+          if (!vivant()) return;
           el._lignes = enLignes(el, texte);
-          setTimeout(() => { el.textContent = texte; el._lignes = null; el._occupe = false; basculer(el, i); }, entrer(200));   // texte remis à plat, puis rattrape la dernière ville
+          setTimeout(() => { if (!vivant()) return; el.textContent = texte; el._lignes = null; el._occupe = false; basculer(el, i); }, entrer(200));   // texte remis à plat, puis rattrape la dernière ville
         }, sortir(90));
       }, entrer(130) + 20);
     }, sortir(120));
