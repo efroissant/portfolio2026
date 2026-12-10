@@ -12335,6 +12335,12 @@
   @media (min-width: 1024px) {
     html body .stage .pied .pied__grille.pied__grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 0 var(--marge-site); justify-content: stretch; }
   }
+  /* Bouton « ← Projets » en haut à gauche des études : même pastille que la top nav (hover, ombre, tic). */
+  .accueil-v2__retour { display: none; }
+  @media (min-width: 1024px) {
+    html body .stage.stage.a-un-doc:not(.menu-v2-ouvert):not(.pied-visible) .accueil-v2 > .accueil-v2__retour.accueil-v2__retour { display: block !important; position: absolute; top: 16px; left: var(--marge-site); }
+    html body .stage .accueil-v2 .accueil-v2__retour .accueil-v2__rond--texte.accueil-v2__rond { width: auto; display: flex; align-items: center; gap: 8px; padding: 0 20px 0 16px; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; color: #1C1917; }
+  }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -12874,6 +12880,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
       </svg>
       <div class="horloge__texte"><span class="horloge__fuseau">(UTC −5)</span><span class="horloge__ville">Montréal</span></div>
     </div>
+    <div class="accueil-v2__retour"><button type="button" class="accueil-v2__rond accueil-v2__rond--texte" data-v2="retour-projets"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Projets</span></button></div>
     <div class="accueil-v2__boutons">
       <button type="button" class="accueil-v2__rond" data-v2="accueil" aria-label="Accueil"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.2 8 2.5l5.5 4.7V13.5H9.8V10H6.2v3.5H2.5z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
       <button type="button" class="accueil-v2__rond accueil-v2__rond--large" data-v2="menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-v2"><svg class="burger-svg" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.4 5.6h11.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M2.4 10.4h11.2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
@@ -23782,6 +23789,14 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
     clearTimeout(minuterie); minuterie = setTimeout(() => bulle.classList.remove('est-visible'), 1200);
   }, true);
   addEventListener('scroll', () => bulle.classList.remove('est-visible'), { passive: true });
+})();
+</script>
+<script>
+/* « ← Projets » : depuis une étude, retour à la page des projets. */
+(function retourProjets() {
+  const b = document.querySelector('[data-v2="retour-projets"]');
+  if (!b) return;
+  b.addEventListener('click', () => { history.pushState(null, '', '#projets'); dispatchEvent(new PopStateEvent('popstate')); });
 })();
 </script>
 </body>
