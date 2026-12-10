@@ -23395,7 +23395,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
   function frappe(espace, fort) {
     const choix = espace ? grosses : frappes.liste, f = choix[Math.floor(Math.random() * choix.length)], t = ac.currentTime;
     const src = ac.createBufferSource(); src.buffer = frappes.buf; src.playbackRate.value = 0.96 + Math.random() * 0.08;
-    const g = ac.createGain(), v = f.gain * (fort ? 0.25 : 0.12);   // subtil : en fond, à peine audible
+    const g = ac.createGain(), v = f.gain * (fort ? 0.32 : 0.16);   // subtil : en fond, à peine audible
     g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + f.duree - 0.012); g.gain.linearRampToValueAtTime(0, t + f.duree);
     src.connect(g).connect(ac.destination); src.start(t, f.t, f.duree + 0.01);
   }
