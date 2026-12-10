@@ -11845,78 +11845,78 @@
 
   /* Étude Shoppers : mise en page « zine » (en-tête en deux colonnes, panneaux gris pour les images,
      une colonne de texte étroite au centre, légendes numérotées, précédent / suivant). */
-  html body #doc-loblaw .uc-info { display: none !important; }
-  html body #doc-loblaw article.doc__page[hidden]:not(#_):not(#_) { display: none !important; }
-  html body #doc-loblaw .doc__scroll.doc__scroll:not(#_):not(#_) { overflow-y: auto !important; overflow-x: hidden !important; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .uc-info { display: none !important; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) article.doc__page[hidden]:not(#_):not(#_) { display: none !important; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .doc__scroll.doc__scroll:not(#_):not(#_) { overflow-y: auto !important; overflow-x: hidden !important; }
   /* Grand écran : l'étude occupe toute la hauteur sous la barre du haut, plus de fenêtre « courte ». */
-  @media (min-width: 1024px) { html body .stage #doc-loblaw.doc.doc:not(#_):not(#_) { top: 44px !important; bottom: 0 !important; height: auto !important; } }
-  #doc-loblaw .zn { --zn-large: min(1296px, calc(100% - 176px)); --zn-etroit: min(560px, calc(100% - 48px));
+  @media (min-width: 1024px) { html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc.doc:not(#_):not(#_) { top: 44px !important; bottom: 0 !important; height: auto !important; } }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn { --zn-large: min(1296px, calc(100% - 176px)); --zn-etroit: min(560px, calc(100% - 48px));
     background: #FFFFFF; color: #161615; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; padding: 96px 0 128px; }
-  #doc-loblaw .zn * { box-sizing: border-box; }
-  #doc-loblaw .zn__tete { width: var(--zn-large); margin: 0 auto 96px; display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: 48px; align-items: end; }
-  #doc-loblaw .zn__compteur { margin: 0 0 24px; display: flex; align-items: center; gap: 8px; color: #161615; }
-  #doc-loblaw .zn__compteur span { padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
-  #doc-loblaw .zn__titre { max-width: 440px; margin: 0; font: inherit; color: #8A8A85; }
-  #doc-loblaw .zn__titre b { color: #161615; font-weight: 500; }
-  #doc-loblaw .zn__fiche { margin: 0; padding-top: 16px; border-top: 1px solid #E5E5E0; display: grid; gap: 8px; }
-  #doc-loblaw .zn__fiche div { display: grid; grid-template-columns: 104px 1fr; gap: 24px; }
-  #doc-loblaw .zn__fiche dt { color: #8A8A85; }
-  #doc-loblaw .zn__fiche dd { margin: 0; }
-  #doc-loblaw .zn__figure { width: var(--zn-large); margin: 0 auto 96px; }
-  #doc-loblaw .zn__panneau { padding: 8%; border-radius: 20px; background: #EFEFEB; }
-  #doc-loblaw .zn__panneau :is(img, video) { display: block; width: 100%; height: auto; border-radius: 0; }
-  #doc-loblaw .zn__figure figcaption { display: flex; gap: 16px; margin-top: 16px; color: #8A8A85; }
-  #doc-loblaw .zn__figure figcaption span { flex: none; white-space: nowrap; color: #B5B5AF; font-variant-numeric: tabular-nums; }
-  #doc-loblaw .zn__duo { width: var(--zn-large); margin: 0 auto 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  #doc-loblaw .zn__duo .zn__figure { width: auto; margin: 0; }
-  #doc-loblaw .zn__duo .zn__panneau { aspect-ratio: 4 / 3; display: grid; place-items: center; }
-  #doc-loblaw .zn__duo .zn__panneau { position: relative; }
-  #doc-loblaw .zn__duo .zn__panneau:not(.zn__panneau--demo) :is(img, video) { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: cover; }
-  html body .stage #doc-loblaw .zn .zn__duo .zn__panneau--demo.zn__panneau--demo { aspect-ratio: 4 / 3; overflow: visible; }
-  #doc-loblaw .zn__texte { width: var(--zn-etroit); margin: 0 auto 88px; color: #8A8A85; }
-  #doc-loblaw .zn__texte h2 { margin: 0 0 16px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; color: #161615; letter-spacing: 0; text-transform: none; }
-  #doc-loblaw .zn__texte p { margin: 0 0 24px; }
-  #doc-loblaw .zn__texte p:last-child, #doc-loblaw .zn__texte :is(ul, ol):last-child { margin-bottom: 0; }
-  #doc-loblaw .zn__texte :is(ul, ol) { margin: 0 0 24px; padding-left: 18px; display: grid; gap: 8px; }
-  #doc-loblaw .zn__texte li::marker { color: #C9C9C3; }
-  #doc-loblaw .zn__texte b { color: #161615; font-weight: 500; }
-  #doc-loblaw .zn__suite { width: var(--zn-large); margin: 128px auto 96px; padding-top: 24px; border-top: 1px solid #E5E5E0; display: flex; justify-content: space-between; }
-  #doc-loblaw .zn__suite a { display: grid; gap: 4px; color: #161615; text-decoration: none; }
-  #doc-loblaw .zn__suite a + a { text-align: right; }
-  #doc-loblaw .zn__suite span { color: #8A8A85; }
-  #doc-loblaw .zn__suite a:hover span { color: #161615; }
-  #doc-loblaw .zn__contact { width: var(--zn-etroit); margin: 0 auto; text-align: center; color: #8A8A85; }
-  #doc-loblaw .zn__contact p { margin: 0 0 8px; }
-  #doc-loblaw .zn__contact b { color: #161615; font-weight: 500; }
-  #doc-loblaw .zn__bouton { display: inline-flex; align-items: center; height: 48px; margin-top: 24px; padding: 0 24px; border: 1.5px solid #161615; border-radius: 999px; color: #161615; text-decoration: none; transition: background .3s, color .3s; }
-  #doc-loblaw .zn__bouton:hover { background: #161615; color: #FFFFFF; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn * { box-sizing: border-box; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__tete { width: var(--zn-large); margin: 0 auto 96px; display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: 48px; align-items: end; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__compteur { margin: 0 0 24px; display: flex; align-items: center; gap: 8px; color: #161615; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__compteur span { padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__titre { max-width: 440px; margin: 0; font: inherit; color: #8A8A85; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__titre b { color: #161615; font-weight: 500; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__fiche { margin: 0; padding-top: 16px; border-top: 1px solid #E5E5E0; display: grid; gap: 8px; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__fiche div { display: grid; grid-template-columns: 104px 1fr; gap: 24px; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__fiche dt { color: #8A8A85; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__fiche dd { margin: 0; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__figure { width: var(--zn-large); margin: 0 auto 96px; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__panneau { padding: 8%; border-radius: 20px; background: #EFEFEB; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__panneau :is(img, video) { display: block; width: 100%; height: auto; border-radius: 0; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__figure figcaption { display: flex; gap: 16px; margin-top: 16px; color: #8A8A85; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__figure figcaption span { flex: none; white-space: nowrap; color: #B5B5AF; font-variant-numeric: tabular-nums; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__duo { width: var(--zn-large); margin: 0 auto 96px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__duo .zn__figure { width: auto; margin: 0; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__duo .zn__panneau { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__duo .zn__panneau { position: relative; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__duo .zn__panneau:not(.zn__panneau--demo) :is(img, video) { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: cover; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau--demo.zn__panneau--demo { aspect-ratio: 4 / 3; overflow: visible; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte { width: var(--zn-etroit); margin: 0 auto 88px; color: #8A8A85; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte h2 { margin: 0 0 16px; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 500; color: #161615; letter-spacing: 0; text-transform: none; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte p { margin: 0 0 24px; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte p:last-child, :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte :is(ul, ol):last-child { margin-bottom: 0; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte :is(ul, ol) { margin: 0 0 24px; padding-left: 18px; display: grid; gap: 8px; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte li::marker { color: #C9C9C3; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte b { color: #161615; font-weight: 500; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__suite { width: var(--zn-large); margin: 128px auto 96px; padding-top: 24px; border-top: 1px solid #E5E5E0; display: flex; justify-content: space-between; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__suite a { display: grid; gap: 4px; color: #161615; text-decoration: none; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__suite a + a { text-align: right; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__suite span { color: #8A8A85; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__suite a:hover span { color: #161615; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__contact { width: var(--zn-etroit); margin: 0 auto; text-align: center; color: #8A8A85; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__contact p { margin: 0 0 8px; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__contact b { color: #161615; font-weight: 500; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__bouton { display: inline-flex; align-items: center; height: 48px; margin-top: 24px; padding: 0 24px; border: 1.5px solid #161615; border-radius: 999px; color: #161615; text-decoration: none; transition: background .3s, color .3s; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__bouton:hover { background: #161615; color: #FFFFFF; }
   /* Chaque bloc arrive comme le bonjour de l'accueil : il monte un peu, du flou au net. */
-  #doc-loblaw .zn__revele { opacity: 0; transform: translateY(16px); filter: blur(8px); transition: opacity 1s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1), filter 1s cubic-bezier(.22, 1, .36, 1); }
-  #doc-loblaw .zn__revele.est-vu { opacity: 1; transform: none; filter: none; }
-  @media (prefers-reduced-motion: reduce) { #doc-loblaw .zn__revele { opacity: 1; transform: none; filter: none; transition: none; } }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__revele { opacity: 0; transform: translateY(16px); filter: blur(8px); transition: opacity 1s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1), filter 1s cubic-bezier(.22, 1, .36, 1); }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__revele.est-vu { opacity: 1; transform: none; filter: none; }
+  @media (prefers-reduced-motion: reduce) { :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__revele { opacity: 1; transform: none; filter: none; transition: none; } }
   @media (max-width: 767px) {
-    #doc-loblaw .zn { --zn-large: calc(100% - 32px); --zn-etroit: calc(100% - 32px); padding-top: 64px; }
-    #doc-loblaw .zn__tete { grid-template-columns: 1fr; gap: 32px; margin-bottom: 64px; }
-    #doc-loblaw .zn__duo { grid-template-columns: 1fr; }
-    #doc-loblaw :is(.zn__figure, .zn__duo) { margin-bottom: 64px; }
-    #doc-loblaw .zn__texte { margin-bottom: 64px; }
+    :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn { --zn-large: calc(100% - 32px); --zn-etroit: calc(100% - 32px); padding-top: 64px; }
+    :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__tete { grid-template-columns: 1fr; gap: 32px; margin-bottom: 64px; }
+    :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__duo { grid-template-columns: 1fr; }
+    :is(#doc-loblaw, #doc-gvq, #doc-roche) :is(.zn__figure, .zn__duo) { margin-bottom: 64px; }
+    :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte { margin-bottom: 64px; }
   }
 
   /* Démos d'origine dans la page « zine ». */
-  html body .stage #doc-loblaw .zn .uc.uc.zn__demo, html body .stage #doc-loblaw .zn .uc.uc.zn__panneau--demo { display: block !important; grid-template-columns: none !important; max-width: none !important; }
-  html body .stage #doc-loblaw .zn .zn__demo--lumiere { width: var(--zn-large); margin: 0 auto 16px !important; padding: 0 !important; }
-  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc > .uc__lumiere { position: relative !important; aspect-ratio: 16 / 9; min-height: 0; padding: 48px !important; border-radius: 20px !important; }
-  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc > .uc__lumiere > :is(.uc__label, .uc__fort, .uc__petit) { max-width: 400px !important; font-size: 16px !important; line-height: 24px !important; }
-  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc > .uc__lumiere > .uc__fort { font-size: 24px !important; line-height: 32px !important; font-weight: 500 !important; }
-  #doc-loblaw .zn .zn__legende { width: var(--zn-large); margin: 0 auto 96px; display: flex; gap: 16px; color: #8A8A85; }
-  #doc-loblaw .zn .zn__legende span { color: #B5B5AF; font-variant-numeric: tabular-nums; }
-  html body .stage #doc-loblaw .zn .zn__panneau--demo.zn__panneau--demo { display: flex !important; flex-direction: column; justify-content: center; padding: 8% !important; }
-  html body .stage #doc-loblaw .zn .zn__panneau--demo :is(.dose, .sexe) { width: 100%; margin: 0 !important; background: #FFFFFF !important; border-radius: 16px !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .uc.uc.zn__demo, html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .uc.uc.zn__panneau--demo { display: block !important; grid-template-columns: none !important; max-width: none !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__demo--lumiere { width: var(--zn-large); margin: 0 auto 16px !important; padding: 0 !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc .zn .uc.uc.uc.uc.uc.uc > .uc__lumiere { position: relative !important; aspect-ratio: 16 / 9; min-height: 0; padding: 48px !important; border-radius: 20px !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc .zn .uc.uc.uc.uc.uc.uc > .uc__lumiere > :is(.uc__label, .uc__fort, .uc__petit) { max-width: 400px !important; font-size: 16px !important; line-height: 24px !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc .zn .uc.uc.uc.uc.uc.uc > .uc__lumiere > .uc__fort { font-size: 24px !important; line-height: 32px !important; font-weight: 500 !important; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__legende { width: var(--zn-large); margin: 0 auto 96px; display: flex; gap: 16px; color: #8A8A85; }
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__legende span { color: #B5B5AF; font-variant-numeric: tabular-nums; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__panneau--demo.zn__panneau--demo { display: flex !important; flex-direction: column; justify-content: center; padding: 8% !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__panneau--demo :is(.dose, .sexe) { width: 100%; margin: 0 !important; background: #FFFFFF !important; border-radius: 16px !important; }
   /* Les champs Sexe, Genre et Pronoms ont le même contour que le champ de dose. */
-  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ.cs__champ { border: 1px solid var(--encre, #1C1917) !important; }
-  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ.cs__champ.ouvert { outline: 0 !important; box-shadow: 0 0 0 1px var(--encre, #1C1917) !important; }
-  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 0 !important; }
-  html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.trois .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 1px !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ.cs__champ { border: 1px solid var(--encre, #1C1917) !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ.cs__champ.ouvert { outline: 0 !important; box-shadow: 0 0 0 1px var(--encre, #1C1917) !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 0 !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.trois .cs__champ--ajout.cs__champ--ajout:not(#_) { border-width: 1px !important; }
 
   /* Page Projets : compteur et intro centrés, puis une grille de cartes (3 × 4 colonnes sur 12) :
      panneau gris avec le visuel posé comme un écran, nom · secteur · année, phrase,
@@ -11984,11 +11984,11 @@
     /* Projets : la bulle au même endroit que le bonjour de l'accueil. */
     html body .page-projets.page-projets { padding-top: 88px; }
     /* Étude Shoppers : mêmes marges que l'accueil ; texte sur 6 colonnes centrées. */
-    html body #doc-loblaw .zn.zn { --zn-large: min(1296px, calc(100% - 2 * var(--marge-site)));   /* visuels à 1296 px au plus, centrés (comme Walkie d'Adam Perlis) */ --zn-etroit: calc((100% - var(--hors)) / 2 + 120px); }
-    html body #doc-loblaw .zn .zn__tete.zn__tete { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
-    html body #doc-loblaw .zn .zn__tete > .zn__tete-gauche { grid-column: 1 / span 7; }
-    html body #doc-loblaw .zn .zn__tete > .zn__fiche { grid-column: 9 / span 4; }
-    html body #doc-loblaw .zn .zn__duo.zn__duo { gap: 16px; }   /* paires : 2 × 640 px à pleine largeur */
+    html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn.zn { --zn-large: min(1296px, calc(100% - 2 * var(--marge-site)));   /* visuels à 1296 px au plus, centrés (comme Walkie d'Adam Perlis) */ --zn-etroit: calc((100% - var(--hors)) / 2 + 120px); }
+    html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__tete.zn__tete { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+    html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__tete > .zn__tete-gauche { grid-column: 1 / span 7; }
+    html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__tete > .zn__fiche { grid-column: 9 / span 4; }
+    html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo.zn__duo { gap: 16px; }   /* paires : 2 × 640 px à pleine largeur */
   }
 
   @media (min-width: 1024px) {
@@ -12020,15 +12020,15 @@
 
   /* Visuels côte à côte (étude Shoppers) : 16 px de marge en plus dans le cadre gris,
      pour la démo comme pour la photo voisine, qui restent alignées. */
-  html body .stage #doc-loblaw .zn .zn__duo .zn__panneau--demo.zn__panneau--demo:not(#_) { padding: calc(8% + 16px) !important; }
-  html body #doc-loblaw .zn .zn__duo .zn__panneau:not(.zn__panneau--demo) :is(img, video):not(#_) { inset: calc(8% + 16px); width: calc(84% - 32px); height: calc(84% - 32px); }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau--demo.zn__panneau--demo:not(#_) { padding: calc(8% + 16px) !important; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau:not(.zn__panneau--demo) :is(img, video):not(#_) { inset: calc(8% + 16px); width: calc(84% - 32px); height: calc(84% - 32px); }
 
   /* Les deux cadres d'une rangée gardent la même hauteur, même quand la démo est plus haute
      que 4:3 ; les légendes restent alignées en dessous. La carte du formulaire : 40 px de marge, comme la dose. */
-  html body #doc-loblaw .zn .zn__duo.zn__duo:not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; row-gap: 0; }
-  html body #doc-loblaw .zn .zn__duo > .zn__figure > *:not(#_) { min-width: 0; }
-  html body #doc-loblaw .zn .zn__duo > .zn__figure.zn__figure:not(#_) { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
-  html body #doc-loblaw .zn .zn__duo > .zn__figure > .zn__panneau:not(#_) { align-self: stretch; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo.zn__duo:not(#_) { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; row-gap: 0; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo > .zn__figure > *:not(#_) { min-width: 0; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo > .zn__figure.zn__figure:not(#_) { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo > .zn__figure > .zn__panneau:not(#_) { align-self: stretch; }
   html body .stage #doc-loblaw .zn .zn__panneau--demo .sexe.sexe:not(#_):not(#_) { padding: 40px !important; min-height: 436px; }   /* la hauteur avec les trois champs : la rangée ne saute pas */
 
   /* Accueil (grand écran) : le bloc des chiffres ne prend que la place de son texte, calé à
@@ -12318,6 +12318,19 @@
     transition: opacity .25s ease, transform .4s cubic-bezier(.22, 1, .36, 1), filter .3s ease; }
   .bulle-deja::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; background: #FFFFFF; transform: rotate(45deg); box-shadow: -1px -1px 0 rgba(0, 0, 0, .05); }
   .bulle-deja.est-visible { opacity: 1; transform: translate(-50%, 0); filter: blur(0); }
+  /* GVQ et Roche au format « zine » : la maquette Figma, la couverture du magazine, les démos animées. */
+  :is(#doc-gvq, #doc-roche) .zn__panneau--figma iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: 8px; background: #FFFFFF; }
+  :is(#doc-gvq, #doc-roche) .zn__panneau--centre img { width: auto; max-width: min(360px, 100%); margin: 0 auto; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+  #doc-roche .zn__lien { color: #161615; }
+  html body .stage #doc-roche.doc .zn .zn__figure > .zn__panneau--demo { min-height: 480px; align-items: center; overflow: visible; }
+  html body .stage #doc-roche.doc .zn .zn__panneau--demo > *:not(#_) { flex: none !important; margin: 0 auto !important; }
+  html body .stage #doc-roche.doc .zn .zn__panneau--demo > :is(.postits, .archi, .flux):not(#_) { width: 100%; }
+  html body .stage #doc-roche.doc .zn .uc.zn__panneau--demo.zn__panneau--demo:not(#_):not(#_) { display: flex !important; flex-direction: column; justify-content: center; align-items: center; }
+  @media (max-width: 767px) {
+    html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo.zn__duo:not(#_):not(#_) { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    html body .stage #doc-roche.doc .zn .zn__figure > .zn__panneau--demo { min-height: 0; overflow: hidden; }
+    html body .stage #doc-roche.doc .zn .zn__panneau--demo > :is(.pub, .archi, .flux, .postits):not(#_) { zoom: .6; }
+  }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -13363,7 +13376,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
    </div>
   </div>
   <div class="doc doc--court" id="doc-gvq" hidden>
-   <div class="doc__win" role="dialog" aria-modal="true" aria-labelledby="doc-titre">
+   <div class="doc__win" role="dialog" aria-modal="true" aria-labelledby="doc-gvq-titre">
     <aside class="uc-info" aria-label="Le projet en bref"><p class="uc-info__titre">Info</p><p class="uc-info__texte">Un MVP de réservation pour congrès, conçu seul en 8&nbsp;mois pour convaincre avant d’exister.</p><p class="uc-info__titre">Services</p><ul class="uc-info__services"><li>UX/UI Design</li></ul></aside>
     <div class="doc__bar">
       <span class="doc__bartitle">Use Case 01</span>
@@ -13371,7 +13384,81 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
     </div>
 
     <div class="doc__scroll" id="doc-scroll">
-      <article class="doc__page uc uc--carte" style="--carte: #F5C044">
+      <article class="zn" aria-labelledby="doc-gvq-titre">
+          <header class="zn__tete zn__revele">
+            <div class="zn__tete-gauche">
+              <p class="zn__compteur"><span>02 / 03</span>Voyage</p>
+              <h1 class="zn__titre" id="doc-gvq-titre"><b>Groupe Voyage Québec.</b> Avenue Booking, un MVP de réservation pour congrès, conçu seul en 8&nbsp;mois pour convaincre avant d’exister.</h1>
+            </div>
+            <dl class="zn__fiche">
+              <div><dt>Rôle</dt><dd>Designer UX/UI · seul en design</dd></div>
+              <div><dt>Équipe</dt><dd>2 PO, devs délocalisés</dd></div>
+              <div><dt>Période</dt><dd>2024 · 8 mois</dd></div>
+              <div><dt>Outils</dt><dd>Figma, Jira, Miro</dd></div>
+              <div><dt>Secteur</dt><dd>Voyage, événementiel</dd></div>
+            </dl>
+          </header>
+          <figure class="zn__figure zn__hero zn__revele"><div class="zn__panneau"><img src="gvq-vignette-2000.webp" alt="Page d’accueil d’Avenue pour l’International Palliative Care Congress, du 3 au 5 juillet 2024 : une photo sombre de deux personnes enlacées, et en bas les champs lieu, dates et voyageurs." width="1469" height="878"></div></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Aperçu</h2>
+            <p>Comment vendre un produit qui n’existe pas encore&nbsp;? Sans produit existant ni recherche terrain, trois choix ont rendu l’expérience évidente.</p>
+            <ul>
+              <li><b>40&nbsp;→&nbsp;10</b> sessions affichées à la fois.</li>
+              <li><b>3</b> pages déjà rejetées avant moi.</li>
+              <li><b>8&nbsp;mois</b> de l’accueil au paiement.</li>
+            </ul>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Mon rôle</h2>
+            <p>J’ai conçu seul l’expérience d’Avenue, de l’accueil au paiement&nbsp;: le parcours, les interfaces et le prototype dans Figma. Je travaillais avec deux PO et une équipe de développement à distance, sans recherche terrain&nbsp;: chaque choix devait s’appuyer sur des réflexes que les gens ont déjà.</p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-voyageurs-1440.jpg?v=2" alt="Accueil d’Avenue : le choix des voyageurs ouvert, chambre 1, adultes et enfants, avec les dates du 15 au 18 décembre déjà choisies." width="1440" height="1024" loading="lazy" decoding="async"></div><figcaption><span>1 / 5</span>Le choix des voyageurs, chambre par chambre.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>En réduisant la charge</h2>
+            <p><b>Quarante sessions, c’est trop. Dix à la fois, ça se lit.</b> Un onglet par jour, et tout se parcourt au clavier.</p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-agenda-920.jpg" srcset="gvq-agenda-1000.jpg 2x" alt="Agenda : un onglet par jour, dix sessions à la fois plutôt que quarante." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>2 / 5</span>Agenda&nbsp;: un onglet par jour, dix sessions à la fois plutôt que quarante.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>En restant honnête</h2>
+            <p><b>Dire qui paie, et ce qui reste.</b> <b>Official Hotel</b> nomme la relation commerciale. <b>Almost Gone</b> et <b>On Request</b> montrent la disponibilité. On sert le client sans tromper le participant.</p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-tags-920.jpg" srcset="gvq-tags-1500.jpg 2x" alt="Les trois tags et ce que chacun annonce au participant." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>3 / 5</span>Les trois tags et ce que chacun annonce au participant.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>En gardant les réflexes</h2>
+            <p><b>Ne pas réinventer ce que les gens savent déjà faire.</b> Une mise en page à la Booking ou Expedia&nbsp;: les gens gardent leurs réflexes et se concentrent sur leur choix.</p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-resultats-920.jpg" srcset="gvq-resultats-1250.jpg 2x" alt="Résultats de recherche : filtres à gauche, cartes hôtel à droite." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>4 / 5</span>Résultats de recherche&nbsp;: filtres à gauche, cartes hôtel à droite.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Toute l’interface</h2>
+            <p>Le parcours complet, dans Figma.</p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--figma"><iframe title="Maquettes complètes de Groupe Voyage Québec dans Figma" src="https://embed.figma.com/design/A8NzHT9zA21W9m2XR4YnAz/GVQ-UI-complet?node-id=4031-26447&amp;code-node-id=4031-26447&amp;embed-host=share" loading="lazy" allowfullscreen></iframe></div><figcaption><span>5 / 5</span>Toutes les maquettes, de l’accueil au paiement.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Ce qu’on a obtenu</h2>
+            <p>Le MVP a vendu avant d’exister. Groupe Voyage Québec reprend le travail sur la plateforme.</p>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Ce que je ferais autrement</h2>
+            <p>Tester avec de vrais participants. Et mesurer les pages clés&nbsp;: le produit vend, il reste à prouver qu’il performe.</p>
+          </section>
+
+          <nav class="zn__suite zn__revele" aria-label="Autres études">
+            <a href="#case/loblaw" data-zn-case="loblaw"><span>← Précédent</span>Shoppers Drug Mart</a>
+            <a href="#case/roche" data-zn-case="roche"><span>Suivant →</span>Roche Diabetes Care</a>
+          </nav>
+          <div class="zn__contact zn__revele">
+            <p><b>Un projet comme celui-ci&nbsp;?</b></p>
+            <p>Je conçois des parcours clairs, même pour un produit qui n’existe pas encore.</p>
+            <a class="zn__bouton" href="mailto:efroissant@outlook.com" data-ecrire>Contact</a>
+          </div>
+        </article>
+      <article hidden class="doc__page uc uc--carte" style="--carte: #F5C044">
         <div class="cartep__barre" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="uc__intro">
           <ul class="uc__intro-tags" aria-label="Expertises"><li>UX/UI</li><li>MVP</li><li>Réservation</li><li>Événementiel</li></ul>
@@ -13391,7 +13478,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
         <figure class="uc__bloc uc__accueil uc__accueil--voyageurs"><img src="gvq-voyageurs-1440.jpg?v=2" alt="Accueil d’Avenue : le choix des voyageurs ouvert, chambre 1, adultes et enfants, avec les dates du 15 au 18 décembre déjà choisies." width="1440" height="1024" loading="lazy" draggable="false"></figure>
         <header class="uc__tete">
           <p class="uc__surtitre">Groupe Voyage Québec</p>
-          <h1 class="uc__titre" id="doc-gvq-titre">Comment vendre un produit qui n’existe pas encore&nbsp;?</h1>
+          <h1 class="uc__titre">Comment vendre un produit qui n’existe pas encore&nbsp;?</h1>
           <p class="uc__enonce">Sans produit existant ni recherche terrain, trois choix ont rendu l’expérience évidente.</p>
         </header>
 
@@ -13461,7 +13548,96 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
     </div>
 
     <div class="doc__scroll">
-      <article class="doc__page uc uc--carte" style="--carte: #5AA2F0">
+      <article class="zn" aria-labelledby="doc-roche-titre">
+          <header class="zn__tete zn__revele">
+            <div class="zn__tete-gauche">
+              <p class="zn__compteur"><span>03 / 03</span>Santé</p>
+              <h1 class="zn__titre" id="doc-roche-titre"><b>Roche Diabetes Care.</b> L’Upside Challenge, une campagne participative pour le Mois du diabète&nbsp;: chaque selfie retourné publié déclenchait un don de 5&nbsp;$ à la recherche.</h1>
+            </div>
+            <dl class="zn__fiche">
+              <div><dt>Rôle</dt><dd>Direction artistique, UX/UI</dd></div>
+              <div><dt>Équipe</dt><dd>1 lead UX, 1 directeur de création</dd></div>
+              <div><dt>Période</dt><dd>2018 · 1 mois</dd></div>
+              <div><dt>Outils</dt><dd>Sketch</dd></div>
+              <div><dt>Secteur</dt><dd>Santé, campagne</dd></div>
+            </dl>
+          </header>
+          <figure class="zn__figure zn__hero zn__revele"><div class="zn__panneau"><img src="roche-landing-1750.webp" alt="Page d’accueil de l’Upside Challenge : le selfie retourné explique la campagne d’un coup d’œil." width="1750" height="980"></div></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Aperçu</h2>
+            <p>Comment placer une pub sans trahir une cause&nbsp;? Le client imposait une publicité produit. Il fallait qu’elle se voie, sans casser l’élan de ceux qui participaient.</p>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Mon rôle</h2>
+            <p>Avec Cossette, j’ai assuré la direction artistique et l’UX/UI du site de la campagne, aux côtés d’un lead UX et d’un directeur de création&nbsp;: du mapping des concepts au parcours, du formulaire à la place de la pub, jusqu’aux écrans dans Sketch. En un mois.</p>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Le contexte</h2>
+            <p><b>Retourner son selfie, comme un diagnostic retourne une vie.</b> Au printemps 2018, Roche lance un produit Accu-Chek avec la signature «&nbsp;Discover the upside&nbsp;». En novembre, pour le Mois du diabète, l’Upside Challenge invite les Canadiens à publier un selfie à l’envers. Chaque photo partagée déclenche un don de 5&nbsp;$ à la recherche.</p>
+          </section>
+
+          <section class="zn__texte zn__revele">
+            <h2>Avant toute maquette</h2>
+            <p><b>Cartographier les concepts.</b> Mécanique de participation, moments d’interaction, place de la marque&nbsp;: ce mapping a posé les bases du parcours.</p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="postits"></div><figcaption><span>1 / 7</span>Des mots-clés en vrac, rangés sous trois thèmes.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Le benchmark comportemental</h2>
+            <p><b>Plus on s’investit dans une image, plus on la partage.</b> Texte, émojis, autocollants&nbsp;: c’est le pattern de l’Ego Investment. On ne partage plus une photo, on partage une version de soi.</p>
+          </section>
+          <section class="zn__texte zn__revele">
+            <h2>Les inspirations</h2>
+            <p><b>Un partage, un don.</b> Toyota, Johnson &amp; Johnson l’avaient prouvé&nbsp;: associer un geste personnel à un impact concret décuple la participation.</p>
+          </section>
+          <div class="zn__duo zn__revele">
+            <figure class="zn__figure"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="selfie"></div><figcaption><span>2 / 7</span>Retourner, décorer, partager.</figcaption></figure>
+            <figure class="zn__figure"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="don"></div><figcaption><span>3 / 7</span>Chaque photo partagée ajoute 5&nbsp;$ au total.</figcaption></figure>
+          </div>
+
+          <section class="zn__texte zn__revele">
+            <h2>Le plan du site</h2>
+            <p><b>D’où l’on arrive, où l’on repart.</b> Chaque partage ramène de nouveaux amis sur la page&nbsp;: la boucle, en pointillé, est le moteur de la campagne.</p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="archi"></div><figcaption><span>4 / 7</span>Le plan du site, et la boucle du partage.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Le parcours</h2>
+            <p>Un parcours court, qui porte deux idées&nbsp;: la personnalisation et la place de la pub.</p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="flux"></div><figcaption><span>5 / 7</span>Huit étapes, quatre décisions.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2>Décisions et compromis</h2>
+            <ul>
+              <li><b>Des données sans faire fuir.</b> Le client voulait des données marketing, mais chaque champ en plus fait abandonner. J’ai réduit le formulaire à l’essentiel&nbsp;: un courriel et un consentement.</li>
+              <li><b>Placer la pub dans les creux du parcours.</b> Deux moments seulement&nbsp;: à l’entrée, avec un bouton pour passer, et pendant le chargement, quand on attend déjà.</li>
+            </ul>
+          </section>
+          <div class="zn__duo zn__revele">
+            <figure class="zn__figure"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="formulaire"></div><figcaption><span>6 / 7</span>Quatre champs, puis deux.</figcaption></figure>
+            <figure class="zn__figure"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="pub"></div><figcaption><span>7 / 7</span>La pub à l’entrée, puis pendant l’attente.</figcaption></figure>
+          </div>
+
+          <section class="zn__texte zn__revele">
+            <h2>Ce qu’on a obtenu</h2>
+            <p>Une campagne reprise par Strategy Magazine et Newswire Canada. Les deux citent Cossette comme agence créative.</p>
+            <p><a class="zn__lien" href="https://www.newswire.ca/news-releases/roche-diabetes-care-invites-canadians-to-join-the-upsidechallenge-in-support-of-national-diabetes-awareness-month-699286681.html" target="_blank" rel="noopener">Lire le communiqué de presse&nbsp;↗</a></p>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--centre"><img src="roche-strategy-1064.webp" alt="Couverture de Strategy, novembre-décembre 2018, numéro Agency of the Year." width="1064" height="1388" loading="lazy" decoding="async"></div><figcaption>Strategy, novembre-décembre 2018.</figcaption></figure>
+
+          <nav class="zn__suite zn__revele" aria-label="Autres études">
+            <a href="#case/gvq" data-zn-case="gvq"><span>← Précédent</span>Groupe Voyage Québec</a>
+            <a href="#case/loblaw" data-zn-case="loblaw"><span>Suivant →</span>Shoppers Drug Mart</a>
+          </nav>
+          <div class="zn__contact zn__revele">
+            <p><b>Un projet comme celui-ci&nbsp;?</b></p>
+            <p>Je conçois des campagnes où la marque sert la cause, pas l’inverse.</p>
+            <a class="zn__bouton" href="mailto:efroissant@outlook.com" data-ecrire>Contact</a>
+          </div>
+        </article>
+      <article hidden class="doc__page uc uc--carte" style="--carte: #5AA2F0">
         <div class="cartep__barre" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="uc__intro" data-l="5">
           <ul class="uc__intro-tags" aria-label="Expertises"><li>UX/UI</li><li>Campagne participative</li><li>D.A</li><li>Santé</li></ul>
@@ -13478,7 +13654,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
         </div>
         <header class="uc__tete">
           <p class="uc__surtitre">Upside Challenge</p>
-          <h1 class="uc__titre" id="doc-roche-titre">Comment placer une pub sans trahir une cause&nbsp;?</h1>
+          <h1 class="uc__titre">Comment placer une pub sans trahir une cause&nbsp;?</h1>
           <p class="uc__enonce">Pour le Mois du diabète, chaque selfie retourné publié déclenchait un don de 5&nbsp;$ à la recherche.</p>
           <p class="uc__corps">Mais le client imposait aussi une publicité produit. Il fallait qu’elle se voie, sans casser l’élan de ceux qui participaient.</p>
         </header>
@@ -21875,7 +22051,7 @@ if (false) moteurParcours(document.getElementById('doc-loblaw'), {   // remplac�
   },
 });
 // Roche : le même parcours (droite, bas, droite, haut, droite), 200 px entre les cartes.
-moteurParcours(document.getElementById('doc-roche'), {
+if (false) moteurParcours(document.getElementById('doc-roche'), {   // remplacé par la mise en page « zine » (.zn)
   cartes: (page) => ({
     intro: page.querySelector(':scope > .uc__intro'),
     tete: page.querySelector(':scope > .uc__tete'),
@@ -21934,7 +22110,7 @@ moteurParcours(document.getElementById('doc-roche'), {
   },
 });
 // Groupe Voyage Québec : les mêmes cartes, un autre chemin — droite, bas, droite.
-moteurParcours(document.getElementById('doc-gvq'), {
+if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé par la mise en page « zine » (.zn)
   cartes: (page) => ({
     intro: page.querySelector(':scope > .uc__intro'),
     nom: page.querySelector(':scope > .uc__nom-projet'),
@@ -23123,8 +23299,8 @@ moteurParcours(document.getElementById('doc-gvq'), {
 <script>
 /* Étude Shoppers (« zine ») : les blocs apparaissent quand ils entrent à l'écran ;
    précédent / suivant ouvrent l'autre étude sans recharger la page. */
-(function zine() {
-  const doc = document.getElementById('doc-loblaw');
+(function zine() { ['doc-loblaw', 'doc-gvq', 'doc-roche'].forEach((id) => {
+  const doc = document.getElementById(id);
   const page = doc && doc.querySelector('.zn');
   if (!page) return;
   // Les démos d'origine (lumière qui s'allume, champ de dose, formulaire inclusif) sont déplacées
@@ -23133,13 +23309,20 @@ moteurParcours(document.getElementById('doc-gvq'), {
   placer('lumiere', doc.querySelector('article[hidden] .uc__lumiere'));
   placer('dose', doc.querySelector('article[hidden] .dose'));
   placer('sexe', doc.querySelector('article[hidden] .sexe'));
+  placer('postits', doc.querySelector('article[hidden] .postits'));
+  placer('selfie', doc.querySelector('article[hidden] .appareil'));
+  placer('don', doc.querySelector('article[hidden] .don'));
+  placer('archi', doc.querySelector('article[hidden] .archi'));
+  placer('flux', doc.querySelector('article[hidden] .flux'));
+  placer('formulaire', doc.querySelector('article[hidden] .form-reduit'));
+  placer('pub', doc.querySelector('article[hidden] .pub'));
   const sc = doc.querySelector('.doc__scroll');
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('est-vu'); io.unobserve(e.target); } }), { root: sc, rootMargin: '0px 0px -8% 0px' });
   page.querySelectorAll('.zn__revele').forEach((el) => io.observe(el));
   page.querySelectorAll('[data-zn-case]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault(); history.pushState(null, '', '#case/' + a.dataset.znCase); dispatchEvent(new PopStateEvent('popstate'));
   }));
-})();
+}); })();
 </script>
 <script>
 /* Traînée de la souris sur la bio : une pellicule argentique qui se déroule, photogramme après photogramme, puis s'efface. */
