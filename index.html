@@ -23523,7 +23523,7 @@ moteurParcours(document.getElementById('doc-gvq'), {
     preparer();
     if (!tampon || ac.state !== 'running') return;
     const src = ac.createBufferSource(), g = ac.createGain();
-    src.buffer = tampon; g.gain.value = 0.35;
+    src.buffer = tampon; g.gain.value = 0.18;   // tic discret (0.35 était trop fort)
     src.connect(g).connect(ac.destination); src.start();
   });
 })();
