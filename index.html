@@ -12341,6 +12341,21 @@
     html body .stage.stage.a-un-doc:not(.menu-v2-ouvert):not(.pied-visible) .accueil-v2 > .accueil-v2__retour.accueil-v2__retour { display: block !important; position: absolute; top: 16px; left: var(--marge-site); }
     html body .stage .accueil-v2 .accueil-v2__retour .accueil-v2__rond--texte.accueil-v2__rond { width: auto; display: flex; align-items: center; gap: 8px; padding: 0 20px 0 16px; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; color: #1C1917; }
   }
+  /* Visuels des études et de la page Projets : un seul rayon (--r-visuel) partout — 0, comme les photos
+     (voir « Les photos n'ont plus de coins arrondis ») — et dans une paire, la photo et la démo occupent
+     exactement la même boîte (même marge intérieure, même hauteur). */
+  :root { --r-visuel: 0px; }
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__panneau :is(img, video, iframe):not(#_):not(#_) { border-radius: var(--r-visuel) !important; }
+  html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau.zn__panneau.zn__panneau.zn__panneau:not(#_) { display: grid !important; grid-template-rows: minmax(0, 1fr) !important; grid-template-columns: minmax(0, 1fr) !important; place-items: stretch; min-height: 0; aspect-ratio: 640 / 570; padding: calc(8% + 16px) !important; }   /* dedans : 506 × 436, la hauteur du formulaire à trois champs */
+  html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau:not(.zn__panneau--demo) :is(img, video):not(#_):not(#_) { position: static; inset: auto; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  html body .stage #doc-loblaw.doc .zn .zn__duo .zn__panneau--demo > :is(.dose, .sexe).uc__anime:not(#_):not(#_), html body .stage #doc-loblaw.doc .zn .zn__duo .zn__panneau--demo > :is(.dose, .sexe):not(#_):not(#_) { box-sizing: border-box; height: 100%; min-height: 0 !important; display: flex; flex-direction: column; justify-content: center; border-radius: var(--r-visuel) !important; }
+  html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs > img:not(#_) { border-radius: var(--r-visuel) !important; }
+  @media (max-width: 767px) {
+    html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau.zn__panneau.zn__panneau.zn__panneau:not(#_) { aspect-ratio: auto; grid-template-rows: auto !important; }
+    html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau:not(.zn__panneau--demo) :is(img, video):not(#_):not(#_) { height: auto; aspect-ratio: 506 / 436; }
+    html body .stage #doc-loblaw.doc .zn .zn__duo .zn__panneau--demo > :is(.dose, .sexe):not(#_):not(#_) { height: auto; }
+  }
+  .pp__ecran.pp__ecran { border-radius: var(--r-visuel); }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -21448,7 +21463,7 @@ document.addEventListener('click', (e) => {
     };
     // Sans animation : l'état le plus parlant, à l'arrêt.
     if (calme) { val.textContent = '50'; etat('rouge', 'dose incohérente. Ressaisissez-la pour confirmer.'); return; }
-    const taper = async (t) => { for (const ch of t) { val.textContent += ch; await attendre(230); } };
+    const taper = async (t) => { for (const ch of t) { val.textContent += ch; if (window.sonFrappe) window.sonFrappe(false); await attendre(230); } };
     while (visibles.has(dose)) {
       val.textContent = ''; etat(); await attendre(700);
       await taper('1,5'); await attendre(300);
@@ -23797,6 +23812,39 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   const b = document.querySelector('[data-v2="retour-projets"]');
   if (!b) return;
   b.addEventListener('click', () => { history.pushState(null, '', '#projets'); dispatchEvent(new PopStateEvent('popstate')); });
+})();
+</script>
+<script>
+/* Son de clavier des démos (le champ « mg » de Shoppers) : le même enregistrement que le bonjour de l'accueil,
+   découpé en frappes, joué tout bas. Le navigateur n'autorise le son qu'après un premier clic sur le site. */
+(function sonClavier() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  const html = document.documentElement;
+  let ac = null, frappes = null;
+  function charger() {
+    if (ac) { if (ac.state !== 'running') ac.resume().catch(() => {}); return; }
+    ac = new AC();
+    fetch('musique/clavier-doux.m4a').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, ko) => ac.decodeAudioData(b, ok, ko))).then((buf) => {
+      const d = buf.getChannelData(0), sr = buf.sampleRate, pas = Math.round(sr * 0.005), env = [];
+      for (let i = 0; i < d.length; i += pas) { let m = 0; for (let j = i; j < Math.min(i + pas, d.length); j++) m = Math.max(m, Math.abs(d[j])); env.push(m); }
+      const pic = Math.max(...env), debuts = [];
+      env.forEach((e, k) => { const t = k * pas / sr; if (e > pic * 0.25 && (!debuts.length || t - debuts[debuts.length - 1].t > 0.06)) debuts.push({ t, v: e / pic }); });
+      const liste = debuts.map((x, k) => ({ t: Math.max(0, x.t - 0.004), duree: Math.min(0.09, (debuts[k + 1] ? debuts[k + 1].t - x.t : 0.09) - 0.006), gain: Math.min(1.6, 0.45 / x.v), fort: x.v > 0.8 }));
+      frappes = { buf, douces: liste.filter((x) => !x.fort), fortes: liste.filter((x) => x.fort) };
+      if (!frappes.douces.length) frappes.douces = liste;
+      if (!frappes.fortes.length) frappes.fortes = frappes.douces;
+    }).catch(() => {});
+  }
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, charger, { capture: true, passive: true }));
+  window.sonFrappe = (espace) => {
+    if (!ac || !frappes || ac.state !== 'running' || html.classList.contains('son-coupe')) return;
+    const choix = espace ? frappes.fortes : frappes.douces, f = choix[Math.floor(Math.random() * choix.length)], t = ac.currentTime;
+    const src = ac.createBufferSource(); src.buffer = frappes.buf; src.playbackRate.value = 0.96 + Math.random() * 0.08;
+    const g = ac.createGain(), v = f.gain * 0.16;
+    g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + f.duree - 0.012); g.gain.linearRampToValueAtTime(0, t + f.duree);
+    src.connect(g).connect(ac.destination); src.start(t, f.t, f.duree + 0.01);
+  };
 })();
 </script>
 </body>
