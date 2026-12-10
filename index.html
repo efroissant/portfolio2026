@@ -12171,7 +12171,9 @@
      Actif (grille affichée, menu ouvert) : noir. */
   @media (min-width: 1024px) {
     html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond { height: 48px; background: #F2F1EF; box-shadow: none; transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }
-    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond:hover { background: #E8E6E3; box-shadow: none; }
+    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond { transition: background .2s cubic-bezier(0, 0, .2, 1), box-shadow .2s cubic-bezier(0, 0, .2, 1), scale .2s cubic-bezier(0, 0, .2, 1); }
+    /* Au survol (comme Adam Perlis) : le bouton grandit très légèrement et une ombre apparaît. */
+    html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond:hover { background: #E8E6E3; transform: none; scale: 1.04; box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .3); }
     html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton { background: #F2F1EF; }
     html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton:hover { background: #E8E6E3; }
     html body .stage .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"],
