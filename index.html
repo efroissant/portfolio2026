@@ -12224,7 +12224,7 @@
      derrière un curseur, puis on « envoie » et le reste de l'accueil arrive comme d'habitude. */
   html.intro-tape body .stage .accueil-v2 :is(.accueil-v2__boutons, .accueil-v2__horloge, .accueil-v2__intro, .accueil-v2__chiffres, .accueil-v2__projets),
   html.intro-tape body .nav-index, html.intro-tape body .lien-manu { visibility: hidden !important; }
-  html.intro-tape body .stage .accueil-v2 :is(.accueil-v2__rond, .accueil-v2__horloge, .accueil-v2__intro > *, .accueil-v2__chiffres > div) { animation: none !important; }
+  html.intro-tape body .stage .accueil-v2 :is(.accueil-v2__rond, .accueil-v2__horloge, .accueil-v2__intro > *, .accueil-v2__ligne, .accueil-v2__chiffres > div) { animation: none !important; }
   .curseur-tape { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.2em; background: #1C1917; }
   .curseur-tape.est-libre { animation: curseur-clignote 1s steps(1) infinite; }
   @keyframes curseur-clignote { 50% { opacity: 0; } }
@@ -12303,6 +12303,12 @@
       .pp :is(.pp__compteur, .pp__compteur > span, .pp__titre, .pp__titre > span, .pp__ligne, .pp__ligne > span, .pp__texte, .pp__tags > span, .pp__lien),
       .nav-index__nom
     ):not(#_) { font-size: 18px !important; line-height: 28px !important; }
+  }
+
+  /* Le texte d'intro (en bas à gauche) arrive ligne par ligne, comme les deux lignes à côté de l'avatar. */
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .accueil-v2__intro > p.est-decoupe { animation: none; }
+    .accueil-v2__ligne { display: block; animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) backwards; }
   }
 </style>
 <script>
@@ -23526,6 +23532,37 @@ moteurParcours(document.getElementById('doc-gvq'), {
     src.buffer = tampon; g.gain.value = 0.18;   // tic discret (0.35 était trop fort)
     src.connect(g).connect(ac.destination); src.start();
   });
+})();
+</script>
+<script>
+/* Texte d'intro découpé en lignes visibles : chaque ligne monte à son tour (0,5 s puis +70 ms par ligne).
+   Redécoupé sans animation quand la fenêtre change de taille. La pendule polyglotte remplace le texte : les lignes disparaissent alors, sans effet visible. */
+(function introLigneParLigne() {
+  const ps = [...document.querySelectorAll('.accueil-v2__intro > p')];
+  if (!ps.length || !matchMedia('(min-width: 1024px)').matches) return;
+  const origine = ps.map((p) => p.innerHTML);
+  function decouper(anime) {
+    let k = 0;
+    ps.forEach((p, n) => {
+      p.classList.remove('est-decoupe'); p.innerHTML = origine[n];
+      if (!p.offsetWidth) return;
+      const mots = p.textContent.split(/([ \t\n]+)/);   // pas l'espace insécable : « sens : » reste soudé
+      p.innerHTML = mots.map((m) => /^[ \t\n]+$/.test(m) ? m : '<span class="mot-tmp">' + m.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>').join('');
+      const lignes = []; let haut = null;
+      p.querySelectorAll('.mot-tmp').forEach((sp) => { const t = sp.offsetTop; if (t !== haut) { lignes.push([]); haut = t; } lignes[lignes.length - 1].push(sp.textContent); });
+      p.innerHTML = '';
+      lignes.forEach((l) => {
+        const el = document.createElement('span'); el.className = 'accueil-v2__ligne'; el.textContent = l.join(' ');
+        if (anime) el.style.animationDelay = (0.5 + 0.07 * k++).toFixed(2) + 's'; else el.style.animation = 'none';
+        p.appendChild(el);
+      });
+      p.classList.add('est-decoupe');
+    });
+  }
+  const pret = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  pret.then(() => decouper(true));
+  let minuterie = 0, largeur = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === largeur) return; largeur = innerWidth; clearTimeout(minuterie); minuterie = setTimeout(() => { if (ps.every((p) => p.classList.contains('est-decoupe'))) decouper(false); }, 150); });
 })();
 </script>
 </body>
