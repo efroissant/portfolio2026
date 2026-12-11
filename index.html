@@ -12358,6 +12358,12 @@
   .pp__ecran.pp__ecran { border-radius: var(--r-visuel); }
   /* Études : la page commence 8 px sous les boutons du haut (16 + 48 + 8), rien ne passe dessous. */
   @media (min-width: 1024px) { html body .stage.stage :is(#doc-loblaw, #doc-gvq, #doc-roche).doc.doc.doc:not(#_):not(#_):not(#_) { top: 72px !important; bottom: 0 !important; height: auto !important; } }
+  /* Projets : la barre de défilement de la page ne doit pas rétrécir la grille ;
+     les cartes s'étendent sur les 12 colonnes de l'écran (4 colonnes chacune). */
+  @media (min-width: 1024px) {
+    html body .page-projets .pp.pp { width: calc(100vw - 2 * var(--marge-site)); max-width: none; box-sizing: border-box; }
+    html body .page-projets.page-projets { overflow-x: hidden; }
+  }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
