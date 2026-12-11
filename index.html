@@ -23566,8 +23566,8 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
 })();
 </script>
 <script>
-/* Arrivée : « Salut, moi c’est Emmanu » se tape lettre par lettre, « Emmanu » s'efface pour
-   « Manu », puis « Voici mon portfolio ! », puis le bouton Envoyer s'enfonce et le reste de l'accueil apparaît.
+/* Arrivée : « Hey, Emmanu » se tape lettre par lettre, « Emmanu » s'efface pour
+   « Manu ! », puis le bouton Envoyer s'enfonce et le reste de l'accueil apparaît.
    Un clic, une touche ou la molette font tout apparaître d'un coup. */
 (function bonjourTape() {
   const html = document.documentElement;
@@ -23576,9 +23576,10 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   const [l1, l2] = p ? p.querySelectorAll(':scope > span') : [];
   if (!l1 || !l2) { html.classList.remove('intro-tape'); return; }
   const final1 = l1.textContent, final2 = l2.textContent;
-  const depart1 = 'Salut, moi c’est Manu', depart2 = 'Voici mon portfolio\u00a0!';   // l'écran de départ a ses propres phrases ; l'accueil garde les siennes
+  const depart1 = 'Hey, Manu\u00a0!', depart2 = '';   // l'écran de départ a ses propres phrases ; l'accueil garde les siennes
   const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';   // la 2e ligne garde sa place : le bloc ne saute pas
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
+  if (!depart2) l2.style.display = 'none';   // une seule ligne : le bouton vient juste dessous
   const curseur = document.createElement('span'); curseur.className = 'curseur-tape'; curseur.setAttribute('aria-hidden', 'true');
   const bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'envoyer-tape'; bouton.setAttribute('aria-label', 'Envoyer');
   bouton.innerHTML = '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -23664,6 +23665,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
       const sortie = bloc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
       sortie.onfinish = () => {
         l1.textContent = final1; l2.textContent = final2;   // l'accueil retrouve ses deux lignes
+        l2.style.display = '';
         bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = '';
         sortie.cancel();
         // L'avatar et le texte montent comme les autres éléments de l'accueil (même mouvement, même rythme).
@@ -23680,7 +23682,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   (async () => {
     l1.append(curseur); libre(true);
     await attendre(600);
-    const debut = 'Salut, moi c’est ', faux = 'Emmanu';
+    const debut = 'Hey, ', faux = 'Emmanu';
     await taper(l1, debut + faux); if (fini) return;
     await attendre(450); if (fini) return;
     fusionner(l1);
@@ -23688,7 +23690,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
     await attendre(150); if (fini) return;
     await taper(l1, depart1.slice(debut.length)); if (fini) return;
     await attendre(120); if (fini) return;
-    await taper(l2, depart2); if (fini) return;   // l'écran de départ a sa propre 2e ligne ; l'accueil garde la sienne
+    if (depart2) { await taper(l2, depart2); if (fini) return; }   // l'écran de départ n'a plus de 2e ligne ; l'accueil garde la sienne
     bouton.classList.add('est-pret');
     await attendre(450); if (fini) return;
     terminer();
