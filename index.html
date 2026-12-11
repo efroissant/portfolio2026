@@ -23566,8 +23566,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
 })();
 </script>
 <script>
-/* Arrivée : « Hey, Emmanu » se tape lettre par lettre, « Emmanu » s'efface pour
-   « Manu ! », puis le bouton Envoyer s'enfonce et le reste de l'accueil apparaît.
+/* Arrivée : « Hey, c’est Manu ! » puis « Designer UX/UI à Montréal. » se tapent lettre par lettre, puis le bouton Envoyer s'enfonce et le reste de l'accueil apparaît.
    Un clic, une touche ou la molette font tout apparaître d'un coup. */
 (function bonjourTape() {
   const html = document.documentElement;
@@ -23576,7 +23575,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   const [l1, l2] = p ? p.querySelectorAll(':scope > span') : [];
   if (!l1 || !l2) { html.classList.remove('intro-tape'); return; }
   const final1 = l1.textContent, final2 = l2.textContent;
-  const depart1 = 'Hey, Manu\u00a0!', depart2 = '';   // l'écran de départ a ses propres phrases ; l'accueil garde les siennes
+  const depart1 = 'Hey, c’est Manu\u00a0!', depart2 = 'Designer UX/UI à Montréal.';   // l'écran de départ a ses propres phrases ; l'accueil garde les siennes
   const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';   // la 2e ligne garde sa place : le bloc ne saute pas
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
   if (!depart2) l2.style.display = 'none';   // une seule ligne : le bouton vient juste dessous
@@ -23682,13 +23681,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   (async () => {
     l1.append(curseur); libre(true);
     await attendre(600);
-    const debut = 'Hey, ', faux = 'Emmanu';
-    await taper(l1, debut + faux); if (fini) return;
-    await attendre(450); if (fini) return;
-    fusionner(l1);
-    await effacer(l1, lettres(faux).length); if (fini) return;
-    await attendre(150); if (fini) return;
-    await taper(l1, depart1.slice(debut.length)); if (fini) return;
+    await taper(l1, depart1); if (fini) return;   // directement « Manu », sans correction
     await attendre(120); if (fini) return;
     if (depart2) { await taper(l2, depart2); if (fini) return; }   // l'écran de départ n'a plus de 2e ligne ; l'accueil garde la sienne
     bouton.classList.add('est-pret');
