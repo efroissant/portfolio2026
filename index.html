@@ -21552,7 +21552,6 @@ document.addEventListener('click', (e) => {
     const remplir = (k) => {
       const v = Math.round(k * 100 / champs.length), pleine = k === champs.length;
       jauge.style.setProperty('--jauge', v + '%'); jaugeVal.textContent = v + '\u00a0%';
-      if (k > 0 && v > avant) gain(v - avant);
       avant = v;
       jauge.classList.toggle('pleine', pleine); sexe.classList.toggle('gagne', pleine);
       if (pleine && window.sonClicDemo) setTimeout(window.sonClicDemo, 350);
