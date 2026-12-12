@@ -12333,7 +12333,8 @@
   }
   /* Nav du bas sur la grille : quatre groupes de 3 colonnes (colonnes 1, 4, 7 et 10), mêmes marges que le reste. */
   @media (min-width: 1024px) {
-    html body .stage .pied .pied__grille.pied__grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 0 var(--marge-site); justify-content: stretch; }
+    /* Les 4 groupes forment un seul bloc centré dans l'écran, avec le même écart entre chacun. */
+    html body .stage .pied .pied__grille.pied__grille { display: flex; justify-content: center; align-items: flex-start; gap: clamp(64px, 8vw, 160px); width: 100%; padding: 0 var(--marge-site); box-sizing: border-box; }
   }
   /* Bouton « ← Projets » en haut à gauche des études : même pastille que la top nav (hover, ombre, tic). */
   .accueil-v2__retour { display: none; }
