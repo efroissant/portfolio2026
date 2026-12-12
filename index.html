@@ -12378,6 +12378,14 @@
      Passe devant « Les photos n'ont plus de coins arrondis », qui vaut pour le reste du site. */
   html:root body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__panneau :is(img, video, iframe):not(#_):not(#_):not(#_):not(#_),
   html:root body .page-projets .pp__ecran :is(img, video):not(#_):not(#_):not(#_):not(#_):not(#_) { border-radius: var(--r-visuel) !important; }
+  /* Audit : les erreurs repérées, des pastilles blanches numérotées ; une onde légère s'en échappe, en boucle, l'une après l'autre. */
+  html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs .ecran-erreurs__point.ecran-erreurs__point:not(#_):not(#_) { width: 28px; height: 28px; background: #FFFFFF !important; box-shadow: 0 0 0 1px rgba(28, 25, 23, .08), 0 4px 12px rgba(28, 25, 23, .18); cursor: default; }
+  html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs .ecran-erreurs__point.ecran-erreurs__point:not(#_):not(#_) .ecran-erreurs__num { font-size: 12px !important; line-height: 28px !important; font-weight: 500 !important; color: #161615 !important; font-variant-numeric: tabular-nums; }
+  html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs .ecran-erreurs__point.ecran-erreurs__point:not(#_):not(#_)::after { background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 1px rgba(28, 25, 23, .22), 0 2px 8px rgba(28, 25, 23, .10); z-index: -1; animation: none; }
+  html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs.est-vu .ecran-erreurs__point.ecran-erreurs__point:not(#_):not(#_)::after { animation: audit-onde 2.8s cubic-bezier(.2, .7, .3, 1) calc(1150ms + var(--i) * 350ms) infinite; }
+  @keyframes audit-onde { 0% { opacity: .9; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.1); } }
+  html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs .ecran-erreurs__point.ecran-erreurs__point:not(#_):not(#_):is(:hover, :focus-visible) { box-shadow: 0 0 0 1px rgba(28, 25, 23, .12), 0 6px 16px rgba(28, 25, 23, .24); }
+  @media (prefers-reduced-motion: reduce) { html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs.est-vu .ecran-erreurs__point.ecran-erreurs__point:not(#_):not(#_)::after { animation: none; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
