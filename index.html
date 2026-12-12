@@ -12419,6 +12419,13 @@
   html body .ab .ab__photo--90s img { filter: sepia(.22) saturate(.88) contrast(.94) brightness(1.03) hue-rotate(-8deg); }
   html body .ab .ab__photo--90s::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 196, 140, .14), rgba(120, 70, 160, .10)); mix-blend-mode: soft-light; }
   html body .ab .ab__photo--90s::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); box-shadow: inset 0 0 80px rgba(40, 20, 0, .18); }
+  /* Accueil : lien « Projets → » sous le bonjour ; il monte après les deux lignes, la flèche avance au survol. */
+  html body .stage .accueil-v2 .accueil-v2__bonjour p > a.accueil-v2__vers-projets { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin-top: 8px; color: #1C1917; font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: rgba(28, 25, 23, .3); transition: text-decoration-color 200ms ease; animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) 1.4s backwards; }
+  html body .stage .accueil-v2 .accueil-v2__bonjour p > a.accueil-v2__vers-projets i { font-style: normal; display: inline-block; transition: transform 250ms cubic-bezier(.22, 1, .36, 1); }
+  html body .stage .accueil-v2 .accueil-v2__bonjour p > a.accueil-v2__vers-projets:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+  html body .stage .accueil-v2 .accueil-v2__bonjour p > a.accueil-v2__vers-projets:is(:hover, :focus-visible) i { transform: translateX(4px); }
+  html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour p > a.accueil-v2__vers-projets { display: none; }
+  @media (prefers-reduced-motion: reduce) { html body .stage .accueil-v2 .accueil-v2__bonjour p > a.accueil-v2__vers-projets { animation: none; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -12945,7 +12952,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
   <div class="accueil-v2" aria-label="Accueil">
     <div class="accueil-v2__bonjour">
       <img class="accueil-v2__photo" src="portrait-sourire-600.jpg" alt="" width="64" height="64" draggable="false">
-      <p><span>Hey, c’est Manu.</span><span class="accueil-v2__gris">Je design des produits numériques.</span></p>
+      <p><span>Hey, c’est Manu.</span><span class="accueil-v2__gris">Je design des produits numériques.</span><a class="accueil-v2__vers-projets" href="#projets">Projets<i aria-hidden="true">→</i></a></p>
     </div>
     <!-- L'heure à Montréal : en haut à droite de l'accueil, au niveau du bonjour ; elle s'affole au survol. -->
     <div class="horloge accueil-v2__horloge" role="img" aria-label="Heure à Montréal">
