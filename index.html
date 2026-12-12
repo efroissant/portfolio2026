@@ -12319,7 +12319,7 @@
   .bulle-deja::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px; background: #FFFFFF; transform: rotate(45deg); box-shadow: -1px -1px 0 rgba(0, 0, 0, .05); }
   .bulle-deja.est-visible { opacity: 1; transform: translate(-50%, 0); filter: blur(0); }
   /* GVQ et Roche au format « zine » : la maquette Figma, la couverture du magazine, les démos animées. */
-  :is(#doc-gvq, #doc-roche) .zn__panneau--figma iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: 8px; background: #FFFFFF; }
+  :is(#doc-gvq, #doc-roche) .zn__panneau--figma iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--r-visuel); background: #FFFFFF; }
   :is(#doc-gvq, #doc-roche) .zn__panneau--centre img { width: auto; max-width: min(360px, 100%); margin: 0 auto; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
   #doc-roche .zn__lien { color: #161615; }
   html body .stage #doc-roche.doc .zn .zn__figure > .zn__panneau--demo { min-height: 480px; align-items: center; overflow: visible; }
@@ -12341,10 +12341,11 @@
     html body .stage.stage.a-un-doc:not(.menu-v2-ouvert):not(.pied-visible) .accueil-v2 > .accueil-v2__retour.accueil-v2__retour { display: block !important; position: absolute; top: 16px; left: var(--marge-site); }
     html body .stage .accueil-v2 .accueil-v2__retour .accueil-v2__rond--texte.accueil-v2__rond { width: auto; display: flex; align-items: center; gap: 8px; padding: 0 20px 0 16px; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; color: #1C1917; }
   }
-  /* Visuels des études et de la page Projets : un seul rayon (--r-visuel) partout — 0, comme les photos
-     (voir « Les photos n'ont plus de coins arrondis ») — et dans une paire, la photo et la démo occupent
-     exactement la même boîte (même marge intérieure, même hauteur). */
-  :root { --r-visuel: 0px; }
+  /* Visuels des études et de la page Projets : un seul rayon (--r-visuel) partout. Deux rayons imbriqués :
+     en principe intérieur = extérieur − marge ; ici la marge (40 à 90 px) dépasse le rayon du panneau
+     (16 à 20 px), on garde donc un petit rayon de la même échelle, plus petit que celui du panneau : 8 px.
+     Dans une paire, la photo et la démo occupent exactement la même boîte (même marge, même hauteur). */
+  :root { --r-visuel: var(--r-controle); }
   html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__panneau :is(img, video, iframe):not(#_):not(#_) { border-radius: var(--r-visuel) !important; }
   html body .stage :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau.zn__panneau.zn__panneau.zn__panneau:not(#_) { display: grid !important; grid-template-rows: minmax(0, 1fr) !important; grid-template-columns: minmax(0, 1fr) !important; place-items: stretch; min-height: 0; aspect-ratio: 640 / 570; padding: calc(8% + 16px) !important; }   /* dedans : 506 × 436, la hauteur du formulaire à trois champs */
   html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__duo .zn__panneau:not(.zn__panneau--demo) :is(img, video):not(#_):not(#_) { position: static; inset: auto; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
@@ -12373,6 +12374,10 @@
       --zn-large: calc((100% - 2 * var(--marge-site) - 264px) * 10 / 12 + 216px);
     }
   }
+  /* Visuels dans un panneau (études, page Projets) : le rayon intérieur --r-visuel, plus petit que celui du panneau.
+     Passe devant « Les photos n'ont plus de coins arrondis », qui vaut pour le reste du site. */
+  html:root body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn .zn__panneau :is(img, video, iframe):not(#_):not(#_):not(#_):not(#_),
+  html:root body .page-projets .pp__ecran :is(img, video):not(#_):not(#_):not(#_):not(#_):not(#_) { border-radius: var(--r-visuel) !important; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
