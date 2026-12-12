@@ -12420,6 +12420,8 @@
   html body .ab .ab__photo--90s::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(255, 196, 140, .14), rgba(120, 70, 160, .10)); mix-blend-mode: soft-light; }
   html body .ab .ab__photo--90s::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .22; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); box-shadow: inset 0 0 80px rgba(40, 20, 0, .18); }
   /* Accueil : lien « Projets → » sous le bonjour ; il monte après les deux lignes, la flèche avance au survol. */
+  /* GVQ : vidéo de réservation dans le panneau gris, coins arrondis comme les images */
+  html body .zn .zn__panneau > video.zn__video-gvq { display: block; width: 100%; height: auto; aspect-ratio: 1068 / 770; object-fit: cover; object-position: left center; border-radius: 8px; background: #1C1917; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -13485,7 +13487,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
               <div><dt>Période</dt><dd>2024 · 8 mois</dd></div>
             </dl>
           </header>
-          <figure class="zn__figure zn__hero zn__revele"><div class="zn__panneau"><img src="gvq-vignette-2000.webp" alt="Page d’accueil d’Avenue pour l’International Palliative Care Congress, du 3 au 5 juillet 2024 : une photo sombre de deux personnes enlacées, et en bas les champs lieu, dates et voyageurs." width="1469" height="878"></div></figure>
+          <figure class="zn__figure zn__hero zn__revele"><div class="zn__panneau"><video class="zn__video-gvq" src="gvq-reservation.mp4" poster="gvq-vignette-2000.webp" autoplay muted loop playsinline preload="auto" aria-label="Page d’accueil d’Avenue pour l’International Palliative Care Congress : on choisit les dates, puis les voyageurs et les chambres, avant de lancer la recherche." width="1086" height="770"></video></div></figure>
 
           <section class="zn__texte zn__revele">
             <h2>Aperçu</h2>
