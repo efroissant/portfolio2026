@@ -23398,6 +23398,27 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   const sc = doc.querySelector('.doc__scroll');
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('est-vu'); io.unobserve(e.target); } }), { root: sc, rootMargin: '0px 0px -8% 0px' });
   page.querySelectorAll('.zn__revele').forEach((el) => io.observe(el));
+  // À chaque ouverture de l'étude (depuis Projets, le menu ou précédent / suivant) : comme à l'accueil,
+  // l'en-tête monte morceau par morceau (compteur, titre, chaque ligne de la fiche, puis la grande image),
+  // et les blocs plus bas se dévoilent de nouveau au défilement.
+  const MONTE = [{ opacity: 0, transform: 'translateY(16px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
+  const cle = '#case/' + id.slice(4);
+  let ouverte = false;
+  const ouvrir = () => {
+    const ici = location.hash === cle;
+    if (!ici) { ouverte = false; return; }
+    if (ouverte) return;
+    ouverte = true;
+    requestAnimationFrame(() => {
+      const tete = page.querySelector('.zn__tete'), hero = page.querySelector('.zn__hero');
+      page.querySelectorAll('.zn__revele').forEach((el) => { if (el !== tete && el !== hero) { el.classList.remove('est-vu'); io.observe(el); } });
+      [tete, hero].forEach((el) => { if (!el) return; io.unobserve(el); el.style.transition = 'none'; el.classList.add('est-vu'); el.offsetWidth; el.style.transition = ''; });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const pieces = [...page.querySelectorAll('.zn__tete .zn__compteur, .zn__tete .zn__titre, .zn__tete .zn__fiche > div'), hero].filter(Boolean);
+      pieces.forEach((el, k) => el.animate(MONTE, { duration: 1000, delay: 80 + k * 90, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }));
+    });
+  };
+  addEventListener('popstate', ouvrir); addEventListener('hashchange', ouvrir); ouvrir();
   page.querySelectorAll('[data-zn-case]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault(); history.pushState(null, '', '#case/' + a.dataset.znCase); dispatchEvent(new PopStateEvent('popstate'));
   }));
