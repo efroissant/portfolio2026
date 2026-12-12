@@ -12364,6 +12364,8 @@
     html body .page-projets .pp.pp { width: calc(100vw - 2 * var(--marge-site)); max-width: none; box-sizing: border-box; }
     html body .page-projets.page-projets { overflow-x: hidden; }
   }
+  /* Études : chaque grande section porte son numéro, dans la même pastille que le compteur « 01 / 03 ». */
+  :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte h2 .zn__num { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -13910,15 +13912,17 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           <figure class="zn__figure zn__hero zn__revele"><div class="zn__panneau"><img src="lob-pharmacienne.webp" alt="Une pharmacienne à son poste, entre deux écrans." width="2000" height="1274"></div></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Aperçu</h2>
+            <h2><span class="zn__num">01</span>Le contexte</h2>
             <p>Healthwatch servait les pharmaciens de Shoppers Drug Mart et Pharmaprix depuis 2009. Au fil de 13&nbsp;ans d’ajouts successifs, l’outil avait perdu en cohérence, et certains parcours laissaient passer des erreurs. Les équipes, elles, le connaissaient par cœur. Le mandat de départ était une refonte complète. Faute de budget, il est devenu une révision des interfaces clés, écran par écran.</p>
           </section>
           <section class="zn__texte zn__revele">
-            <h2>Mon rôle</h2>
+            <h2><span class="zn__num">02</span>Mon rôle et les contraintes</h2>
             <p>Dans un contexte de résistance au changement, j’ai audité Healthwatch et analysé les observations de terrain avec l’équipe produit. À partir des user stories, j’ai conçu les interfaces de gestion des ordonnances, des stocks, des équipes et des dossiers patients&nbsp;: 150 user stories traitées, 30 écrans redessinés ou créés.</p>
+            <p>Des développeurs déjà en production à mon arrivée. Un processus qui oscillait entre Agile et Waterfall. L’accès aux utilisateurs refusé pendant deux ans. Autant de frictions qui ont exigé autant d’adaptations&nbsp;: négocier les priorités, documenter pour convaincre, avancer dans l’incertitude.</p>
           </section>
           <section class="zn__texte zn__revele">
-            <h2>Ce que l’audit a trouvé</h2>
+            <h2><span class="zn__num">03</span>Recherche</h2>
+            <p>Ce que l’audit de Healthwatch a trouvé, du plus grave au plus fin&nbsp;:</p>
             <ul>
               <li><b>Critique.</b> Ni hiérarchie, ni validation de saisie. Il fallait structurer et valider.</li>
               <li><b>Modéré.</b> Une barre d’outils surchargée. Il fallait prioriser les actions.</li>
@@ -13935,7 +13939,6 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           </div>
 
           <section class="zn__texte zn__revele">
-            <h2>Sur le terrain</h2>
             <p>Avec l’équipe produit, nous avons analysé les observations de terrain pour reconstituer le parcours d’une ordonnance, et voir dans quel environnement il se déroule.</p>
             <ol>
               <li><b>Réception</b> de l’ordonnance.</li>
@@ -13948,7 +13951,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           <figure class="zn__figure zn__revele"><div class="zn__panneau"><video src="lob-contexte-1280.mp4" poster="lob-contexte-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Une cliente lit l’étiquette d’un flacon devant les rayons d’une pharmacie."></video></div><figcaption><span>4 / 8</span>Le parcours d’une ordonnance, du rayon au comptoir.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Décisions et compromis</h2>
+            <h2><span class="zn__num">04</span>Décisions de design</h2>
             <ul>
               <li><b>Tenir compte de la lumière du comptoir.</b> Un éclairage blanc intense et des reflets toute la journée&nbsp;: forte lumière, fatigue oculaire, vision moins nette, erreur de saisie.</li>
               <li><b>Ralentir seulement là où une erreur peut blesser.</b> En orange, une erreur probable&nbsp;: on alerte sans bloquer. En rouge, une dose incohérente&nbsp;: on fait retaper.</li>
@@ -13967,11 +13970,9 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           </div>
 
           <section class="zn__texte zn__revele">
-            <h2>Concevoir dans la résistance</h2>
-            <p>Des développeurs déjà en production à mon arrivée. Un processus qui oscillait entre Agile et Waterfall. L’accès aux utilisateurs refusé pendant deux ans. Autant de frictions qui ont exigé autant d’adaptations&nbsp;: négocier les priorités, documenter pour convaincre, avancer dans l’incertitude.</p>
-          </section>
-          <section class="zn__texte zn__revele">
-            <h2>Chronologie</h2>
+            <h2><span class="zn__num">05</span>Résultats</h2>
+            <p>Plus lisible, plus ergonomique, plus inclusif&nbsp;: c’est ce qu’ont dit les pharmaciens aux tests, face à Healthwatch. Le projet a été arrêté faute de budget et n’a pas été mis en production. Mais devant les pharmaciens, chaque choix a tenu.</p>
+            <p>Le projet, en dates&nbsp;:</p>
             <ul>
               <li><b>Février 2021.</b> Arrivée, en sprints Agile.</li>
               <li><b>Juillet 2021.</b> Pivot d’équipe.</li>
@@ -13981,17 +13982,17 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
               <li><b>Septembre 2023.</b> Départ.</li>
             </ul>
           </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="lob-pharmacienne.webp" alt="Une pharmacienne à son poste, entre deux écrans." loading="lazy" decoding="async"></div><figcaption><span>8 / 8</span>Healthwatch n’a pas été mis en production. La méthode, elle, reste.</figcaption></figure>
+
           <section class="zn__texte zn__revele">
-            <h2>Où en est le projet</h2>
-            <p>Plus lisible, plus ergonomique, plus inclusif&nbsp;: c’est ce qu’ont dit les pharmaciens aux tests, face à Healthwatch. Le projet a été arrêté faute de budget et n’a pas été mis en production. Mais devant les pharmaciens, chaque choix a tenu.</p>
+            <h2><span class="zn__num">06</span>Ce que j’en retiens</h2>
+            <p>J’ai tout appris sur ce projet. Travailler sur un gros chantier, avec énormément de gens impliqués, de près ou de loin. Composer avec des parties prenantes, des équipes très diverses et des développeurs. Simplifier le quotidien des pharmaciens sans jamais perdre de vue la sécurité du patient, au bout de la chaîne.</p>
             <ul>
               <li><b>Partir du terrain,</b> même quand l’accès aux utilisateurs est fermé.</li>
               <li><b>Documenter pour convaincre,</b> surtout face à la résistance.</li>
               <li><b>Concevoir pour tous les patients,</b> pas seulement pour la majorité.</li>
             </ul>
           </section>
-          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="lob-pharmacienne.webp" alt="Une pharmacienne à son poste, entre deux écrans." loading="lazy" decoding="async"></div><figcaption><span>8 / 8</span>Healthwatch n’a pas été mis en production. La méthode, elle, reste.</figcaption></figure>
-
           <nav class="zn__suite zn__revele" aria-label="Autres études">
             <a href="#case/roche" data-zn-case="roche"><span>← Précédent</span>Roche Diabetes Care</a>
             <a href="#case/gvq" data-zn-case="gvq"><span>Suivant →</span>Groupe Voyage Québec</a>
