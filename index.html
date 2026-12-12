@@ -12411,6 +12411,8 @@
     html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__champ:not(#_):not(#_):not(#_) { height: 44px !important; min-height: 0 !important; }
   }
   @media (prefers-reduced-motion: reduce) { html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe :is(.cs__gain, .cs__eclats) { display: none; } html body .stage #doc-loblaw.doc .zn .uc.uc.uc.uc.uc.uc.uc.uc.uc.uc .sexe.sexe .cs__jauge-val { animation: none !important; } }
+  /* Bio : la photo du dessin sur tablette, recadrée en 4:5 autour du visage dessiné et du stylet. */
+  html body .ab .ab__photo--dessin img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -12817,7 +12819,8 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           <p class="ab__liens"><a href="https://www.linkedin.com/in/efroissant/" target="_blank" rel="noopener">LinkedIn&nbsp;↗</a></p>
         </div>
         <div class="ab__cote">
-          <figure class="ab__photo"><img src="livret-mur-photo.jpg" alt="Moi devant un mur blanc sous les palmiers, la main en visière, qui regarde au loin." width="1774" height="887" loading="lazy" draggable="false"></figure>
+          <figure class="ab__photo ab__photo--mur"><img src="livret-mur-photo.jpg" alt="Moi devant un mur blanc sous les palmiers, la main en visière, qui regarde au loin." width="1774" height="887" loading="lazy" draggable="false"></figure>
+          <figure class="ab__photo ab__photo--dessin"><img src="bio-dessin-photoshop.jpg" alt="Ma main au stylet sur une tablette graphique : je dessine dans Photoshop le visage d’un garçon surpris, au crayon noir." width="900" height="1600" loading="lazy" draggable="false"></figure>
         </div>
       </section>
 
