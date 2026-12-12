@@ -12366,6 +12366,13 @@
   }
   /* Études : chaque grande section porte son numéro, dans la même pastille que le compteur « 01 / 03 ». */
   :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn__texte h2 .zn__num { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
+  /* Études, écrans moyens (MacBook Air) : les visuels sur 10 colonnes (2 à 11), les paires sur 5 + 5.
+     En-tête, fiche et précédent / suivant restent sur les 12 colonnes. */
+  @media (min-width: 1024px) and (max-width: 1799px) {
+    html body :is(#doc-loblaw, #doc-gvq, #doc-roche) .zn :is(.zn__figure.zn__revele, .zn__duo, .zn__demo--lumiere, .zn__legende) {
+      --zn-large: calc((100% - 2 * var(--marge-site) - 264px) * 10 / 12 + 216px);
+    }
+  }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
