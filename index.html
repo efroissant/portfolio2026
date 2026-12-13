@@ -12422,6 +12422,8 @@
   /* Accueil : lien « Projets → » sous le bonjour ; il monte après les deux lignes, la flèche avance au survol. */
   /* GVQ : vidéo de réservation dans le panneau gris, coins arrondis comme les images */
   html body .zn .zn__panneau > video.zn__video-gvq { display: block; width: 100%; height: auto; aspect-ratio: 1896 / 1358; object-fit: cover; object-position: left center; border-radius: 8px; background: #1C1917; }
+  /* Démarrage : même numérotation de section que les études (pastille grise) */
+  #doc-demarrage h2.uc__label .zn__num { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -13396,7 +13398,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
         </header>
 
         <section class="uc__bloc uc__rejeu" data-l="8">
-          <h2 class="uc__label">En direct</h2>
+          <h2 class="uc__label"><span class="zn__num">01</span>En direct</h2>
           <p class="uc__fort">Le démarrage, tel qu’il s’écrit.</p>
           <div class="dem-rejeu dem-kit" data-anime="rejeu" role="img" aria-label="Rejeu de l’écran de démarrage : sept lignes de mots et de signes dessinés s’écrivent lettre par lettre, jusqu’à « Site ready… »."></div>
           <p class="uc__petit">Rien n’est une image&nbsp;: chaque lettre est du texte, chaque signe un tracé d’un pixel.</p>
@@ -13411,14 +13413,14 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
         </ul>
 
         <section class="uc__bloc uc__dessins" data-l="6">
-          <h2 class="uc__label">Pourquoi des signes dessinés</h2>
+          <h2 class="uc__label"><span class="zn__num">02</span>Pourquoi des signes dessinés</h2>
           <p class="uc__fort">Des images que tout le monde lit, dans toutes les langues.</p>
           <div class="dem-signes" data-anime="signes"></div>
           <p class="uc__petit">Dessinés au trait d’un pixel, ils parlent avec la même voix que le reste du site, sur tous les écrans.</p>
         </section>
 
         <section class="uc__bloc uc__liaisons" data-l="4">
-          <h2 class="uc__label">Pourquoi des liaisons</h2>
+          <h2 class="uc__label"><span class="zn__num">03</span>Pourquoi des liaisons</h2>
           <p class="uc__fort">Cinq liaisons pour transformer des images en phrases.</p>
           <ul class="dem-liaisons dem-kit" data-anime="liaisons">
             <li><span class="dem-liaisons__signe" data-morceau="->"></span><span>un passage, d’une étape à l’autre</span></li>
@@ -13430,7 +13432,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
         </section>
 
         <section class="uc__bloc uc__cle-bloc" data-l="15">
-          <h2 class="uc__label">La clé, ligne par ligne</h2>
+          <h2 class="uc__label"><span class="zn__num">04</span>La clé, ligne par ligne</h2>
           <p class="uc__fort">Ce que chaque ligne raconte.</p>
           <ol class="dem-cle dem-kit">
             <li><span class="dem-cle__ligne" data-ligne="0"></span><span><strong>1981.</strong> Une naissance en France, près de Lille, et une enfance à la campagne.</span></li>
@@ -13444,7 +13446,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
         </section>
 
         <section class="uc__bloc">
-          <h2 class="uc__label">Ce que ça dit de mon travail</h2>
+          <h2 class="uc__label"><span class="zn__num">05</span>Ce que ça dit de mon travail</h2>
           <p class="uc__fort">Deux secondes, pas une phrase&nbsp;: il faut choisir l’essentiel.</p>
           <p class="uc__petit">Choisir, soigner le rythme et l’ordre de lecture&nbsp;: c’est ce que je fais avec une interface.</p>
         </section>
@@ -13490,7 +13492,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           <figure class="zn__figure zn__hero zn__revele"><div class="zn__panneau"><video class="zn__video-gvq" src="gvq-reservation.mp4?v=2" poster="gvq-vignette-2000.webp" autoplay muted loop playsinline preload="auto" aria-label="Page d’accueil d’Avenue pour l’International Palliative Care Congress : on choisit les dates, puis les voyageurs et les chambres, avant de lancer la recherche." width="1916" height="1358"></video></div></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Aperçu</h2>
+            <h2><span class="zn__num">01</span>Aperçu</h2>
             <p>Comment vendre un produit qui n’existe pas encore&nbsp;? Sans produit existant ni recherche terrain, trois choix ont rendu l’expérience évidente.</p>
             <ul>
               <li><b>40&nbsp;→&nbsp;10</b> sessions affichées à la fois.</li>
@@ -13499,41 +13501,41 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
             </ul>
           </section>
           <section class="zn__texte zn__revele">
-            <h2>Mon rôle</h2>
+            <h2><span class="zn__num">02</span>Mon rôle</h2>
             <p>J’ai conçu seul l’expérience d’Avenue, de l’accueil au paiement&nbsp;: le parcours, les interfaces et le prototype dans Figma. Je travaillais avec deux PO et une équipe de développement à distance, sans recherche terrain&nbsp;: chaque choix devait s’appuyer sur des réflexes que les gens ont déjà.</p>
           </section>
           <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-voyageurs-1440.jpg?v=2" alt="Accueil d’Avenue : le choix des voyageurs ouvert, chambre 1, adultes et enfants, avec les dates du 15 au 18 décembre déjà choisies." width="1440" height="1024" loading="lazy" decoding="async"></div><figcaption><span>1 / 5</span>Le choix des voyageurs, chambre par chambre.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>En réduisant la charge</h2>
+            <h2><span class="zn__num">03</span>En réduisant la charge</h2>
             <p><b>Quarante sessions, c’est trop. Dix à la fois, ça se lit.</b> Un onglet par jour, et tout se parcourt au clavier.</p>
           </section>
           <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-agenda-920.jpg" srcset="gvq-agenda-1000.jpg 2x" alt="Agenda : un onglet par jour, dix sessions à la fois plutôt que quarante." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>2 / 5</span>Agenda&nbsp;: un onglet par jour, dix sessions à la fois plutôt que quarante.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>En restant honnête</h2>
+            <h2><span class="zn__num">04</span>En restant honnête</h2>
             <p><b>Dire qui paie, et ce qui reste.</b> <b>Official Hotel</b> nomme la relation commerciale. <b>Almost Gone</b> et <b>On Request</b> montrent la disponibilité. On sert le client sans tromper le participant.</p>
           </section>
           <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-tags-920.jpg" srcset="gvq-tags-1500.jpg 2x" alt="Les trois tags et ce que chacun annonce au participant." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>3 / 5</span>Les trois tags et ce que chacun annonce au participant.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>En gardant les réflexes</h2>
+            <h2><span class="zn__num">05</span>En gardant les réflexes</h2>
             <p><b>Ne pas réinventer ce que les gens savent déjà faire.</b> Une mise en page à la Booking ou Expedia&nbsp;: les gens gardent leurs réflexes et se concentrent sur leur choix.</p>
           </section>
           <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-resultats-920.jpg" srcset="gvq-resultats-1250.jpg 2x" alt="Résultats de recherche : filtres à gauche, cartes hôtel à droite." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>4 / 5</span>Résultats de recherche&nbsp;: filtres à gauche, cartes hôtel à droite.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Toute l’interface</h2>
+            <h2><span class="zn__num">06</span>Toute l’interface</h2>
             <p>Le parcours complet, dans Figma.</p>
           </section>
           <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--figma"><iframe title="Maquettes complètes de Groupe Voyage Québec dans Figma" src="https://embed.figma.com/design/A8NzHT9zA21W9m2XR4YnAz/GVQ-UI-complet?node-id=4031-26447&amp;code-node-id=4031-26447&amp;embed-host=share" loading="lazy" allowfullscreen></iframe></div><figcaption><span>5 / 5</span>Toutes les maquettes, de l’accueil au paiement.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Ce qu’on a obtenu</h2>
+            <h2><span class="zn__num">07</span>Ce qu’on a obtenu</h2>
             <p>Le MVP a vendu avant d’exister. Groupe Voyage Québec reprend le travail sur la plateforme.</p>
           </section>
           <section class="zn__texte zn__revele">
-            <h2>Ce que je ferais autrement</h2>
+            <h2><span class="zn__num">08</span>Ce que je ferais autrement</h2>
             <p>Tester avec de vrais participants. Et mesurer les pages clés&nbsp;: le produit vend, il reste à prouver qu’il performe.</p>
           </section>
 
@@ -13651,30 +13653,30 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           <figure class="zn__figure zn__hero zn__revele"><div class="zn__panneau"><img src="roche-landing-1750.webp" alt="Page d’accueil de l’Upside Challenge : le selfie retourné explique la campagne d’un coup d’œil." width="1750" height="980"></div></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Aperçu</h2>
+            <h2><span class="zn__num">01</span>Aperçu</h2>
             <p>Comment placer une pub sans trahir une cause&nbsp;? Le client imposait une publicité produit. Il fallait qu’elle se voie, sans casser l’élan de ceux qui participaient.</p>
           </section>
           <section class="zn__texte zn__revele">
-            <h2>Mon rôle</h2>
+            <h2><span class="zn__num">02</span>Mon rôle</h2>
             <p>Avec Cossette, j’ai assuré la direction artistique et l’UX/UI du site de la campagne, aux côtés d’un lead UX et d’un directeur de création&nbsp;: du mapping des concepts au parcours, du formulaire à la place de la pub, jusqu’aux écrans dans Sketch. En un mois.</p>
           </section>
           <section class="zn__texte zn__revele">
-            <h2>Le contexte</h2>
+            <h2><span class="zn__num">03</span>Le contexte</h2>
             <p><b>Retourner son selfie, comme un diagnostic retourne une vie.</b> Au printemps 2018, Roche lance un produit Accu-Chek avec la signature «&nbsp;Discover the upside&nbsp;». En novembre, pour le Mois du diabète, l’Upside Challenge invite les Canadiens à publier un selfie à l’envers. Chaque photo partagée déclenche un don de 5&nbsp;$ à la recherche.</p>
           </section>
 
           <section class="zn__texte zn__revele">
-            <h2>Avant toute maquette</h2>
+            <h2><span class="zn__num">04</span>Avant toute maquette</h2>
             <p><b>Cartographier les concepts.</b> Mécanique de participation, moments d’interaction, place de la marque&nbsp;: ce mapping a posé les bases du parcours.</p>
           </section>
           <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="postits"></div><figcaption><span>1 / 7</span>Des mots-clés en vrac, rangés sous trois thèmes.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Le benchmark comportemental</h2>
+            <h2><span class="zn__num">05</span>Le benchmark comportemental</h2>
             <p><b>Plus on s’investit dans une image, plus on la partage.</b> Texte, émojis, autocollants&nbsp;: c’est le pattern de l’Ego Investment. On ne partage plus une photo, on partage une version de soi.</p>
           </section>
           <section class="zn__texte zn__revele">
-            <h2>Les inspirations</h2>
+            <h2><span class="zn__num">06</span>Les inspirations</h2>
             <p><b>Un partage, un don.</b> Toyota, Johnson &amp; Johnson l’avaient prouvé&nbsp;: associer un geste personnel à un impact concret décuple la participation.</p>
           </section>
           <div class="zn__duo zn__revele">
@@ -13683,19 +13685,19 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           </div>
 
           <section class="zn__texte zn__revele">
-            <h2>Le plan du site</h2>
+            <h2><span class="zn__num">07</span>Le plan du site</h2>
             <p><b>D’où l’on arrive, où l’on repart.</b> Chaque partage ramène de nouveaux amis sur la page&nbsp;: la boucle, en pointillé, est le moteur de la campagne.</p>
           </section>
           <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="archi"></div><figcaption><span>4 / 7</span>Le plan du site, et la boucle du partage.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Le parcours</h2>
+            <h2><span class="zn__num">08</span>Le parcours</h2>
             <p>Un parcours court, qui porte deux idées&nbsp;: la personnalisation et la place de la pub.</p>
           </section>
           <figure class="zn__figure zn__revele"><div class="zn__panneau zn__panneau--demo uc" data-zn-place="flux"></div><figcaption><span>5 / 7</span>Huit étapes, quatre décisions.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2>Décisions et compromis</h2>
+            <h2><span class="zn__num">09</span>Décisions et compromis</h2>
             <ul>
               <li><b>Des données sans faire fuir.</b> Le client voulait des données marketing, mais chaque champ en plus fait abandonner. J’ai réduit le formulaire à l’essentiel&nbsp;: un courriel et un consentement.</li>
               <li><b>Placer la pub dans les creux du parcours.</b> Deux moments seulement&nbsp;: à l’entrée, avec un bouton pour passer, et pendant le chargement, quand on attend déjà.</li>
@@ -13707,7 +13709,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           </div>
 
           <section class="zn__texte zn__revele">
-            <h2>Ce qu’on a obtenu</h2>
+            <h2><span class="zn__num">10</span>Ce qu’on a obtenu</h2>
             <p>Une campagne reprise par Strategy Magazine et Newswire Canada. Les deux citent Cossette comme agence créative.</p>
             <p><a class="zn__lien" href="https://www.newswire.ca/news-releases/roche-diabetes-care-invites-canadians-to-join-the-upsidechallenge-in-support-of-national-diabetes-awareness-month-699286681.html" target="_blank" rel="noopener">Lire le communiqué de presse&nbsp;↗</a></p>
           </section>
