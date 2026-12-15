@@ -23076,7 +23076,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   // Carrousel des projets sous l'accueil. S : le défilement virtuel (lissé) ; les 100 premiers vh
   // font monter le carrousel et partir l'accueil, la suite fait avancer les vignettes.
   const PA = [
-    { nom: 'Shoppers Drug Mart', id: 'loblaw', c: '#F05454', img: 'lob-pharmacienne.webp', info: 'Pharmacie · 2021–23' },
+    { nom: 'Shoppers Drug Mart', id: 'loblaw', c: '#F05454', anime: 'champs', info: 'Pharmacie · 2021–23' },
     { nom: 'Groupe Voyage Québec', id: 'gvq', c: '#F5C044', img: 'gvq-vignette-2000.webp', info: 'Voyage · 2024', pos: '0 50%' },
     { nom: 'Roche Diabetes Care', id: 'roche', c: '#5AA2F0', img: 'roche-strategy-1064.webp', info: 'Santé · 2018' },
     { nom: 'Clinique Beaconsfield', c: '#29D177', img: 'clinique-beaconsfield-599.jpg', info: 'Étude à venir', pos: '50% 0' },
@@ -23153,6 +23153,8 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
     float l = dot(col, vec3(0.299, 0.587, 0.114));
     gl_FragColor = vec4(clamp(mix(vec3(l), col, sat), 0.0, 1.0), 1.0);
   }`;
+  const vignettesAnimees = [];
+  let dernierV = 0;
   function initGL() {
     const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr);
@@ -23167,6 +23169,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.uniform1i(gl.getUniformLocation(pr, 'T' + i), i);
       const cl = gl.getUniformLocation(pr, 'C' + i); gl.uniform4f(cl, 1, 1, 0, 0);
+      if (p.anime) { vignettesAnimees.push({ i, tx }); return; }   // texture redessinée à chaque image (voir champsAnimes)
       const f = (p.pos || '50% 50%').split(' ').map((v) => (parseFloat(v) || 0) / 100);
       const im = new Image(); im.src = p.img;
       im.decode().then(() => {
@@ -23177,6 +23180,103 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
         dessinerP(0);
       }).catch(() => {});
     });
+    if (vignettesAnimees.length) champsAnimes();
+  }
+  /* Vignette Shoppers : les trois champs du formulaire patient (sexe, genre, pronoms)
+     se remplissent seuls, sans curseur, en boucle. Dessinés dans un canvas qui sert
+     de texture à la vignette. Même style que la démo de l'étude. */
+  function champsAnimes() {
+    const T = 1024, cv = document.createElement('canvas'); cv.width = cv.height = T;
+    const c = cv.getContext('2d');
+    const CHAMPS = [
+      { nom: 'Sexe', choix: ['Féminin', 'Masculin', 'Intersexe', 'Ne souhaite pas répondre'], de: 2, a: 0 },
+      { nom: 'Genre', choix: ['Femme', 'Homme', 'Personne non binaire', 'Bispirituel·le'], de: 0, a: 2 },
+      { nom: 'Pronoms', choix: ['elle', 'il', 'iel', 'Mon prénom seulement'], de: 0, a: 2 },
+    ];
+    const POL = 'Geist, "Helvetica Neue", Arial, sans-serif';
+    const CW = 680, PAD = 48, LAB = 44, BOX = 84, GAP = 34;
+    const CH = PAD * 2 + CHAMPS.length * (LAB + BOX) + (CHAMPS.length - 1) * GAP;
+    const X0 = (T - CW) / 2, Y0 = (T - CH) / 2;
+    const ITEM = 60, LPAD = 10;
+    const PAS = 2300, DEBUT = 500, FIN = DEBUT + CHAMPS.length * PAS + 1700, CYCLE = FIN + 700;
+    const cl = (x) => Math.max(0, Math.min(1, x));
+    const doux = (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    const sort = (x) => 1 - Math.pow(1 - cl(x), 3);
+    function rr(x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+    function fond() {
+      const g = c.createLinearGradient(0, 0, T, T);
+      g.addColorStop(0, '#F8DCD3'); g.addColorStop(.55, '#F3E6E0'); g.addColorStop(1, '#ECE6F1');
+      c.fillStyle = g; c.fillRect(0, 0, T, T);
+      const r = c.createRadialGradient(T * .78, T * .18, 0, T * .78, T * .18, T * .6);
+      r.addColorStop(0, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = r; c.fillRect(0, 0, T, T);
+    }
+    function chevron(x, y, a) {
+      c.save(); c.translate(x, y); c.rotate(a * Math.PI); c.fillStyle = '#1C1917';
+      c.beginPath(); c.moveTo(-9, -4); c.lineTo(9, -4); c.lineTo(0, 6); c.closePath(); c.fill(); c.restore();
+    }
+    function image(t) {
+      c.clearRect(0, 0, T, T); fond();
+      // la carte
+      c.save(); c.shadowColor = 'rgba(28,25,23,.14)'; c.shadowBlur = 60; c.shadowOffsetY = 24;
+      rr(X0, Y0, CW, CH, 28); c.fillStyle = '#FFFFFF'; c.fill(); c.restore();
+      const reset = sort((t - FIN) / 500);          // fin de boucle : tout revient à « Choisir »
+      let liste = null;
+      CHAMPS.forEach((ch, k) => {
+        const t0 = DEBUT + k * PAS, u = t - t0;
+        const y = Y0 + PAD + k * (LAB + BOX + GAP);
+        const ouvert = u < 0 ? 0 : sort(u / 300) * (1 - sort((u - 1450) / 280));
+        const focus = u < 0 ? 0 : sort(u / 250) * (1 - sort((u - PAS) / 300));
+        const choisi = (u < 0 ? 0 : sort((u - 1450) / 320)) * (1 - reset);
+        c.font = '400 26px ' + POL; c.fillStyle = '#57534E'; c.textBaseline = 'alphabetic';
+        c.fillText(ch.nom, X0 + PAD, y + 28);
+        const by = y + LAB;
+        rr(X0 + PAD, by, CW - PAD * 2, BOX, 14); c.fillStyle = '#FFFFFF'; c.fill();
+        c.lineWidth = 2 + focus; c.strokeStyle = focus > 0 ? 'rgba(59,111,216,' + (0.25 + .75 * focus) + ')' : '#D6D3D1';
+        if (focus <= 0) c.strokeStyle = '#D6D3D1';
+        c.stroke();
+        if (focus > 0) { c.save(); rr(X0 + PAD - 5, by - 5, CW - PAD * 2 + 10, BOX + 10, 18); c.strokeStyle = 'rgba(59,111,216,' + (.14 * focus) + ')'; c.lineWidth = 6; c.stroke(); c.restore(); }
+        c.font = '400 34px ' + POL; c.textBaseline = 'middle';
+        if (choisi < 1) { c.globalAlpha = 1 - choisi; c.fillStyle = '#A8A29E'; c.fillText('Choisir', X0 + PAD + 24, by + BOX / 2 + 1 + choisi * -6); }
+        if (choisi > 0) { c.globalAlpha = choisi; c.fillStyle = '#1C1917'; c.fillText(ch.choix[ch.a], X0 + PAD + 24, by + BOX / 2 + 1 + (1 - choisi) * 8); }
+        c.globalAlpha = 1;
+        chevron(X0 + CW - PAD - 34, by + BOX / 2, ouvert);
+        if (ouvert > 0.001) liste = { ch, by, ouvert, u };
+      });
+      if (liste) {   // la liste ouverte passe au-dessus des champs suivants
+        const { ch, by, ouvert, u } = liste;
+        const lx = X0 + PAD, ly = by + BOX + 10 - (1 - ouvert) * 10, lw = CW - PAD * 2, lh = ch.choix.length * ITEM + LPAD * 2;
+        c.save(); c.globalAlpha = ouvert;
+        c.shadowColor = 'rgba(15,23,60,.28)'; c.shadowBlur = 40; c.shadowOffsetY = 14;
+        rr(lx, ly, lw, lh, 14); c.fillStyle = '#FFFFFF'; c.fill(); c.shadowColor = 'transparent';
+        const pos = ch.de + (ch.a - ch.de) * doux((u - 380) / 800);       // la sélection glisse jusqu'au choix
+        const presse = Math.sin(Math.PI * cl((u - 1250) / 220));          // petit appui sur le choix
+        rr(lx + LPAD, ly + LPAD + pos * ITEM, lw - LPAD * 2, ITEM, 10);
+        c.fillStyle = 'rgba(59,111,216,' + (0.10 + 0.10 * presse) + ')'; c.fill();
+        c.font = '400 30px ' + POL; c.textBaseline = 'middle';
+        ch.choix.forEach((txt, j) => { c.fillStyle = '#1C1917'; c.fillText(txt, lx + LPAD + 20, ly + LPAD + j * ITEM + ITEM / 2 + 1); });
+        c.restore();
+      }
+    }
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t0 = performance.now(), dernier = 0;
+    function envoyer() {
+      vignettesAnimees.forEach(({ i, tx }) => {
+        gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+      });
+    }
+    function tour(now) {
+      requestAnimationFrame(tour);
+      if (!gl || pS <= 0 || document.hidden || now - dernier < 30) return;   // seulement quand le carrousel est là (~30 i/s)
+      dernier = now;
+      image((now - t0) % CYCLE); envoyer(); dessinerP(dernierV);
+    }
+    const go = () => {
+      if (calme) { image(DEBUT + CHAMPS.length * PAS + 200); envoyer(); return; }   // mouvement réduit : l'état final, fixe
+      image(0); envoyer(); requestAnimationFrame(tour);
+    };
+    (document.fonts ? document.fonts.load('400 34px Geist').catch(() => {}) : Promise.resolve()).then(go);
   }
   function placerP() {
     const S = tailleP(), cy = centreYP();
@@ -23185,6 +23285,7 @@ if (false) moteurParcours(document.getElementById('doc-gvq'), {   // remplacé p
   }
   function dessinerP(v) {
     if (!gl) return;
+    dernierV = v;
     const dpr = Math.min(1.5, devicePixelRatio || 1), W = zoneP.clientWidth, H = zoneP.clientHeight;
     if (toile.width !== Math.round(W * dpr) || toile.height !== Math.round(H * dpr)) { toile.width = Math.round(W * dpr); toile.height = Math.round(H * dpr); placerP(); }
     gl.viewport(0, 0, toile.width, toile.height);
