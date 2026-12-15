@@ -22838,6 +22838,148 @@ window.creerChamps = function creerChamps(W, H, Z) {
 };
 </script>
 <script>
+/* Vignette GVQ : la recherche d'Avenue se remplit seule (lieu tapé, dates choisies, voyageurs
+   comptés), puis trois hôtels montent avec leurs tags et un cœur s'allume. En boucle, sans curseur.
+   Les photos des hôtels viennent de la capture des résultats (gvq-resultats-filtres-2000.jpg). */
+window.creerAvenue = function creerAvenue(W, H, Z) {
+  Z = Z || 1;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  const POL = 'Geist, "Helvetica Neue", Arial, sans-serif';
+  const photo = new Image(); photo.src = 'gvq-resultats-filtres-2000.jpg';
+  const HOTELS = [
+    { nom: 'Bonaventure', prix: '145', tag: 'Official Hotel', fond: '#E2F0E4', encre: '#2F6B3A', sx: 655 },
+    { nom: 'Place d’Armes', prix: '148', tag: 'On Request', fond: '#E1ECF8', encre: '#1E4F8C', sx: 1103 },
+    { nom: 'Le Dauphin', prix: '169', tag: 'Almost Gone', fond: '#FBE8D8', encre: '#8A4A1A', sx: 1552 },
+  ];
+  const CW = 780, PAD = 44;
+  const LIEU = 'Montréal, QC';
+  const CYCLE = 9800, FINAL = 7600;
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const sort = (x) => 1 - Math.pow(1 - cl(x), 3);
+  const doux = (x) => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const ressort = (x) => { x = cl(x); return 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2); };
+  function rr(x, y, w, h, r) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+  function fond() {
+    const g = c.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#F9E7B0'); g.addColorStop(.5, '#F2EBDD'); g.addColorStop(1, '#D9E3F4');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const r = c.createRadialGradient(W * .2, H * .15, 0, W * .2, H * .15, Math.max(W, H) * .55);
+    r.addColorStop(0, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = r; c.fillRect(0, 0, W, H);
+  }
+  function coeur(x, y, s, plein, couleur) {
+    c.save(); c.translate(x, y); c.scale(s / 24, s / 24);
+    c.beginPath(); c.moveTo(12, 21);
+    c.bezierCurveTo(5, 15.5, 1.5, 12, 1.5, 7.5); c.bezierCurveTo(1.5, 4.5, 4, 2, 7, 2); c.bezierCurveTo(9, 2, 11, 3.2, 12, 5);
+    c.bezierCurveTo(13, 3.2, 15, 2, 17, 2); c.bezierCurveTo(20, 2, 22.5, 4.5, 22.5, 7.5); c.bezierCurveTo(22.5, 12, 19, 15.5, 12, 21); c.closePath();
+    if (plein) { c.fillStyle = couleur; c.fill(); } else { c.lineWidth = 2; c.strokeStyle = '#A8A29E'; c.stroke(); }
+    c.restore();
+  }
+  function champ(x, y, w, label, val, gris, focus) {
+    c.font = '500 17px ' + POL; c.fillStyle = '#78716C'; c.textBaseline = 'alphabetic';
+    if (c.letterSpacing !== undefined) c.letterSpacing = '1.5px';
+    c.fillText(label, x, y + 18);
+    if (c.letterSpacing !== undefined) c.letterSpacing = '0px';
+    c.font = '400 27px ' + POL; c.fillStyle = gris ? '#A8A29E' : '#1C1917';
+    c.fillText(val, x, y + 56);
+    c.fillStyle = focus > 0 ? 'rgba(59,111,216,' + (0.3 + 0.7 * focus) + ')' : '#D6D3D1';
+    c.fillRect(x, y + 72, w, 1.5 + focus * 1.5);
+  }
+  function image(t) {
+    const reset = sort((t - 8800) / 600);   // fin de boucle : tout s'efface
+    c.clearRect(0, 0, W, H); fond();
+    c.save(); c.translate(W / 2, H / 2); c.scale(Z, Z); c.translate(-W / 2, -H / 2);
+    const IW = CW - PAD * 2, CG = 18, HW = (IW - CG * 2) / 3, IMH = Math.round(HW / 1.45);
+    const CH = PAD + 40 + 34 + 80 + 40 + IMH + 112 + PAD;
+    const X0 = (W - CW) / 2, Y0 = (H - CH) / 2;
+    c.save(); c.shadowColor = 'rgba(28,25,23,.14)'; c.shadowBlur = 60; c.shadowOffsetY = 24;
+    rr(X0, Y0, CW, CH, 28); c.fillStyle = '#FFFFFF'; c.fill(); c.restore();
+    // le logo
+    c.font = '500 38px ' + POL; c.fillStyle = '#1C1917'; c.textBaseline = 'alphabetic';
+    c.fillText('avenue', X0 + PAD, Y0 + PAD + 30);
+    // la recherche : lieu · dates · voyageurs · bouton
+    const sy = Y0 + PAD + 40 + 34, BT = 60, FG = 20, FW = (IW - BT - FG * 3) / 3;
+    const fx = (k) => X0 + PAD + k * (FW + FG);
+    const a = 1 - reset;
+    // lieu, tapé lettre à lettre
+    const nL = Math.round(cl((t - 500) / 1100) * LIEU.length);
+    const fL = t < 400 ? 0 : sort((t - 400) / 200) * (1 - sort((t - 1750) / 250));
+    const curseur = fL > 0 && Math.floor(t / 420) % 2 === 0 ? '|' : '';
+    c.globalAlpha = 1;
+    champ(fx(0), sy, FW, 'LIEU', nL > 0 && a > 0.01 ? LIEU.slice(0, nL) + (fL > .5 ? curseur : '') : 'Où ?', !(nL > 0 && a > 0.01), fL);
+    // dates
+    const fD = t < 1900 ? 0 : sort((t - 1900) / 200) * (1 - sort((t - 3150) / 250));
+    const okD = sort((t - 2950) / 250) * a;
+    champ(fx(1), sy, FW, 'DATES', okD > 0.5 ? '10 – 13 juil.' : 'Choisir', okD <= 0.5, fD);
+    // voyageurs : 1 → 4
+    const fV = t < 3300 ? 0 : sort((t - 3300) / 200) * (1 - sort((t - 4500) / 250));
+    const nV = t < 3450 || a < 0.5 ? 0 : 1 + Math.min(3, Math.floor((t - 3450) / 260));
+    champ(fx(2), sy, FW, 'VOYAGEURS', nV ? nV + (nV > 1 ? ' voyageurs' : ' voyageur') : 'Combien ?', !nV, fV);
+    // le bouton →
+    const go = sort((t - 4500) / 300) * a, appui = Math.sin(Math.PI * cl((t - 4700) / 260));
+    const bx = X0 + PAD + IW - BT / 2, by = sy + 40;
+    c.beginPath(); c.arc(bx, by, BT / 2 * (1 - 0.06 * appui), 0, Math.PI * 2);
+    c.fillStyle = go > 0 ? 'rgb(' + Math.round(214 - 190 * go) + ',' + Math.round(211 - 100 * go) + ',' + Math.round(209 + 13 * go) + ')' : '#D6D3D1'; c.fill();
+    c.strokeStyle = '#FFFFFF'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(bx - 11, by); c.lineTo(bx + 11, by); c.moveTo(bx + 3, by - 8); c.lineTo(bx + 11, by); c.lineTo(bx + 3, by + 8); c.stroke();
+    // le petit calendrier sous « Dates »
+    const cal = t < 1950 ? 0 : sort((t - 1950) / 250) * (1 - sort((t - 2950) / 220));
+    if (cal > 0.001) {
+      const px = fx(1) - 10, py = sy + 92 - (1 - cal) * 10, pw = FW + 120, ph = 96;
+      c.save(); c.globalAlpha = cal; c.shadowColor = 'rgba(15,23,60,.22)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
+      rr(px, py, pw, ph, 14); c.fillStyle = '#FFFFFF'; c.fill(); c.shadowColor = 'transparent';
+      const J = [8, 9, 10, 11, 12, 13, 14], jw = (pw - 24) / J.length;
+      const fin = 10 + Math.round(doux((t - 2250) / 550) * 3);
+      J.forEach((j, k) => {
+        const jx = px + 12 + k * jw, dans = j >= 10 && j <= fin && t > 2150;
+        if (dans) { rr(jx + 2, py + 24, jw - 4, 48, j === 10 || j === fin ? 24 : 8); c.fillStyle = (j === 10 || j === fin) ? '#3B6FD8' : 'rgba(59,111,216,.14)'; c.fill(); }
+        c.font = '400 22px ' + POL; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = dans && (j === 10 || j === fin) ? '#FFFFFF' : '#1C1917';
+        c.fillText(String(j), jx + jw / 2, py + 48);
+      });
+      c.textAlign = 'left'; c.restore();
+    }
+    // les hôtels qui montent
+    const hy = sy + 80 + 40;
+    HOTELS.forEach((h, k) => {
+      const e = sort((t - 5000 - k * 160) / 700) * a;
+      if (e <= 0.001) return;
+      const x = X0 + PAD + k * (HW + CG), y = hy + (1 - e) * 28;
+      c.save(); c.globalAlpha = e;
+      rr(x, y, HW, IMH + 112, 14); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#E7E5E4'; c.lineWidth = 1.5; c.stroke();
+      c.save(); rr(x + 10, y + 10, HW - 20, IMH - 10, 10); c.clip();
+      if (photo.complete && photo.naturalWidth) {
+        const sw = 300, sh = sw * (IMH - 10) / (HW - 20);
+        c.drawImage(photo, h.sx, 640, sw, sh, x + 10, y + 10, HW - 20, IMH - 10);
+      } else { c.fillStyle = '#E7E5E4'; c.fillRect(x + 10, y + 10, HW - 20, IMH - 10); }
+      c.restore();
+      // le tag
+      c.font = '500 15px ' + POL; const tw = c.measureText(h.tag).width;
+      rr(x + 18, y + 18, tw + 18, 26, 13); c.fillStyle = h.fond; c.fill();
+      c.fillStyle = h.encre; c.textBaseline = 'middle'; c.fillText(h.tag, x + 27, y + 31.5);
+      // nom, prix, cœur
+      c.textBaseline = 'alphabetic'; c.fillStyle = '#1C1917'; c.font = '500 21px ' + POL;
+      c.fillText(h.nom, x + 14, y + IMH + 36);
+      c.font = '400 17px ' + POL; c.fillStyle = '#57534E';
+      c.fillText('dès ', x + 14, y + IMH + 76);
+      const dw = c.measureText('dès ').width;
+      c.font = '500 22px ' + POL; c.fillStyle = '#1C1917'; c.fillText(h.prix + ' $', x + 14 + dw, y + IMH + 76);
+      const pc = k === 0 ? sort((t - 6300) / 220) * a : 0, pop = k === 0 ? Math.sin(Math.PI * cl((t - 6300) / 380)) : 0;
+      const cs = 24 * (1 + 0.3 * pop);
+      coeur(x + HW - 14 - cs, y + IMH + 18 - (cs - 24) / 2, cs, pc > 0.5, '#E5484D');
+      c.restore();
+    });
+    c.restore();
+  }
+  const pret = Promise.all([
+    document.fonts ? document.fonts.load('400 27px Geist').catch(() => {}) : null,
+    photo.decode ? photo.decode().catch(() => {}) : null,
+  ]);
+  return { cv, image, CYCLE, FINAL, pret, taille: (w, h) => { W = w; H = h; cv.width = w; cv.height = h; } };
+};
+</script>
+<script>
 /* Bio v2 : la bibliothèque sur une seule rangée qui défile (films, musiques,
    séries, livres), à partir de l'étagère existante ; les liens du pied. */
 (function bio2() {
@@ -23165,7 +23307,7 @@ window.creerChamps = function creerChamps(W, H, Z) {
   // font monter le carrousel et partir l'accueil, la suite fait avancer les vignettes.
   const PA = [
     { nom: 'Shoppers Drug Mart', id: 'loblaw', c: '#F05454', anime: 'champs', info: 'Pharmacie · 2021–23' },
-    { nom: 'Groupe Voyage Québec', id: 'gvq', c: '#F5C044', img: 'gvq-vignette-2000.webp', info: 'Voyage · 2024', pos: '0 50%' },
+    { nom: 'Groupe Voyage Québec', id: 'gvq', c: '#F5C044', anime: 'avenue', info: 'Voyage · 2024' },
     { nom: 'Roche Diabetes Care', id: 'roche', c: '#5AA2F0', img: 'roche-strategy-1064.webp', info: 'Santé · 2018' },
     { nom: 'Clinique Beaconsfield', c: '#29D177', img: 'clinique-beaconsfield-599.jpg', info: 'Étude à venir', pos: '50% 0' },
     { nom: 'Croquis', c: '#8A8784', img: 'croquis-pieds-1200.jpg', info: 'Illustration', pos: '50% 60%' },
@@ -23257,7 +23399,7 @@ window.creerChamps = function creerChamps(W, H, Z) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.uniform1i(gl.getUniformLocation(pr, 'T' + i), i);
       const cl = gl.getUniformLocation(pr, 'C' + i); gl.uniform4f(cl, 1, 1, 0, 0);
-      if (p.anime) { vignettesAnimees.push({ i, tx }); return; }   // texture redessinée à chaque image (voir champsAnimes)
+      if (p.anime) { vignettesAnimees.push({ i, tx, anime: p.anime }); return; }   // texture redessinée à chaque image (voir champsAnimes)
       const f = (p.pos || '50% 50%').split(' ').map((v) => (parseFloat(v) || 0) / 100);
       const im = new Image(); im.src = p.img;
       im.decode().then(() => {
@@ -23270,27 +23412,32 @@ window.creerChamps = function creerChamps(W, H, Z) {
     });
     if (vignettesAnimees.length) champsAnimes();
   }
-  /* Vignette Shoppers : les trois champs (window.creerChamps) servent de texture, en boucle. */
+  /* Vignettes animées du carrousel (Shoppers : les trois champs ; GVQ : la recherche d'Avenue).
+     Chacune est dessinée dans un canvas qui sert de texture, en boucle. */
   function champsAnimes() {
-    if (!window.creerChamps) return;
-    const ch = window.creerChamps(1024, 1024), cv = ch.cv;
+    const FAB = { champs: window.creerChamps, avenue: window.creerAvenue };
+    const vues = vignettesAnimees.map((v) => ({ ...v, d: FAB[v.anime] && FAB[v.anime](1024, 1024) })).filter((v) => v.d);
+    if (!vues.length) return;
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let t0 = performance.now(), dernier = 0;
-    function envoyer() {
-      vignettesAnimees.forEach(({ i, tx }) => {
-        gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
-      });
+    function envoyer(v) {
+      gl.activeTexture(gl.TEXTURE0 + v.i); gl.bindTexture(gl.TEXTURE_2D, v.tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v.d.cv);
     }
+    // Seules les vignettes à l'écran (le centre et ses voisines) sont redessinées.
+    const visible = (i) => { const p = pX / pasP(); const d = ((i - p) % N + N * 1.5) % N - N / 2; return Math.abs(d) < 1.6; };
     function tour(now) {
       requestAnimationFrame(tour);
       if (!gl || pS <= 0 || document.hidden || now - dernier < 30) return;   // seulement quand le carrousel est là (~30 i/s)
       dernier = now;
-      ch.image((now - t0) % ch.CYCLE); envoyer(); dessinerP(dernierV);
+      let fait = false;
+      vues.forEach((v) => { if (!visible(v.i)) return; v.d.image((now - t0) % v.d.CYCLE); envoyer(v); fait = true; });
+      if (fait) dessinerP(dernierV);
     }
-    ch.pret.then(() => {
-      if (calme) { ch.image(ch.FINAL); envoyer(); return; }   // mouvement réduit : l'état final, fixe
-      ch.image(0); envoyer(); requestAnimationFrame(tour);
+    Promise.all(vues.map((v) => v.d.pret)).then(() => {
+      vues.forEach((v) => { v.d.image(calme ? v.d.FINAL : 0); envoyer(v); });   // mouvement réduit : l'état final, fixe
+      dessinerP(dernierV);
+      if (!calme) requestAnimationFrame(tour);
     });
   }
   function placerP() {
@@ -24176,6 +24323,68 @@ window.creerChamps = function creerChamps(W, H, Z) {
       ch.pret.then(() => { if (calme) { peindre(ch.FINAL); return; } if (enCours) return; enCours = true; if (!t0) t0 = performance.now(); requestAnimationFrame(tour); });
     }).observe(el);
   });
+})();
+</script>
+<script>
+/* Étude Shoppers, la lumière : le son des néons qui s'allument (Web Audio, fabriqué sur place).
+   Calé sur l'animation lumiere-neon : 4 calques, départ à 2,2 s + 150 ms par calque, 1 s chacun,
+   allumages à 12 %, 32 % et 52 %. Un « tic » d'amorçage et un grésillement à chaque allumage,
+   puis un léger bourdonnement qui s'éteint. Muet tant qu'on n'a pas cliqué, ou si le son est coupé. */
+(function sonNeons() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const scene = document.querySelector('#doc-loblaw .uc__lumiere');
+  if (!AC || !scene) return;
+  const html = document.documentElement;
+  let ac = null, bruit = null;
+  function preparer() {
+    if (!ac) {
+      ac = new AC();
+      const n = ac.sampleRate; bruit = ac.createBuffer(1, n, n);
+      const d = bruit.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+  }
+  ['pointerdown', 'keydown'].forEach((t) => addEventListener(t, preparer, { capture: true, passive: true }));
+  const muet = () => !ac || ac.state !== 'running' || html.classList.contains('son-coupe') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tic(t, fort) {   // l'amorçage du starter : un clic sec, filtré
+    const src = ac.createBufferSource(); src.buffer = bruit;
+    const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600 + Math.random() * 900; f.Q.value = 1.2;
+    const g = ac.createGain(); const v = 0.22 * fort;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.03);
+    src.connect(f).connect(g).connect(ac.destination); src.start(t, Math.random() * 0.5, 0.04);
+  }
+  function gresil(t, duree, v) {   // le tube qui grésille : 120 Hz en dents de scie, filtré
+    const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 120;
+    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.01);
+    g.gain.setValueAtTime(v, t + duree - 0.015); g.gain.linearRampToValueAtTime(0, t + duree);
+    o.connect(f).connect(g).connect(ac.destination); o.start(t); o.stop(t + duree + 0.02);
+  }
+  function jouer() {
+    if (muet()) return;
+    const t0 = ac.currentTime;
+    for (let k = 0; k < 4; k++) {
+      const d = t0 + 2.2 + k * 0.15;   // même départ que chaque calque
+      tic(d + 0.12, 0.8); gresil(d + 0.12, 0.05, 0.020);
+      tic(d + 0.32, 1); gresil(d + 0.32, 0.07, 0.025);
+      tic(d + 0.46, 0.6); gresil(d + 0.52, 0.10, 0.018);
+    }
+    // une fois tout allumé : le bourdonnement des tubes, très bas, qui s'efface
+    const t = t0 + 2.2 + 3 * 0.15 + 0.6;
+    const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = 120;
+    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 600;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.012, t + 0.15); g.gain.linearRampToValueAtTime(0, t + 1.6);
+    o.connect(f).connect(g).connect(ac.destination); o.start(t); o.stop(t + 1.7);
+  }
+  // Le son part chaque fois que la scène s'allume (la classe est-vu revient à chaque passage).
+  let avant = scene.classList.contains('est-vu');
+  new MutationObserver(() => {
+    const vu = scene.classList.contains('est-vu');
+    if (vu && !avant) jouer();
+    avant = vu;
+  }).observe(scene, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 </body>
