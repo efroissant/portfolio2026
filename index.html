@@ -22840,20 +22840,16 @@ window.creerChamps = function creerChamps(W, H, Z) {
 <script>
 /* Vignette GVQ : la recherche d'Avenue se remplit seule (lieu tapé, dates choisies, voyageurs
    comptés), puis trois hôtels montent avec leurs tags et un cœur s'allume. En boucle, sans curseur.
-   Les photos des hôtels viennent de la capture des résultats (gvq-resultats-filtres-2000.jpg). */
+   Les cartes d'hôtel viennent du fichier Figma « GVQ-UI-complet » (gvq-hotel-1 à 3). */
 window.creerAvenue = function creerAvenue(W, H, Z) {
   Z = Z || 1;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
   const POL = 'Geist, "Helvetica Neue", Arial, sans-serif';
-  const photo = new Image(); photo.src = 'gvq-resultats-filtres-2000.jpg';
-  const HOTELS = [
-    { nom: 'Bonaventure', prix: '145', tag: 'Official Hotel', fond: '#E2F0E4', encre: '#2F6B3A', sx: 655 },
-    { nom: 'Place d’Armes', prix: '148', tag: 'On Request', fond: '#E1ECF8', encre: '#1E4F8C', sx: 1103 },
-    { nom: 'Le Dauphin', prix: '169', tag: 'Almost Gone', fond: '#FBE8D8', encre: '#8A4A1A', sx: 1552 },
-  ];
+  // Les cartes d'hôtel, telles que dessinées dans Figma (GVQ-UI-complet, 270 × 408).
+  const CARTES = ['gvq-hotel-1.png', 'gvq-hotel-2.png', 'gvq-hotel-3.png'].map((src) => { const im = new Image(); im.src = src; return im; });
   const CW = 780, PAD = 44;
-  const LIEU = 'Montréal, QC';
+  const LIEU = 'Montreal, QC';
   const CYCLE = 9800, FINAL = 7600;
   const cl = (x) => Math.max(0, Math.min(1, x));
   const sort = (x) => 1 - Math.pow(1 - cl(x), 3);
@@ -22881,7 +22877,7 @@ window.creerAvenue = function creerAvenue(W, H, Z) {
     if (c.letterSpacing !== undefined) c.letterSpacing = '1.5px';
     c.fillText(label, x, y + 18);
     if (c.letterSpacing !== undefined) c.letterSpacing = '0px';
-    c.font = '400 27px ' + POL; c.fillStyle = gris ? '#A8A29E' : '#1C1917';
+    c.font = '400 25px ' + POL; c.fillStyle = gris ? '#A8A29E' : '#1C1917';
     c.fillText(val, x, y + 56);
     c.fillStyle = focus > 0 ? 'rgba(59,111,216,' + (0.3 + 0.7 * focus) + ')' : '#D6D3D1';
     c.fillRect(x, y + 72, w, 1.5 + focus * 1.5);
@@ -22890,8 +22886,8 @@ window.creerAvenue = function creerAvenue(W, H, Z) {
     const reset = sort((t - 8800) / 600);   // fin de boucle : tout s'efface
     c.clearRect(0, 0, W, H); fond();
     c.save(); c.translate(W / 2, H / 2); c.scale(Z, Z); c.translate(-W / 2, -H / 2);
-    const IW = CW - PAD * 2, CG = 18, HW = (IW - CG * 2) / 3, IMH = Math.round(HW / 1.45);
-    const CH = PAD + 40 + 34 + 80 + 40 + IMH + 112 + PAD;
+    const IW = CW - PAD * 2, CG = 18, HW = (IW - CG * 2) / 3, HH = HW * 408 / 270;
+    const CH = PAD + 40 + 34 + 80 + 36 + HH + PAD;
     const X0 = (W - CW) / 2, Y0 = (H - CH) / 2;
     c.save(); c.shadowColor = 'rgba(28,25,23,.14)'; c.shadowBlur = 60; c.shadowOffsetY = 24;
     rr(X0, Y0, CW, CH, 28); c.fillStyle = '#FFFFFF'; c.fill(); c.restore();
@@ -22907,15 +22903,15 @@ window.creerAvenue = function creerAvenue(W, H, Z) {
     const fL = t < 400 ? 0 : sort((t - 400) / 200) * (1 - sort((t - 1750) / 250));
     const curseur = fL > 0 && Math.floor(t / 420) % 2 === 0 ? '|' : '';
     c.globalAlpha = 1;
-    champ(fx(0), sy, FW, 'LIEU', nL > 0 && a > 0.01 ? LIEU.slice(0, nL) + (fL > .5 ? curseur : '') : 'Où ?', !(nL > 0 && a > 0.01), fL);
+    champ(fx(0), sy, FW, 'EVENT PLACE', nL > 0 && a > 0.01 ? LIEU.slice(0, nL) + (fL > .5 ? curseur : '') : 'Where?', !(nL > 0 && a > 0.01), fL);
     // dates
     const fD = t < 1900 ? 0 : sort((t - 1900) / 200) * (1 - sort((t - 3150) / 250));
     const okD = sort((t - 2950) / 250) * a;
-    champ(fx(1), sy, FW, 'DATES', okD > 0.5 ? '10 – 13 juil.' : 'Choisir', okD <= 0.5, fD);
+    champ(fx(1), sy, FW, 'DATES', okD > 0.5 ? 'Jul 10 - 13' : 'Select dates', okD <= 0.5, fD);
     // voyageurs : 1 → 4
     const fV = t < 3300 ? 0 : sort((t - 3300) / 200) * (1 - sort((t - 4500) / 250));
     const nV = t < 3450 || a < 0.5 ? 0 : 1 + Math.min(3, Math.floor((t - 3450) / 260));
-    champ(fx(2), sy, FW, 'VOYAGEURS', nV ? nV + (nV > 1 ? ' voyageurs' : ' voyageur') : 'Combien ?', !nV, fV);
+    champ(fx(2), sy, FW, 'TRAVELLERS', nV ? nV + (nV > 1 ? ' Adults' : ' Adult') : 'Select', !nV, fV);
     // le bouton →
     const go = sort((t - 4500) / 300) * a, appui = Math.sin(Math.PI * cl((t - 4700) / 260));
     const bx = X0 + PAD + IW - BT / 2, by = sy + 40;
@@ -22940,41 +22936,28 @@ window.creerAvenue = function creerAvenue(W, H, Z) {
       });
       c.textAlign = 'left'; c.restore();
     }
-    // les hôtels qui montent
-    const hy = sy + 80 + 40;
-    HOTELS.forEach((h, k) => {
+    // les cartes d'hôtel qui montent, puis le cœur de la première s'allume
+    const hy = sy + 80 + 36;
+    CARTES.forEach((im, k) => {
       const e = sort((t - 5000 - k * 160) / 700) * a;
       if (e <= 0.001) return;
       const x = X0 + PAD + k * (HW + CG), y = hy + (1 - e) * 28;
       c.save(); c.globalAlpha = e;
-      rr(x, y, HW, IMH + 112, 14); c.fillStyle = '#FFFFFF'; c.fill(); c.strokeStyle = '#E7E5E4'; c.lineWidth = 1.5; c.stroke();
-      c.save(); rr(x + 10, y + 10, HW - 20, IMH - 10, 10); c.clip();
-      if (photo.complete && photo.naturalWidth) {
-        const sw = 300, sh = sw * (IMH - 10) / (HW - 20);
-        c.drawImage(photo, h.sx, 640, sw, sh, x + 10, y + 10, HW - 20, IMH - 10);
-      } else { c.fillStyle = '#E7E5E4'; c.fillRect(x + 10, y + 10, HW - 20, IMH - 10); }
-      c.restore();
-      // le tag
-      c.font = '500 15px ' + POL; const tw = c.measureText(h.tag).width;
-      rr(x + 18, y + 18, tw + 18, 26, 13); c.fillStyle = h.fond; c.fill();
-      c.fillStyle = h.encre; c.textBaseline = 'middle'; c.fillText(h.tag, x + 27, y + 31.5);
-      // nom, prix, cœur
-      c.textBaseline = 'alphabetic'; c.fillStyle = '#1C1917'; c.font = '500 21px ' + POL;
-      c.fillText(h.nom, x + 14, y + IMH + 36);
-      c.font = '400 17px ' + POL; c.fillStyle = '#57534E';
-      c.fillText('dès ', x + 14, y + IMH + 76);
-      const dw = c.measureText('dès ').width;
-      c.font = '500 22px ' + POL; c.fillStyle = '#1C1917'; c.fillText(h.prix + ' $', x + 14 + dw, y + IMH + 76);
-      const pc = k === 0 ? sort((t - 6300) / 220) * a : 0, pop = k === 0 ? Math.sin(Math.PI * cl((t - 6300) / 380)) : 0;
-      const cs = 24 * (1 + 0.3 * pop);
-      coeur(x + HW - 14 - cs, y + IMH + 18 - (cs - 24) / 2, cs, pc > 0.5, '#E5484D');
+      if (im.complete && im.naturalWidth) c.drawImage(im, x, y, HW, HH);
+      if (k === 0) {
+        const pc = sort((t - 6300) / 220) * a, pop = Math.sin(Math.PI * cl((t - 6300) / 380));
+        if (pc > 0.5) {
+          const k2 = HW / 270, cs = 24 * k2 * (1 + 0.3 * pop);
+          coeur(x + 241 * k2 - cs / 2, y + 226 * k2 - cs / 2, cs, true, '#E5484D');
+        }
+      }
       c.restore();
     });
     c.restore();
   }
   const pret = Promise.all([
     document.fonts ? document.fonts.load('400 27px Geist').catch(() => {}) : null,
-    photo.decode ? photo.decode().catch(() => {}) : null,
+    ...CARTES.map((im) => (im.decode ? im.decode().catch(() => {}) : null)),
   ]);
   return { cv, image, CYCLE, FINAL, pret, taille: (w, h) => { W = w; H = h; cv.width = w; cv.height = h; } };
 };
