@@ -20349,6 +20349,35 @@ document.querySelectorAll('.dossier--cartes').forEach((d) => {
     });
     setTimeout(() => { aiguilles.forEach((g) => { g.a.style.transition = ''; }); affole = false; tic(); }, 320);
   });
+  // Au premier affichage de l'accueil, les aiguilles font un tour rapide pendant 2 s,
+  // puis se posent sur l'heure réelle de Montréal.
+  function tourDeDepart() {
+    if (calme() || affole) return;
+    affole = true;
+    const D = 2000, t0 = performance.now(), fin = new Date(Date.now() + D);
+    const p = Object.fromEntries(heure.formatToParts(fin).map((x) => [x.type, +x.value]));
+    const vrais = [((p.hour % 12) + p.minute / 60) * 30, (p.minute + p.second / 60) * 6, p.second * 6];
+    const tours = [1, 3, 5];   // heures, minutes, secondes
+    const departs = aiguilles.map((g) => angleDe(g.a));
+    const cibles = departs.map((a, i) => a + (((vrais[i] - a) % 360) + 360) % 360 + tours[i] * 360);
+    aiguilles.forEach((g) => { g.a.style.transition = 'none'; });
+    const doux = (x) => 1 - Math.pow(1 - x, 3);
+    function pas(t) {
+      const x = Math.min(1, (t - t0) / D), e = doux(x);
+      aiguilles.forEach((g, i) => { g.a.style.transform = 'rotate(' + (departs[i] + (cibles[i] - departs[i]) * e).toFixed(1) + 'deg)'; });
+      if (x < 1) requestAnimationFrame(pas);
+      else { aiguilles.forEach((g) => { g.a.style.transition = ''; }); affole = false; tic(); }
+    }
+    requestAnimationFrame(pas);
+  }
+  if (!location.hash) {
+    const html = document.documentElement;
+    const lancer = () => setTimeout(tourDeDepart, 350);   // l'horloge arrive avec le bonjour
+    if (html.classList.contains('intro-tape')) {
+      const obs = new MutationObserver(() => { if (!html.classList.contains('intro-tape')) { obs.disconnect(); lancer(); } });
+      obs.observe(html, { attributes: true, attributeFilter: ['class'] });
+    } else lancer();
+  }
   // Le son de la pendule : il tourne en boucle tant qu'elle s'affole (les textes changent), et s'éteint en douceur à la sortie.
   const sonPendule = new Audio('musique/pendule.m4a'); sonPendule.loop = true; sonPendule.preload = 'auto';
   const VOL_PENDULE = 0.85; let fondu = 0;
