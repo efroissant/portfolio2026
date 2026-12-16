@@ -12468,6 +12468,10 @@
   html body .stage #doc-roche .zn .pub__annonce:not(#_):not(#_) { background: #8FB0C2 !important; border-color: transparent !important; color: #FFFFFF !important; }
   html body .stage #doc-roche .zn .pub__roue svg:not(#_):not(#_) { stroke: #E8869A; }
   html body .stage #doc-roche .zn .pub__annonce:not(#_):not(#_) :is(b, span) { color: #FFFFFF !important; }
+
+  /* Page Projets : les vignettes animées du carrousel (Shoppers, GVQ) remplacent les photos. */
+  html:root body .page-projets .pp__ecran[data-anime] { position: relative; overflow: hidden; }
+  html:root body .page-projets .pp__ecran canvas.pp__anime:not(#_):not(#_):not(#_):not(#_):not(#_) { display: block; width: 100%; height: 100%; border-radius: var(--r-visuel) !important; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -23710,21 +23714,21 @@ window.creerUpside = function creerUpside(W, H, Z) {
     </header>
     <ul class="pp__grille">
     <li style="--k: 0"><a class="pp__carte" href="#case/loblaw">
-      <span class="pp__panneau"><span class="pp__ecran"><img src="lob-pharmacienne.webp" alt="" loading="lazy" decoding="async" draggable="false"></span></span>
+      <span class="pp__panneau"><span class="pp__ecran" data-anime="champs"><img src="lob-pharmacienne.webp" alt="" loading="lazy" decoding="async" draggable="false"></span></span>
       <span class="pp__ligne">Shoppers Drug Mart <span>· Pharmacie · 2021–23</span></span>
       <span class="pp__texte">Healthwatch, le logiciel des pharmaciens depuis 13&nbsp;ans, audité puis revu écran par écran.</span>
       <span class="pp__tags"><span>UX/UI Design</span><span>Direction visuelle</span><span>30 écrans</span></span>
       <span class="pp__lien">Lire l’étude →</span>
     </a></li>
     <li style="--k: 1"><a class="pp__carte" href="#case/gvq">
-      <span class="pp__panneau"><span class="pp__ecran"><img src="gvq-vignette-2000.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:0 50%"></span></span>
+      <span class="pp__panneau"><span class="pp__ecran" data-anime="avenue"><img src="gvq-vignette-2000.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:0 50%"></span></span>
       <span class="pp__ligne">Groupe Voyage Québec <span>· Voyage · 2024</span></span>
       <span class="pp__texte">Avenue Booking, un MVP de réservation pour congrès, conçu seul en 8&nbsp;mois.</span>
       <span class="pp__tags"><span>UX/UI Design</span><span>MVP</span><span>Réservation</span></span>
       <span class="pp__lien">Lire l’étude →</span>
     </a></li>
     <li style="--k: 2"><a class="pp__carte" href="#case/roche">
-      <span class="pp__panneau"><span class="pp__ecran"><img src="roche-landing-1750.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:100% 50%"></span></span>
+      <span class="pp__panneau"><span class="pp__ecran"><img src="roche-vignette-890.jpg" alt="" loading="lazy" decoding="async" draggable="false"></span></span>
       <span class="pp__ligne">Roche Diabetes Care <span>· Santé · 2018</span></span>
       <span class="pp__texte">L’Upside Challenge&nbsp;: chaque selfie retourné publié déclenchait un don à la recherche.</span>
       <span class="pp__tags"><span>Direction artistique</span><span>UX/UI Design</span><span>Campagne</span></span>
@@ -24506,6 +24510,45 @@ window.creerUpside = function creerUpside(W, H, Z) {
     if (vu && !avant) jouer();
     avant = vu;
   }).observe(scene, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<script>
+/* Page Projets : Shoppers et GVQ reprennent les vignettes animées du carrousel
+   (window.creerChamps, window.creerAvenue), dessinées seulement quand elles sont à l'écran. */
+(function vignettesProjets() {
+  const FAB = { champs: () => window.creerChamps, avenue: () => window.creerAvenue };
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.page-projets .pp__ecran[data-anime]').forEach((boite) => {
+    let d = null, visible = false, enCours = false, t0 = 0, dernier = 0;
+    function monter() {
+      const fab = FAB[boite.dataset.anime] && FAB[boite.dataset.anime]();
+      const r = boite.getBoundingClientRect();
+      if (!fab || !r.width || !r.height) return false;
+      const W = 1024, H = Math.round(W * r.height / r.width);
+      d = fab(W, H, boite.dataset.anime === 'avenue' ? 1.24 : 1.32);   // les cadres sont en portrait : la carte remplit la largeur
+      d.cv.className = 'pp__anime'; d.cv.setAttribute('aria-hidden', 'true');
+      d.pret.then(() => {
+        d.image(calme ? d.FINAL : 0);
+        const img = boite.querySelector('img'); if (img) img.remove();
+        boite.appendChild(d.cv);
+        t0 = performance.now();
+        if (!calme) lancer();
+      });
+      return true;
+    }
+    function tour(now) {
+      if (!visible || document.hidden) { enCours = false; return; }
+      requestAnimationFrame(tour);
+      if (now - dernier < 30) return;
+      dernier = now; d.image((now - t0) % d.CYCLE);
+    }
+    function lancer() { if (enCours || !d || !visible || calme) return; enCours = true; requestAnimationFrame(tour); }
+    new IntersectionObserver((es) => {
+      visible = es[0].isIntersecting;
+      if (visible && !d) monter(); else lancer();
+    }).observe(boite);
+    document.addEventListener('visibilitychange', lancer);
+  });
 })();
 </script>
 </body>
