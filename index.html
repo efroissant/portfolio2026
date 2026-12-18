@@ -12486,7 +12486,8 @@
     html body .stage .accueil-v2 .accueil-v2__horloge .horloge__cadran { width: 56px; height: 56px; }
     html body .stage .accueil-v2 .accueil-v2__horloge .horloge__texte { display: none; }
     html body .stage .accueil-v2 .accueil-v2__intro { left: 16px; right: 16px; width: auto; bottom: 160px; }
-    html body .stage .accueil-v2 .accueil-v2__intro p + p { margin-bottom: 0; }
+    html body .stage .accueil-v2 .accueil-v2__intro p + p { margin-bottom: 24px; }
+    html body .stage .accueil-v2 .accueil-v2__suite { display: none !important; }   /* sur téléphone, on fait défiler naturellement */
     html body .stage .accueil-v2 .accueil-v2__chiffres { left: 16px; right: 16px; width: auto; bottom: 32px; }
     /* Hors de l'accueil (bio, étude, page Projets) : seuls les boutons ronds restent. */
     html body .stage.stage:is(.a-un-doc, .carrousel-intro, .profil-mobile, .bio-ouverte) .accueil-v2.accueil-v2.accueil-v2 { display: block !important; }
@@ -12530,6 +12531,20 @@
     .cm__legende span { color: #8A8784; font-weight: 400; }
   }
   @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { .cm__item { transition: none; } }
+
+  /* L'indice sous l'accueil : « Projets ↓ », centré, sur la même ligne de base que l'intro et les infos.
+     Un clic fait monter le carrousel, comme la molette. La flèche descend doucement, en boucle. */
+  .accueil-v2__suite { display: none; }
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .accueil-v2__suite { position: absolute; left: 50%; bottom: 64px; translate: -50% 0; display: flex; align-items: center; gap: 8px; height: 24px; padding: 0; border: 0; background: none; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #8A8784; cursor: pointer; transition: color .2s, opacity .5s cubic-bezier(.76, 0, .24, 1); animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .9s backwards; }
+    html body .stage .accueil-v2 .accueil-v2__suite:hover { color: #1C1917; }
+    html body .stage .accueil-v2 .accueil-v2__suite:focus-visible { outline: 2px solid #1C1917; outline-offset: 4px; border-radius: 4px; }
+    html body .stage .accueil-v2 .accueil-v2__suite svg { animation: suite-fleche 1.8s cubic-bezier(.45, 0, .55, 1) infinite; }
+    @keyframes suite-fleche { 0%, 100% { transform: none; } 50% { transform: translateY(3px); } }
+    html body .stage:is(.bio-ouverte, .a-un-doc, .menu-v2-ouvert) .accueil-v2 .accueil-v2__suite, html body:has(#page-projets:not([hidden])) .stage .accueil-v2 .accueil-v2__suite { opacity: 0; pointer-events: none; }
+    html.intro-tape body .stage .accueil-v2 .accueil-v2__suite { visibility: hidden; animation: none; }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: reduce) { html body .stage .accueil-v2 .accueil-v2__suite svg { animation: none; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -13079,7 +13094,9 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
     <div class="accueil-v2__intro">
       <p>Designer UX/UI à Montréal. Depuis six ans, je conçois des expériences numériques pour des marques aux réalités et aux enjeux variés.</p>
       <p>J’ai réalisé ce site avec l’aide de l’IA&nbsp;: elle m’a aidé à coder, j’ai guidé les choix et la direction.</p>
+      <a class="accueil-v2__contact" href="mailto:efroissant@outlook.com">Me contacter</a>
     </div>
+    <button type="button" class="accueil-v2__suite" onclick="window.monterProjets &amp;&amp; window.monterProjets()">Projets<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <dl class="accueil-v2__chiffres">
       <div><dt>Ville d’origine</dt><dd>Lille (FR)</dd></div>
       <div><dt>À Montréal depuis</dt><dd>2013</dd></div>
@@ -23596,7 +23613,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   // pS : la montée (0 = accueil, innerHeight = carrousel en place) ; pX : la position dans le carrousel.
   let pT = 0, pS = 0, pXT = 0, pX = 0, pRaf = 0, pFige = 0, gl = null, toile = null, legP = null, navP = null, actifP = -1;
   const U = {};
-  const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro');
+  const enHaut = () => document.querySelectorAll('.accueil-v2__bonjour, .accueil-v2__horloge, .accueil-v2__chiffres, .accueil-v2__intro, .accueil-v2__suite');
   // La vignette du centre fait toujours 4 colonnes de la grille (colonnes 5 à 8). Elle ne rétrécit que sur un écran
   // si bas que la barre du haut, la nav ou la légende sortiraient de l'écran.
   const tailleP = () => Math.round(Math.min((innerWidth - 2 * Math.max(64, (innerWidth - 1516) / 2) - 264) / 3 + 72, innerHeight * 0.84 - 160, innerHeight * 1.16 - 400));
@@ -23820,6 +23837,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     demarrerP();
     return true;
   }
+  window.monterProjets = () => projetsAccueil(innerHeight);   // l'indice « Projets » sous l'accueil
   // En quittant l'accueil (bio, étude, menu), on remet tout en place.
   function remettreP() { if (!zoneP || estAccueil()) return; rouletteArrete(); cancelAnimationFrame(pRaf); pRaf = 0; pT = pS = 0; poserP(0); }
   new MutationObserver(remettreP).observe(stage, { attributes: true, attributeFilter: ['class'] });
