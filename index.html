@@ -24929,8 +24929,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 /* Traînée de la souris : de petits « + » de couleur s'allument sur une grille fixe de 16 px (un multiple de
    la grille de 8), dans une bande large autour du trajet. Ils ne bougent pas : ils rapetissent puis s'éteignent d'un coup.
    Quand la souris s'arrête, une onde part du curseur : un anneau de carrés s'allume de plus en plus loin pendant
-   que le centre se vide, et l'amas se disperse. Couleurs des projets du carrousel. Pas sur la bio (elle a sa
-   pellicule), ni au doigt, ni quand les animations sont réduites. */
+   que le centre se vide, et l'amas se disperse. Des gris foncés. Seulement sur l'accueil, ni au doigt, ni quand les animations sont réduites. */
 (function traineeCarres() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const stage = document.getElementById('stage');
@@ -24944,12 +24943,13 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const COTE = 9, COTE_MIN = 5, TRAIT = 2;   // des « + » : leur taille, et l'épaisseur du trait
   const ARRET = 80;            // ms sans mouvement : la souris est arrêtée
   const ONDE = 700, PORTEE = 128;   // l'onde de dispersion : sa durée, et jusqu'où elle va
-  const COULEURS = ['#F05454', '#F5C044', '#5AA2F0', '#29D177', '#F4A6C8', '#1C1917'];
+  const COULEURS = ['#1C1917', '#292524', '#3A3633', '#44403C', '#57534E'];   // des gris, du foncé au très foncé
   const vivants = new Map();   // une case de la grille → son carré
   let dpr = 1, raf = 0, dernier = null, tBouge = 0, onde = null, minuteur = 0;
   function taille() { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
   taille(); addEventListener('resize', taille);
-  const muet = () => (stage && stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) || document.documentElement.classList.contains('intro-tape');
+  // Seulement sur l'accueil : pas sur la bio, une étude, la page Projets, ni le menu ouvert.
+  const muet = () => !!location.hash || !stage || stage.classList.contains('bio-ouverte') || stage.classList.contains('a-un-doc') || stage.classList.contains('menu-v2-ouvert') || !!document.querySelector('#page-projets:not([hidden])') || document.documentElement.classList.contains('intro-tape');
   const hasard = (t) => t[Math.floor(Math.random() * t.length)];
   function allumer(gx, gy, now, vie) {
     const cle = gx + ',' + gy;
