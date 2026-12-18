@@ -12539,6 +12539,9 @@
     html.intro-tape body .stage .accueil-v2 .accueil-v2__suite { visibility: hidden; animation: none; }
   }
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) { html body .stage .accueil-v2 .accueil-v2__suite svg { animation: none; } }
+
+  /* Roche, carte des concepts : les trois groupes partent du haut (Landing, plus court, ne descend plus). */
+  html body .stage #doc-roche.doc .uc.uc .postits.postits.postits:not(#_):not(#_) { align-items: start !important; }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
