@@ -24943,7 +24943,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const COTE = 9, COTE_MIN = 5, TRAIT = 2;   // des « + » : leur taille, et l'épaisseur du trait
   const ARRET = 80;            // ms sans mouvement : la souris est arrêtée
   const ONDE = 700, PORTEE = 128;   // l'onde de dispersion : sa durée, et jusqu'où elle va
-  const COULEURS = ['#1C1917', '#292524', '#3A3633', '#44403C', '#57534E'];   // des gris, du foncé au très foncé
+  const COULEURS = ['#1C1917', '#3A3633', '#57534E', '#78716C', '#A8A29E', '#C9C5C1'];   // des nuances de gris, du presque noir au gris clair
   const vivants = new Map();   // une case de la grille → son carré
   let dpr = 1, raf = 0, dernier = null, tBouge = 0, onde = null, minuteur = 0;
   function taille() { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
