@@ -24920,8 +24920,9 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 })();
 </script>
 <script>
-/* Traînée de la souris : de petits carrés de couleur s'allument au plus près du curseur, calés sur un pas
+/* Traînée de la souris : de petits carrés de couleur s'allument autour du curseur, calés sur un pas
    de 12 px (la moitié de la gouttière de la grille), puis rapetissent et s'effacent en douceur.
+   Quand la souris s'arrête, les carrés encore allumés s'écartent du curseur et s'étalent avant de s'éteindre.
    Les couleurs sont celles des projets du carrousel. Pas sur la bio (elle a sa pellicule),
    ni au doigt, ni quand les animations sont réduites. */
 (function traineeCarres() {
@@ -24935,18 +24936,19 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const PAS = 12, COTE = 6, VIE = 650;
   const COULEURS = ['#F05454', '#F5C044', '#5AA2F0', '#29D177', '#F4A6C8', '#1C1917'];
   const vivants = new Map();   // une case de la grille → son carré (une case ne s'allume qu'une fois à la fois)
-  let dpr = 1, raf = 0, dernier = null;
+  let dpr = 1, raf = 0, dernier = null, tBouge = 0;
+  const ARRET = 70;            // ms sans mouvement : la souris est considérée arrêtée
   function taille() { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
   taille(); addEventListener('resize', taille);
   const muet = () => (stage && stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) || document.documentElement.classList.contains('intro-tape');
-  // Autour d'un point : quelques cases au hasard tout près, plus serrées au centre.
+  // Autour d'un point : quelques cases au hasard dans une bande large (≈ 40 px de rayon), un peu plus denses au centre.
   function semer(x, y, n) {
     for (let k = 0; k < n; k++) {
-      const a = Math.random() * Math.PI * 2, r = Math.pow(Math.random(), 1.4) * PAS * 1.6;
+      const a = Math.random() * Math.PI * 2, r = Math.pow(Math.random(), 0.8) * PAS * 3.4;
       const gx = Math.round((x + Math.cos(a) * r) / PAS), gy = Math.round((y + Math.sin(a) * r) / PAS);
       const cle = gx + ',' + gy;
       if (vivants.has(cle)) continue;
-      vivants.set(cle, { x: gx * PAS, y: gy * PAS, t: performance.now() + Math.random() * 30, vie: VIE * (0.75 + Math.random() * 0.4), coul: COULEURS[Math.floor(Math.random() * COULEURS.length)] });
+      vivants.set(cle, { x: gx * PAS, y: gy * PAS, dx: 0, dy: 0, envol: 0, t: performance.now() + Math.random() * 30, vie: VIE * (0.75 + Math.random() * 0.4), coul: COULEURS[Math.floor(Math.random() * COULEURS.length)] });
     }
   }
   addEventListener('pointermove', (e) => {
@@ -24958,16 +24960,27 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     const pas = Math.max(1, Math.round(d / (PAS * 0.75)));
     for (let i = 1; i <= pas; i++) {
       const u = i / pas;
-      semer(dernier ? dernier.x + (p.x - dernier.x) * u : p.x, dernier ? dernier.y + (p.y - dernier.y) * u : p.y, 1);
+      semer(dernier ? dernier.x + (p.x - dernier.x) * u : p.x, dernier ? dernier.y + (p.y - dernier.y) * u : p.y, 2);
     }
-    dernier = p;
+    dernier = p; tBouge = performance.now();
     if (!raf) raf = requestAnimationFrame(dessiner);
   }, { passive: true });
   addEventListener('pointerleave', () => { dernier = null; });
   function dessiner(now) {
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, innerWidth, innerHeight);
+    // La souris vient de s'arrêter : chaque carré encore allumé reçoit une direction, à l'opposé du curseur
+    // (un peu plus loin s'il est déjà loin), et reprend un peu de vie pour qu'on le voie s'étaler.
+    const arretee = dernier && now - tBouge > ARRET;
     vivants.forEach((q, cle) => {
+      if (arretee && !q.envol) {
+        let vx = q.x - dernier.x, vy = q.y - dernier.y; const d = Math.hypot(vx, vy);
+        if (d < 1) { const a = Math.random() * Math.PI * 2; vx = Math.cos(a); vy = Math.sin(a); } else { vx /= d; vy /= d; }
+        const loin = 20 + Math.min(d, 80) * 0.5 + Math.random() * 28;   // 20 à 90 px : un étalement autour de la traînée, pas une explosion
+        q.dx = vx * loin; q.dy = vy * loin; q.envol = now;
+        const reste = Math.max(0, q.t + q.vie - now);
+        q.t = now - 120; q.vie = Math.max(reste, 300) + 640;
+      }
       const u = (now - q.t) / q.vie;
       if (u >= 1) { vivants.delete(cle); return; }
       if (u < 0) return;
@@ -24976,11 +24989,15 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
       const k = COTE * (0.4 + 0.6 * f);
       c.globalAlpha = f;
       c.fillStyle = q.coul;
-      c.fillRect(q.x - k / 2, q.y - k / 2, k, k);
+      // L'écart s'ouvre vite puis ralentit (sortie adoucie).
+      const e = q.envol ? 1 - Math.pow(1 - Math.min(1, (now - q.envol) / 700), 3) : 0;
+      c.fillRect(q.x + q.dx * e - k / 2, q.y + q.dy * e - k / 2, k, k);
     });
     c.globalAlpha = 1;
     raf = vivants.size ? requestAnimationFrame(dessiner) : 0;
   }
+  // Si la souris s'arrête alors que plus rien n'anime la toile, on relance une image pour lancer l'écart.
+  addEventListener('pointermove', () => { clearTimeout(traineeCarres.t); traineeCarres.t = setTimeout(() => { if (!raf && vivants.size) raf = requestAnimationFrame(dessiner); }, ARRET + 10); }, { passive: true });
 })();
 </script>
 <script>
