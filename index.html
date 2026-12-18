@@ -24358,15 +24358,15 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); }, 140);
     // Tout s'efface, puis l'accueil réapparaît d'un coup, le bonjour à sa place en haut à gauche.
     setTimeout(() => {
-      const sortie = bloc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+      const sortie = p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });   // seul le texte s'efface : la photo reste en place
       sortie.onfinish = () => {
         l1.textContent = final1; l2.textContent = final2;   // l'accueil retrouve ses deux lignes
         l2.style.display = '';
         bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = ''; p.style.minWidth = '';
         sortie.cancel();
-        // L'avatar et le texte montent comme les autres éléments de l'accueil (même mouvement, même rythme).
+        // Le texte monte comme les autres éléments de l'accueil (même mouvement, même rythme) ; la photo ne bouge pas.
         const monte = [{ opacity: 0, transform: 'translateY(16px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
-        [[bloc.querySelector('.accueil-v2__photo'), 250], [l1, 320], [l2, 400]].forEach(([el, d]) => {
+        [[l1, 320], [l2, 400]].forEach(([el, d]) => {
           if (el) el.animate(monte, { duration: 1000, delay: d, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
         });
       };
