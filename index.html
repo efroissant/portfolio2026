@@ -12227,12 +12227,15 @@
   .curseur-tape { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.2em; background: #1C1917; }
   .curseur-tape.est-libre { animation: curseur-clignote 1s steps(1) infinite; }
   @keyframes curseur-clignote { 50% { opacity: 0; } }
-  .envoyer-tape { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin: 0; padding: 0; border: 0; border-radius: 999px; background: #F2F1EF; color: #A8A29E; cursor: pointer;
-    transition: background .25s, color .25s, transform .12s ease-out, opacity .4s; }
+  /* L'envoi du démarrage : une touche « Entrée » de clavier, claire, avec sa tranche dessous.
+     Grise pendant la frappe, l'encre passe au noir quand la phrase est prête ; à l'envoi, elle s'enfonce. */
+  .envoyer-tape { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; margin: 0; padding: 0 12px; border: 1px solid #E2DFDB; border-radius: 8px; background: #FAFAF9; color: #BDBAB5; font: 500 14px/20px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; cursor: pointer;
+    box-shadow: 0 3px 0 #E2DFDB, 0 4px 10px rgba(28, 25, 23, .06); transition: color .25s, border-color .25s, box-shadow .12s ease-out, transform .12s ease-out, opacity .4s; }
   html body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #8A8784; font-weight: inherit; }   /* le bonjour : 1re ligne en noir, 2e en gris, même graisse */
   html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #1C1917; }   /* l'écran de départ garde ses deux lignes en noir */
-  .envoyer-tape.est-pret { background: #1C1917; color: #FFFFFF; }
-  .envoyer-tape.est-appuye { transform: scale(.86); }
+  .envoyer-tape.est-pret { color: #1C1917; border-color: #D6D3CF; box-shadow: 0 3px 0 #D6D3CF, 0 4px 10px rgba(28, 25, 23, .08); }
+  .envoyer-tape:hover { color: #1C1917; }
+  .envoyer-tape.est-appuye { transform: translateY(3px); box-shadow: 0 0 0 #D6D3CF, 0 1px 3px rgba(28, 25, 23, .06); }
   .envoyer-tape.est-parti { opacity: 0; pointer-events: none; }
 
   /* Pendant l'arrivée : l'avatar reste à sa place sur l'accueil (en haut à gauche), le texte se tape à sa droite,
@@ -24291,12 +24294,12 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const final1 = l1.textContent, final2 = l2.textContent;
   const depart1 = final1, depart2 = 'Designer UX/UI à Montréal.';   // la 1re ligne est celle de l'accueil, mot pour mot ; la 2e est propre au démarrage
   const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';
-  p.style.minWidth = p.offsetWidth + 'px';   // la largeur du texte aussi : la flèche ne bouge pas pendant la frappe   // la 2e ligne garde sa place : le bloc ne saute pas
+  p.style.minWidth = p.offsetWidth + 'px';   // la largeur du texte aussi : la touche Entrée ne bouge pas pendant la frappe
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
   if (!depart2) l2.style.display = 'none';   // une seule ligne : le bouton vient juste dessous
   const curseur = document.createElement('span'); curseur.className = 'curseur-tape'; curseur.setAttribute('aria-hidden', 'true');
-  const bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'envoyer-tape'; bouton.setAttribute('aria-label', 'Envoyer');
-  bouton.innerHTML = '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'envoyer-tape'; bouton.setAttribute('aria-label', 'Entrée');
+  bouton.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 3v5.5a1.5 1.5 0 0 1-1.5 1.5H3m3.5-3.5L3 10l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Entrée</span>';
   bloc.append(bouton);
   // En bas de l'écran blanc : « Skip intro », pour passer directement à l'accueil.
   const passer = document.createElement('button'); passer.type = 'button'; passer.className = 'passer-intro'; passer.textContent = 'Skip intro';
