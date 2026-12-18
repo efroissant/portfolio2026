@@ -24922,7 +24922,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 })();
 </script>
 <script>
-/* Traînée de la souris : de petits carrés de couleur s'allument sur une grille fixe de 16 px (un multiple de
+/* Traînée de la souris : de petits « + » de couleur s'allument sur une grille fixe de 16 px (un multiple de
    la grille de 8), dans une bande large autour du trajet. Ils ne bougent pas : ils rapetissent puis s'éteignent d'un coup.
    Quand la souris s'arrête, une onde part du curseur : un anneau de carrés s'allume de plus en plus loin pendant
    que le centre se vide, et l'amas se disperse. Couleurs des projets du carrousel. Pas sur la bio (elle a sa
@@ -24937,7 +24937,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const c = cv.getContext('2d');
   const PAS = 16;              // la grille (multiple de 8)
   const RAYON = 48;            // demi-largeur de la bande sous le curseur
-  const COTE = 7, COTE_MIN = 4;
+  const COTE = 9, COTE_MIN = 5, TRAIT = 2;   // des « + » : leur taille, et l'épaisseur du trait
   const ARRET = 80;            // ms sans mouvement : la souris est arrêtée
   const ONDE = 700, PORTEE = 128;   // l'onde de dispersion : sa durée, et jusqu'où elle va
   const COULEURS = ['#F05454', '#F5C044', '#5AA2F0', '#29D177', '#F4A6C8', '#1C1917'];
@@ -25002,7 +25002,9 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
       // Net, sans fondu : la taille descend par paliers d'un pixel, puis le carré disparaît.
       const k = Math.round(COTE - (COTE - COTE_MIN) * Math.min(1, u * 1.3));
       c.fillStyle = q.coul;
-      c.fillRect(Math.round(q.x - k / 2), Math.round(q.y - k / 2), k, k);
+      const x = Math.round(q.x - k / 2), y = Math.round(q.y - k / 2), m = Math.round((k - TRAIT) / 2);
+      c.fillRect(x, y + m, k, TRAIT);   // la barre horizontale du +
+      c.fillRect(x + m, y, TRAIT, k);   // la barre verticale
     });
     raf = (vivants.size || (onde && onde.t)) ? requestAnimationFrame(dessiner) : 0;
   }
