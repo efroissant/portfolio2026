@@ -12227,16 +12227,7 @@
   .curseur-tape { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.2em; background: #1C1917; }
   .curseur-tape.est-libre { animation: curseur-clignote 1s steps(1) infinite; }
   @keyframes curseur-clignote { 50% { opacity: 0; } }
-  /* L'envoi du démarrage : une touche « Entrée » de clavier, claire, avec sa tranche dessous.
-     Grise pendant la frappe, l'encre passe au noir quand la phrase est prête ; à l'envoi, elle s'enfonce. */
-  .envoyer-tape { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; margin: 0; padding: 0 12px; border: 1px solid #E2DFDB; border-radius: 8px; background: #FAFAF9; color: #BDBAB5; font: 500 14px/20px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; cursor: pointer;
-    box-shadow: 0 3px 0 #E2DFDB, 0 4px 10px rgba(28, 25, 23, .06); transition: color .25s, border-color .25s, box-shadow .12s ease-out, transform .12s ease-out, opacity .4s; }
   html body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #8A8784; font-weight: inherit; }   /* le bonjour : 1re ligne en noir, 2e en gris, même graisse */
-  html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour .accueil-v2__gris { color: #1C1917; }   /* l'écran de départ garde ses deux lignes en noir */
-  .envoyer-tape.est-pret { color: #1C1917; border-color: #D6D3CF; box-shadow: 0 3px 0 #D6D3CF, 0 4px 10px rgba(28, 25, 23, .08); }
-  .envoyer-tape:hover { color: #1C1917; }
-  .envoyer-tape.est-appuye { transform: translateY(3px); box-shadow: 0 0 0 #D6D3CF, 0 1px 3px rgba(28, 25, 23, .06); }
-  .envoyer-tape.est-parti { opacity: 0; pointer-events: none; }
 
   /* Pendant l'arrivée : l'avatar reste à sa place sur l'accueil (en haut à gauche), le texte se tape à sa droite,
      la flèche juste après ; à l'envoi, le reste de l'accueil apparaît autour. */
@@ -24294,13 +24285,9 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const final1 = l1.textContent, final2 = l2.textContent;
   const depart1 = final1, depart2 = 'Designer UX/UI à Montréal.';   // la 1re ligne est celle de l'accueil, mot pour mot ; la 2e est propre au démarrage
   const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';
-  p.style.minWidth = p.offsetWidth + 'px';   // la largeur du texte aussi : la touche Entrée ne bouge pas pendant la frappe
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
-  if (!depart2) l2.style.display = 'none';   // une seule ligne : le bouton vient juste dessous
+  if (!depart2) l2.style.display = 'none';
   const curseur = document.createElement('span'); curseur.className = 'curseur-tape'; curseur.setAttribute('aria-hidden', 'true');
-  const bouton = document.createElement('button'); bouton.type = 'button'; bouton.className = 'envoyer-tape'; bouton.setAttribute('aria-label', 'Entrée');
-  bouton.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 3v5.5a1.5 1.5 0 0 1-1.5 1.5H3m3.5-3.5L3 10l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Entrée</span>';
-  bloc.append(bouton);
   // En bas de l'écran blanc : « Skip intro », pour passer directement à l'accueil.
   const passer = document.createElement('button'); passer.type = 'button'; passer.className = 'passer-intro'; passer.textContent = 'Skip intro';
   document.body.append(passer);
@@ -24375,15 +24362,13 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     passer.classList.add('est-parti'); setTimeout(() => passer.remove(), 400);
     l1.textContent = depart1; l2.textContent = depart2; curseur.remove();   // la phrase de départ reste jusqu'au fondu
     if (!html.classList.contains('son-coupe')) { sonEnvoi.currentTime = 0; sonEnvoi.play().catch(() => {}); }   // l'envoi : son propre son (musique/envoi.m4a)
-    bouton.classList.add('est-pret', 'est-appuye');
-    setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); }, 140);
     // Tout s'efface, puis l'accueil réapparaît d'un coup, le bonjour à sa place en haut à gauche.
     setTimeout(() => {
       const sortie = l2.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });   // seule la 2e ligne s'efface : la photo et « Hey, c'est Manu. » restent en place
       sortie.onfinish = () => {
         l1.textContent = final1; l2.textContent = final2;   // l'accueil retrouve ses deux lignes
         l2.style.display = '';
-        bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = ''; p.style.minWidth = '';
+        html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = '';
         sortie.cancel();
         // La 2e ligne monte comme les autres éléments de l'accueil (même mouvement, même rythme) ; la photo et la 1re ligne ne bougent pas.
         const monte = [{ opacity: 0, transform: 'translateY(16px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
@@ -24402,8 +24387,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     await taper(l1, depart1); if (fini) return;   // directement « Manu », sans correction
     await attendre(120); if (fini) return;
     if (depart2) { await taper(l2, depart2); if (fini) return; }   // l'écran de départ n'a plus de 2e ligne ; l'accueil garde la sienne
-    bouton.classList.add('est-pret');
-    await attendre(450); if (fini) return;
+    await attendre(450); if (fini) return;   // la phrase finie : le bip, et l'accueil se charge
     terminer();
   })();
 })();
