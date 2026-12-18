@@ -24793,8 +24793,8 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 })();
 </script>
 <script>
-/* Traînée de la souris : de petits carrés de couleur s'allument autour du curseur, calés sur un pas
-   de 24 px (la gouttière de la grille), clignotent et s'éteignent en une demi-seconde.
+/* Traînée de la souris : de petits carrés de couleur s'allument au plus près du curseur, calés sur un pas
+   de 12 px (la moitié de la gouttière de la grille), puis rapetissent et s'effacent en douceur.
    Les couleurs sont celles des projets du carrousel. Pas sur la bio (elle a sa pellicule),
    ni au doigt, ni quand les animations sont réduites. */
 (function traineeCarres() {
@@ -24805,21 +24805,21 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59';
   document.body.append(cv);
   const c = cv.getContext('2d');
-  const PAS = 24, COTE = 7, VIE = 520;
+  const PAS = 12, COTE = 6, VIE = 650;
   const COULEURS = ['#F05454', '#F5C044', '#5AA2F0', '#29D177', '#F4A6C8', '#1C1917'];
   const vivants = new Map();   // une case de la grille → son carré (une case ne s'allume qu'une fois à la fois)
   let dpr = 1, raf = 0, dernier = null;
   function taille() { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
   taille(); addEventListener('resize', taille);
   const muet = () => (stage && stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) || document.documentElement.classList.contains('intro-tape');
-  // Autour d'un point : quelques cases au hasard dans un rayon de 2 pas, plus serrées au centre.
+  // Autour d'un point : quelques cases au hasard tout près, plus serrées au centre.
   function semer(x, y, n) {
     for (let k = 0; k < n; k++) {
-      const a = Math.random() * Math.PI * 2, r = Math.pow(Math.random(), 0.7) * PAS * 2.4;
+      const a = Math.random() * Math.PI * 2, r = Math.pow(Math.random(), 1.4) * PAS * 1.6;
       const gx = Math.round((x + Math.cos(a) * r) / PAS), gy = Math.round((y + Math.sin(a) * r) / PAS);
       const cle = gx + ',' + gy;
       if (vivants.has(cle)) continue;
-      vivants.set(cle, { x: gx * PAS, y: gy * PAS, t: performance.now() + Math.random() * 80, vie: VIE * (0.6 + Math.random() * 0.6), coul: COULEURS[Math.floor(Math.random() * COULEURS.length)] });
+      vivants.set(cle, { x: gx * PAS, y: gy * PAS, t: performance.now() + Math.random() * 30, vie: VIE * (0.75 + Math.random() * 0.4), coul: COULEURS[Math.floor(Math.random() * COULEURS.length)] });
     }
   }
   addEventListener('pointermove', (e) => {
@@ -24827,11 +24827,11 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     const p = { x: e.clientX, y: e.clientY };
     // On sème le long du trajet depuis le dernier point, pour qu'un geste rapide laisse une traînée continue.
     const d = dernier ? Math.hypot(p.x - dernier.x, p.y - dernier.y) : 0;
-    if (dernier && d < 6) return;
-    const pas = Math.max(1, Math.round(d / PAS));
+    if (dernier && d < 3) return;
+    const pas = Math.max(1, Math.round(d / (PAS * 0.75)));
     for (let i = 1; i <= pas; i++) {
       const u = i / pas;
-      semer(dernier ? dernier.x + (p.x - dernier.x) * u : p.x, dernier ? dernier.y + (p.y - dernier.y) * u : p.y, 2);
+      semer(dernier ? dernier.x + (p.x - dernier.x) * u : p.x, dernier ? dernier.y + (p.y - dernier.y) * u : p.y, 1);
     }
     dernier = p;
     if (!raf) raf = requestAnimationFrame(dessiner);
@@ -24844,11 +24844,14 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
       const u = (now - q.t) / q.vie;
       if (u >= 1) { vivants.delete(cle); return; }
       if (u < 0) return;
-      // Allumé net, un clignotement vers la fin, puis éteint.
-      if (u > 0.55 && Math.floor(u * 14) % 2) return;
+      // Allumé net, puis il rapetisse et s'efface en douceur (sortie adoucie), sans clignoter.
+      const f = u < 0.35 ? 1 : 1 - Math.pow((u - 0.35) / 0.65, 2);
+      const k = COTE * (0.4 + 0.6 * f);
+      c.globalAlpha = f;
       c.fillStyle = q.coul;
-      c.fillRect(q.x - COTE / 2, q.y - COTE / 2, COTE, COTE);
+      c.fillRect(q.x - k / 2, q.y - k / 2, k, k);
     });
+    c.globalAlpha = 1;
     raf = vivants.size ? requestAnimationFrame(dessiner) : 0;
   }
 })();
