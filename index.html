@@ -24995,13 +24995,16 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     vivants.forEach((q, cle) => {
       const u = (now - q.t) / q.vie;
       if (u >= 1) { vivants.delete(cle); return; }
-      // Net, sans fondu : la taille descend par paliers d'un pixel, puis le carré disparaît.
-      const k = Math.round(COTE - (COTE - COTE_MIN) * Math.min(1, u * 1.3));
+      // En douceur : le + grandit vite en apparaissant (120 ms), rapetisse en continu, et s'efface en fondu sur la fin.
+      const age = now - q.t, entree = Math.min(1, age / 120), e = 1 - Math.pow(1 - entree, 3);
+      const k = (COTE - (COTE - COTE_MIN) * (u * u * (3 - 2 * u))) * (0.4 + 0.6 * e);
+      c.globalAlpha = Math.min(e, 1 - Math.pow(Math.max(0, (u - 0.55) / 0.45), 2));
       c.fillStyle = q.coul;
-      const x = Math.round(q.x - k / 2), y = Math.round(q.y - k / 2), m = Math.round((k - TRAIT) / 2);
-      c.fillRect(x, y + m, k, TRAIT);   // la barre horizontale du +
-      c.fillRect(x + m, y, TRAIT, k);   // la barre verticale
+      const t = TRAIT * Math.min(1, k / COTE_MIN);
+      c.fillRect(q.x - k / 2, q.y - t / 2, k, t);   // la barre horizontale du +
+      c.fillRect(q.x - t / 2, q.y - k / 2, t, k);   // la barre verticale
     });
+    c.globalAlpha = 1;
     raf = (vivants.size || (onde && onde.t)) ? requestAnimationFrame(dessiner) : 0;
   }
 })();
