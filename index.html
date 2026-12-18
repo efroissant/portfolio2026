@@ -24289,7 +24289,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const [l1, l2] = p ? p.querySelectorAll(':scope > span') : [];
   if (!l1 || !l2) { html.classList.remove('intro-tape'); return; }
   const final1 = l1.textContent, final2 = l2.textContent;
-  const depart1 = 'Hey, c’est Manu\u00a0!', depart2 = 'Designer UX/UI à Montréal.';   // l'écran de départ a ses propres phrases ; l'accueil garde les siennes
+  const depart1 = final1, depart2 = 'Designer UX/UI à Montréal.';   // la 1re ligne est celle de l'accueil, mot pour mot ; la 2e est propre au démarrage
   const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';
   p.style.minWidth = p.offsetWidth + 'px';   // la largeur du texte aussi : la flèche ne bouge pas pendant la frappe   // la 2e ligne garde sa place : le bloc ne saute pas
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
@@ -24376,15 +24376,15 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     setTimeout(() => { bouton.classList.remove('est-appuye'); bouton.classList.add('est-parti'); }, 140);
     // Tout s'efface, puis l'accueil réapparaît d'un coup, le bonjour à sa place en haut à gauche.
     setTimeout(() => {
-      const sortie = p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });   // seul le texte s'efface : la photo reste en place
+      const sortie = l2.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' });   // seule la 2e ligne s'efface : la photo et « Hey, c'est Manu. » restent en place
       sortie.onfinish = () => {
         l1.textContent = final1; l2.textContent = final2;   // l'accueil retrouve ses deux lignes
         l2.style.display = '';
         bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = ''; p.style.minWidth = '';
         sortie.cancel();
-        // Le texte monte comme les autres éléments de l'accueil (même mouvement, même rythme) ; la photo ne bouge pas.
+        // La 2e ligne monte comme les autres éléments de l'accueil (même mouvement, même rythme) ; la photo et la 1re ligne ne bougent pas.
         const monte = [{ opacity: 0, transform: 'translateY(16px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
-        [[l1, 320], [l2, 400]].forEach(([el, d]) => {
+        [[l2, 400]].forEach(([el, d]) => {
           if (el) el.animate(monte, { duration: 1000, delay: d, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' });
         });
       };
