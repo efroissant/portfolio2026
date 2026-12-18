@@ -24957,8 +24957,8 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     const n = Math.ceil(RAYON / PAS), cx = Math.round(x / PAS), cy = Math.round(y / PAS);
     for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
       const d = Math.hypot((cx + i) * PAS - x, (cy + j) * PAS - y);
-      if (d > RAYON || Math.random() > 0.5 * (1 - d / RAYON * 0.6)) continue;
-      allumer(cx + i, cy + j, now, 900 + Math.random() * 700);
+      if (d > RAYON || Math.random() > 0.26 * (1 - d / RAYON * 0.6)) continue;
+      allumer(cx + i, cy + j, now, 420 + Math.random() * 360);
     }
   }
   function lancer() { if (!raf) raf = requestAnimationFrame(dessiner); }
@@ -24988,7 +24988,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
       const n = Math.ceil(r / PAS) + 1, cx = Math.round(onde.x / PAS), cy = Math.round(onde.y / PAS);
       for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
         const d = Math.hypot((cx + i) * PAS - onde.x, (cy + j) * PAS - onde.y);
-        if (d <= onde.r || d > r || Math.random() > 0.5 * (1 - u * 0.7)) continue;
+        if (d <= onde.r || d > r || Math.random() > 0.36 * (1 - u * 0.7)) continue;
         allumer(cx + i, cy + j, now, 260 + Math.random() * 420);
       }
       onde.r = r;
