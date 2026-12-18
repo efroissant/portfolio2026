@@ -12541,6 +12541,11 @@
     html.intro-tape body .stage .accueil-v2 .accueil-v2__suite { visibility: hidden; animation: none; }
   }
   @media (min-width: 1024px) and (prefers-reduced-motion: reduce) { html body .stage .accueil-v2 .accueil-v2__suite svg { animation: none; } }
+  /* « Projets ↓ » monte en haut à gauche, sous « Je design des produits numériques. » : aligné sur le texte du bonjour
+     (marge + une colonne de photo + 24 px), 16 px sous la deuxième ligne. */
+  @media (min-width: 1024px) {
+    html body .stage .accueil-v2 .accueil-v2__suite.accueil-v2__suite { left: calc(var(--marge-site) + (100vw - var(--hors)) / 12 + 24px); top: calc(88px + ((100vw - var(--hors)) / 12 + 48px) / 2 + 16px); bottom: auto; translate: none; }
+  }
 
   /* Roche, carte des concepts : les trois groupes partent du haut (Landing, plus court, ne descend plus). */
   html body .stage #doc-roche.doc .uc.uc .postits.postits.postits:not(#_):not(#_) { align-items: start !important; }
@@ -14706,7 +14711,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           <div class="nav-index__menu" id="nav-index-menu" aria-hidden="true">
             <ul class="nav-index__pages nav-index__pages--haut" aria-label="Pages">
               <li><a class="nav-index__projet nav-index__page" href="#profil" data-nav="bio"><span class="nav-index__nom">Bio</span></a></li>
-              <li><a class="nav-index__projet nav-index__page" href="#projets" data-nav="projets"><span class="nav-index__nom">Projets<sup class="nav-index__compte">00</sup></span></a></li>
+              <li><a class="nav-index__projet nav-index__page" href="#projets" data-nav="projets"><span class="nav-index__nom">Projets</span></a></li>
               <li><a class="nav-index__projet nav-index__page" href="#" data-nav="illustration"><span class="nav-index__nom">Illustration<sup class="nav-index__compte nav-index__compte--fixe">5</sup></span></a></li>
             </ul>
             <ul class="nav-index__projets" aria-label="Tous les projets"></ul>
@@ -24957,8 +24962,8 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     const n = Math.ceil(RAYON / PAS), cx = Math.round(x / PAS), cy = Math.round(y / PAS);
     for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
       const d = Math.hypot((cx + i) * PAS - x, (cy + j) * PAS - y);
-      if (d > RAYON || Math.random() > 0.26 * (1 - d / RAYON * 0.6)) continue;
-      allumer(cx + i, cy + j, now, 420 + Math.random() * 360);
+      if (d > RAYON || Math.random() > 0.32 * (1 - d / RAYON * 0.6)) continue;
+      allumer(cx + i, cy + j, now, (300 + Math.random() * 560) * (1 - 0.75 * d / RAYON));   // les bords meurent plus tôt : la traînée s'amincit et se clairsème vers la queue
     }
   }
   function lancer() { if (!raf) raf = requestAnimationFrame(dessiner); }
