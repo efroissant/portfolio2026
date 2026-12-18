@@ -11720,7 +11720,7 @@
 
   /* ===== Accueil v2 (grand écran) ===== */
   .accueil-v2 { display: none; }
-  @media (min-width: 1024px) {
+  @media all {   /* (était : grand écran seulement ; le téléphone reprend le même accueil) */
     html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2 { display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
     html body .stage:is(.a-un-doc, .carrousel-intro) .accueil-v2 { display: none !important; }
     /* Sur la bio : seuls les boutons ronds restent (la maison ramène à l'accueil). */
@@ -11808,7 +11808,7 @@
   .stage.menu-v2-ouvert .burger i { top: 5.25px; }
   .stage.menu-v2-ouvert .burger i:first-child { transform: rotate(45deg) scaleX(.82); }
   .stage.menu-v2-ouvert .burger i:last-child { transform: rotate(-45deg) scaleX(.82); }
-  @media (min-width: 1024px) {
+  @media all {   /* (était : grand écran seulement ; le téléphone reprend le même accueil) */
     .menu-v2 { display: block; position: fixed; inset: 0; z-index: 60; visibility: hidden; pointer-events: none; transition: visibility 0s .9s; }
     .stage.menu-v2-ouvert .menu-v2 { visibility: visible; pointer-events: auto; transition: none; }
     .menu-v2::before { content: ""; position: absolute; inset: 0; background: rgba(28, 25, 23, .18); opacity: 0; transition: opacity .8s cubic-bezier(.76, 0, .24, 1); }
@@ -12136,7 +12136,7 @@
   html body .stage .accueil-v2 .accueil-v2__intro p:last-child { margin-bottom: 0; }
 
   /* Le cube de la grille est un des boutons ronds du haut, à la place du haut-parleur. */
-  @media (min-width: 1024px) {
+  @media all {   /* (était : grand écran seulement ; le téléphone reprend le même accueil) */
     html body .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton { display: grid !important; place-items: center; position: static; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; pointer-events: auto; }
     html body .accueil-v2 button.grille-bouton.grille-bouton.grille-bouton[aria-pressed="true"] { background: #1C1917; color: #FFFFFF; }
     /* Menu ouvert : la grille se ferme, seul le bouton menu passe en noir. */
@@ -12154,7 +12154,7 @@
 
 
   /* L'horloge qui s'affole, en haut à droite de l'accueil, au niveau du bonjour. Fixe : plus de glisser ni de cadre bleu. */
-  @media (min-width: 1024px) {
+  @media all {   /* (était : grand écran seulement ; le téléphone reprend le même accueil) */
     .stage .accueil-v2 .accueil-v2__horloge { display: flex !important; }   /* plus faible que les règles qui cachent le bonjour (bio, projets) */
     /* En miroir du bonjour : cadran de 64 px (comme l'avatar) collé à la marge de droite, texte 16/24 à sa gauche, aligné à droite. */
     html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { position: absolute !important; left: auto !important; right: var(--marge-site) !important; top: 88px !important; width: auto; height: 64px; box-sizing: border-box; z-index: 1; background: none; padding: 0; border-radius: 0; flex-direction: row-reverse; align-items: center; gap: 16px; pointer-events: auto; cursor: default; font: 400 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; letter-spacing: normal; outline: none !important; box-shadow: none !important; rotate: none; scale: none; transform: none; }
@@ -12165,11 +12165,10 @@
     html body .stage .accueil-v2 .accueil-v2__horloge + .photo-sel { display: none !important; }
     html body .stage .accueil-v2 .accueil-v2__horloge { animation: bonjour-arrivee 1s cubic-bezier(.22, 1, .36, 1) .32s backwards; }   /* arrive avec le bonjour */
   }
-  @media (max-width: 1023px) { .accueil-v2__horloge { display: none !important; } }
 
   /* Tous les boutons ronds (haut de page et carrousel) : 48 px, fond gris clair, sans ombre.
      Actif (grille affichée, menu ouvert) : noir. */
-  @media (min-width: 1024px) {
+  @media all {   /* (était : grand écran seulement ; le téléphone reprend le même accueil) */
     html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond { height: 48px; background: #F2F1EF; box-shadow: none; transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }
     html body .stage .accueil-v2 .accueil-v2__rond.accueil-v2__rond { transition: background .2s cubic-bezier(0, 0, .2, 1), box-shadow .2s cubic-bezier(0, 0, .2, 1), scale .2s cubic-bezier(0, 0, .2, 1); }
     /* Au survol (comme Adam Perlis) : le bouton grandit très légèrement et une ombre apparaît. */
@@ -12236,18 +12235,18 @@
   .envoyer-tape.est-appuye { transform: scale(.86); }
   .envoyer-tape.est-parti { opacity: 0; pointer-events: none; }
 
-  /* Pendant l'arrivée : l'avatar au centre de l'écran, la place du texte dessous, la flèche dessous, le tout centré. */
-  html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour.accueil-v2__bonjour { position: fixed !important; inset: 0 !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; gap: 24px !important; text-align: center; }
-  html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour.accueil-v2__bonjour p { align-items: center; }
+  /* Pendant l'arrivée : l'avatar reste à sa place sur l'accueil (en haut à gauche), le texte se tape à sa droite,
+     la flèche juste après ; à l'envoi, le reste de l'accueil apparaît autour. */
+  html.intro-tape body .stage .accueil-v2 .accueil-v2__bonjour.accueil-v2__bonjour { flex-direction: row; align-items: center; }
 
-  /* « Skip intro » : en bas de l'écran blanc, au centre, gris pâle et souligné. */
-  .passer-intro { position: fixed; left: 50%; bottom: 32px; z-index: 2147483000; transform: translateX(-50%); padding: 8px; border: 0; background: none; color: #C9C5C1; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color .2s, opacity .4s; }
+  /* « Skip intro » : en bas à droite de l'écran blanc, calé sur la marge du site, gris pâle et souligné. */
+  .passer-intro { position: fixed; left: auto; right: calc(var(--marge-site) - 8px); bottom: 32px; z-index: 2147483000; transform: none; padding: 8px; border: 0; background: none; color: #C9C5C1; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; transition: color .2s, opacity .4s; }
   .passer-intro:hover { color: #8A8784; }
   .passer-intro.est-parti { opacity: 0; pointer-events: none; }
 
   /* Les boutons des deux barres : 8 px entre eux ; celui qu'on survole passe devant (sans décalage :
      le bouton de la grille garde sinon ses left / bottom d'origine et s'éloignerait). */
-  @media (min-width: 1024px) {
+  @media all {   /* (était : grand écran seulement ; le téléphone reprend le même accueil) */
     html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond + .accueil-v2__rond, html body .ap__nav > .ap__bouton + .ap__bouton { margin-left: 8px !important; }
     html body .stage .accueil-v2 .accueil-v2__boutons > .accueil-v2__rond:is(:hover, :focus-visible), html body .ap__nav > .ap__bouton:is(:hover, :focus-visible) { position: relative; inset: auto; z-index: 1; }
   }
@@ -12472,6 +12471,65 @@
   /* Page Projets : les vignettes animées du carrousel (Shoppers, GVQ) remplacent les photos. */
   html:root body .page-projets .pp__ecran[data-anime] { position: relative; overflow: hidden; }
   html:root body .page-projets .pp__ecran canvas.pp__anime:not(#_):not(#_):not(#_):not(#_):not(#_) { display: block; width: 100%; height: 100%; border-radius: var(--r-visuel) !important; }
+
+  /* ===== Téléphone et tablette : le même accueil que l'ordinateur =====
+     Les boutons ronds en haut au centre (maison, menu, grille), le bonjour en haut à gauche,
+     l'horloge en haut à droite, l'intro et les infos en bas du premier écran ; puis le carrousel
+     des projets (à glisser) et le pied de page. L'ancien accueil mobile est masqué. */
+  @media (max-width: 1023px) {
+    html body .stage:is([data-state="lock"], [data-state="desktop"]) .accueil-v2.accueil-v2 { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: 100svh; z-index: 62; }   /* au-dessus des études et du menu (z 60), comme sur l'ordinateur */
+    html body .stage .accueil-v2 .accueil-v2__projets, html body .stage .accueil-v2 .accueil-v2__retour { display: none !important; }
+    html body .stage .accueil-v2 .accueil-v2__boutons.accueil-v2__boutons { position: fixed; top: 12px; z-index: 61; }
+    html body .stage .accueil-v2 .accueil-v2__bonjour { left: 16px; right: 88px; top: 84px; gap: 12px; }
+    html body .stage .accueil-v2 .accueil-v2__photo { width: 56px; height: 56px; flex: none; }
+    html body .stage .accueil-v2 .horloge.accueil-v2__horloge.accueil-v2__horloge { right: 16px !important; top: 84px !important; height: 56px; }
+    html body .stage .accueil-v2 .accueil-v2__horloge .horloge__cadran { width: 56px; height: 56px; }
+    html body .stage .accueil-v2 .accueil-v2__horloge .horloge__texte { display: none; }
+    html body .stage .accueil-v2 .accueil-v2__intro { left: 16px; right: 16px; width: auto; bottom: 160px; }
+    html body .stage .accueil-v2 .accueil-v2__intro p + p { margin-bottom: 0; }
+    html body .stage .accueil-v2 .accueil-v2__chiffres { left: 16px; right: 16px; width: auto; bottom: 32px; }
+    /* Hors de l'accueil (bio, étude, page Projets) : seuls les boutons ronds restent. */
+    html body .stage.stage:is(.a-un-doc, .carrousel-intro, .profil-mobile, .bio-ouverte) .accueil-v2.accueil-v2.accueil-v2 { display: block !important; }
+    html body .stage:is(.profil-mobile, .a-un-doc, .bio-ouverte) .accueil-v2 > :not(.accueil-v2__boutons) { display: none !important; }
+    /* L'ancien accueil mobile : barre « Manu / Menu », portrait, titre, dossiers, note. */
+    html body .sayhi-mobile.sayhi-mobile.sayhi-mobile, html body .sayhi-menu.sayhi-menu.sayhi-menu, html body .nav-fond-mobile.nav-fond-mobile.nav-fond-mobile,
+    html body .stage .face-a-mobile :is(.mob-portrait, .mob-titre, .mob-dossiers, .mob-note, .mob-bonjour, .mob-intro, .mob-chiffres):not(#_):not(#_) { display: none !important; }
+    html body .stage .lien-manu.lien-manu.lien-manu { display: none !important; }
+    /* Le carrousel commence sous le premier écran. */
+    html body .stage .face-a-mobile .mob-accueil.mob-accueil:not(#_) { display: block; padding-top: calc(100svh - 76px); }
+    /* L'ancienne barre du haut (« Manu ») : les boutons ronds la remplacent. */
+    html body .stage .menubar.menubar.menubar, html body .logo-mobile.logo-mobile.logo-mobile { display: none !important; }
+    /* La grille du téléphone : 4 colonnes, gouttières et marges de 16 px. */
+    html body .grille-calque.grille-calque.grille-calque { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; padding: 0 16px; }
+    html body .grille-calque.grille-calque > i:nth-child(n + 5) { display: none; }
+    /* Le menu : la photo rapetisse pour que la question tienne à côté. */
+    html body .menu-v2 .menu-v2__tete { gap: 16px; margin-bottom: 40px; }
+    html body .menu-v2 .menu-v2__tete img { width: 88px; height: 88px; flex: none; }
+    html body .menu-v2 .menu-v2__tete p { flex: 1; min-width: 0; }
+    html body .menu-v2 .menu-v2__liens { margin-top: 64px; }
+    /* Études : l'en-tête passe sous les boutons ronds. */
+    html body .stage .doc .doc__scroll.doc__scroll { padding-top: 24px; }
+    /* Page Projets : le titre passe sous les boutons ronds. */
+    html body .page-projets.page-projets { padding-top: 96px; }
+  }
+  /* Le carrousel mobile : vignettes carrées aux coins arrondis, la voisine dépasse de chaque côté ;
+     dessous, les trois boutons (précédent, ouvrir, suivant) puis le nom et le secteur, comme sur l'ordinateur. */
+  .carrousel-mob { display: none; }
+  @media (max-width: 1023px) {
+    .carrousel-mob { --s: min(72vw, 440px); display: block; padding: 48px 0 96px; font: 500 16px/24px "Geist", "Helvetica Neue", Arial, sans-serif; color: #1C1917; }
+    .cm__piste { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc((100% - var(--s)) / 2); scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+    .cm__piste::-webkit-scrollbar { display: none; }
+    .cm__item { flex: none; width: var(--s); aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; scroll-snap-align: center; border-radius: calc(var(--s) * .16); overflow: hidden; background: #F2F1EF; transition: transform .5s cubic-bezier(.22, 1, .36, 1), filter .5s, opacity .5s; }
+    .cm__item:not(.est-actif) { transform: scale(.9); filter: blur(2px); opacity: .7; }
+    .cm__item :is(img, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cm__nav { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
+    .cm__nav .ap__bouton { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 999px; background: #F2F1EF; color: #1C1917; cursor: pointer; }
+    .cm__nav .ap__bouton--large { width: 72px; }
+    .cm__nav .ap__bouton:disabled { opacity: .35; cursor: default; }
+    .cm__legende { display: grid; gap: 4px; justify-items: center; margin-top: 40px; text-align: center; }
+    .cm__legende span { color: #8A8784; font-weight: 400; }
+  }
+  @media (max-width: 1023px) and (prefers-reduced-motion: reduce) { .cm__item { transition: none; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -13085,9 +13143,8 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
     <div class="mob-accueil" id="mob-accueil">
       <img class="mob-portrait" src="portrait-sourire-600.jpg" alt="Emmanuel de profil, souriant, en sweat à capuche bleu marine" width="600" height="1032" draggable="false">
       <p class="mob-titre"></p>
-      <!-- Le carrousel de dossiers, version téléphone : on glisse de côté. -->
-      <iframe class="carrousel-mobile" data-src="projets.html?embed" aria-label="Projets, un dossier à la fois" loading="lazy"></iframe>
-      <script>document.querySelectorAll('iframe[data-src]').forEach(function (f) { if (!f.src) f.src = f.dataset.src + '&v=' + Date.now(); });</script>
+      <!-- Le carrousel des projets, version téléphone : construit par le script « carrouselMobile »
+           à partir de la même liste que le carrousel de l'ordinateur. -->
     </div>
     <!-- Les quatre dossiers du grand écran, en deux rangées. Construits par
          le script à partir des .dossier : une seule source. Un toucher
@@ -23533,6 +23590,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     { nom: 'Fizz', c: '#3DBA6A', img: 'fizz-1600.jpg', info: 'Illustration' },
     { nom: 'Roche Diabetes Care', id: 'roche', c: '#5AA2F0', img: 'roche-strategy-1064.webp', info: 'Santé · 2018' },
   ];
+  window.__PA = PA;
   const zoneP = document.querySelector('.accueil-v2__projets');
   const N = PA.length;
   // pS : la montée (0 = accueil, innerHeight = carrousel en place) ; pX : la position dans le carrousel.
@@ -24214,7 +24272,8 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   if (!l1 || !l2) { html.classList.remove('intro-tape'); return; }
   const final1 = l1.textContent, final2 = l2.textContent;
   const depart1 = 'Hey, c’est Manu\u00a0!', depart2 = 'Designer UX/UI à Montréal.';   // l'écran de départ a ses propres phrases ; l'accueil garde les siennes
-  const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';   // la 2e ligne garde sa place : le bloc ne saute pas
+  const h1 = l1.offsetHeight, h2 = l2.offsetHeight; l1.style.minHeight = h1 + 'px'; l2.style.minHeight = h2 + 'px';
+  p.style.minWidth = p.offsetWidth + 'px';   // la largeur du texte aussi : la flèche ne bouge pas pendant la frappe   // la 2e ligne garde sa place : le bloc ne saute pas
   [l1, l2].forEach((el) => { el.style.animation = 'none'; el.textContent = ''; });
   if (!depart2) l2.style.display = 'none';   // une seule ligne : le bouton vient juste dessous
   const curseur = document.createElement('span'); curseur.className = 'curseur-tape'; curseur.setAttribute('aria-hidden', 'true');
@@ -24303,7 +24362,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
       sortie.onfinish = () => {
         l1.textContent = final1; l2.textContent = final2;   // l'accueil retrouve ses deux lignes
         l2.style.display = '';
-        bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = '';
+        bouton.remove(); html.classList.remove('intro-tape'); l1.style.minHeight = ''; l2.style.minHeight = ''; p.style.minWidth = '';
         sortie.cancel();
         // L'avatar et le texte montent comme les autres éléments de l'accueil (même mouvement, même rythme).
         const monte = [{ opacity: 0, transform: 'translateY(16px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }];
@@ -24642,6 +24701,90 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     }).observe(boite);
     document.addEventListener('visibilitychange', lancer);
   });
+})();
+</script>
+<script>
+/* Carrousel des projets sur téléphone et tablette : les mêmes vignettes que l'ordinateur (window.__PA),
+   les animées comprises, dans une piste qu'on fait glisser au doigt. Les boutons ← et → passent
+   d'un projet à l'autre (en boucle), l'œil ouvre l'étude ; le nom et le secteur suivent. */
+(function carrouselMobile() {
+  const PA = window.__PA, slot = document.getElementById('mob-accueil');
+  if (!PA || !slot) return;
+  const petit = matchMedia('(max-width: 1023px)');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FAB = { champs: window.creerChamps, avenue: window.creerAvenue, croquis: window.creerCroquis };
+  const sec = document.createElement('section');
+  sec.className = 'carrousel-mob'; sec.setAttribute('aria-label', 'Projets');
+  const piste = document.createElement('div'); piste.className = 'cm__piste';
+  const ic = (d) => '<svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">' + d + '</svg>';
+  const tr = 'fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"';
+  const nav = document.createElement('div'); nav.className = 'cm__nav';
+  nav.innerHTML = '<button type="button" class="ap__bouton" data-cm="-1" aria-label="Projet précédent">' + ic('<path d="M13 8H3m4-4L3 8l4 4" ' + tr + '/>') + '</button>' +
+    '<button type="button" class="ap__bouton ap__bouton--large" data-cm="0" aria-label="Ouvrir le projet">' + ic('<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z" ' + tr + '/><circle cx="8" cy="8" r="2" fill="currentColor"/>') + '</button>' +
+    '<button type="button" class="ap__bouton" data-cm="1" aria-label="Projet suivant">' + ic('<path d="M3 8h10M9 4l4 4-4 4" ' + tr + '/>') + '</button>';
+  const leg = document.createElement('div'); leg.className = 'cm__legende'; leg.setAttribute('aria-live', 'polite'); leg.innerHTML = '<b></b><span></span>';
+  const items = PA.map((p, i) => {
+    const it = document.createElement('button');
+    it.type = 'button'; it.className = 'cm__item'; it.setAttribute('aria-label', p.nom + ' · ' + p.info);
+    if (p.img) { const im = new Image(); im.src = p.img; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false; if (p.pos) im.style.objectPosition = p.pos; it.append(im); }
+    it.addEventListener('click', () => { if (i === actif) ouvrir(); else aller(i); });
+    piste.append(it);
+    return it;
+  });
+  sec.append(piste, nav, leg);
+  slot.append(sec);
+
+  // Vignettes animées : dessinées seulement quand le carrousel est à l'écran, et seulement l'active et ses voisines.
+  const anims = [];
+  let enVue = false, t0 = performance.now(), dernier = 0, raf = 0;
+  PA.forEach((p, i) => {
+    const fab = p.anime && FAB[p.anime];
+    if (!fab) return;
+    const d = fab(1024, 1024); d.cv.setAttribute('aria-hidden', 'true');
+    items[i].append(d.cv);
+    d.pret.then(() => d.image(calme ? d.FINAL : 0));
+    anims.push({ i, d });
+  });
+  function tour(now) {
+    raf = 0;
+    if (!enVue || document.hidden || calme || !petit.matches) return;
+    raf = requestAnimationFrame(tour);
+    if (now - dernier < 30) return;
+    dernier = now;
+    anims.forEach(({ i, d }) => { if (Math.abs(i - actif) <= 1) d.image((now - t0) % d.CYCLE); });
+  }
+  const relancer = () => { if (!raf && enVue && !calme) raf = requestAnimationFrame(tour); };
+  new IntersectionObserver((es) => { enVue = es[0].isIntersecting; relancer(); }).observe(sec);
+  document.addEventListener('visibilitychange', relancer);
+
+  let actif = -1;
+  function marquer(i) {
+    if (i === actif) return;
+    actif = i;
+    items.forEach((it, k) => it.classList.toggle('est-actif', k === i));
+    leg.querySelector('b').textContent = PA[i].nom;
+    leg.querySelector('span').textContent = PA[i].info;
+    nav.querySelector('[data-cm="0"]').disabled = !PA[i].id;
+  }
+  let cible = -1, tempoCible = 0;   // pendant un défilement lancé par un bouton, le projet visé reste l'actif
+  function aller(i) {
+    i = (i + PA.length) % PA.length;
+    const it = items[i];
+    cible = i; clearTimeout(tempoCible); tempoCible = setTimeout(() => { cible = -1; }, 900);
+    piste.scrollTo({ left: it.offsetLeft - (piste.clientWidth - it.clientWidth) / 2, behavior: calme ? 'auto' : 'smooth' });
+    marquer(i);
+  }
+  function ouvrir() { const p = PA[actif]; if (!p || !p.id) return; history.pushState(null, '', '#case/' + p.id); dispatchEvent(new PopStateEvent('popstate')); scrollTo(0, 0); }
+  // Le projet actif est celui dont le centre est le plus près du centre de la piste.
+  piste.addEventListener('scroll', () => {
+    const c = piste.scrollLeft + piste.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    items.forEach((it, k) => { const d = Math.abs(it.offsetLeft + it.clientWidth / 2 - c); if (d < bd) { bd = d; best = k; } });
+    if (cible >= 0) { if (best === cible) { cible = -1; clearTimeout(tempoCible); } return; }
+    marquer(best);
+  }, { passive: true });
+  nav.addEventListener('click', (e) => { const b = e.target.closest('[data-cm]'); if (!b) return; const k = +b.dataset.cm; if (k) aller(actif + k); else ouvrir(); });
+  marquer(0);
 })();
 </script>
 </body>
