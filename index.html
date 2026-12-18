@@ -24922,11 +24922,11 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 })();
 </script>
 <script>
-/* Traînée de la souris : de petits carrés de couleur s'allument autour du curseur, calés sur un pas
-   de 12 px (la moitié de la gouttière de la grille), puis rapetissent et s'effacent en douceur.
-   Quand la souris s'arrête, les carrés encore allumés s'écartent du curseur et s'étalent avant de s'éteindre.
-   Les couleurs sont celles des projets du carrousel. Pas sur la bio (elle a sa pellicule),
-   ni au doigt, ni quand les animations sont réduites. */
+/* Traînée de la souris : de petits carrés de couleur s'allument sur une grille fixe de 16 px (un multiple de
+   la grille de 8), dans une bande large autour du trajet. Ils ne bougent pas : ils rapetissent puis s'éteignent d'un coup.
+   Quand la souris s'arrête, une onde part du curseur : un anneau de carrés s'allume de plus en plus loin pendant
+   que le centre se vide, et l'amas se disperse. Couleurs des projets du carrousel. Pas sur la bio (elle a sa
+   pellicule), ni au doigt, ni quand les animations sont réduites. */
 (function traineeCarres() {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const stage = document.getElementById('stage');
@@ -24935,71 +24935,77 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59';
   document.body.append(cv);
   const c = cv.getContext('2d');
-  const PAS = 12, COTE = 6, VIE = 650;
+  const PAS = 16;              // la grille (multiple de 8)
+  const RAYON = 48;            // demi-largeur de la bande sous le curseur
+  const COTE = 7, COTE_MIN = 4;
+  const ARRET = 80;            // ms sans mouvement : la souris est arrêtée
+  const ONDE = 700, PORTEE = 128;   // l'onde de dispersion : sa durée, et jusqu'où elle va
   const COULEURS = ['#F05454', '#F5C044', '#5AA2F0', '#29D177', '#F4A6C8', '#1C1917'];
-  const vivants = new Map();   // une case de la grille → son carré (une case ne s'allume qu'une fois à la fois)
-  let dpr = 1, raf = 0, dernier = null, tBouge = 0;
-  const ARRET = 70;            // ms sans mouvement : la souris est considérée arrêtée
+  const vivants = new Map();   // une case de la grille → son carré
+  let dpr = 1, raf = 0, dernier = null, tBouge = 0, onde = null, minuteur = 0;
   function taille() { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
   taille(); addEventListener('resize', taille);
   const muet = () => (stage && stage.classList.contains('bio-ouverte') && !/^#case\//.test(location.hash)) || document.documentElement.classList.contains('intro-tape');
-  // Autour d'un point : quelques cases au hasard dans une bande large (≈ 40 px de rayon), un peu plus denses au centre.
-  function semer(x, y, n) {
-    for (let k = 0; k < n; k++) {
-      const a = Math.random() * Math.PI * 2, r = Math.pow(Math.random(), 0.8) * PAS * 3.4;
-      const gx = Math.round((x + Math.cos(a) * r) / PAS), gy = Math.round((y + Math.sin(a) * r) / PAS);
-      const cle = gx + ',' + gy;
-      if (vivants.has(cle)) continue;
-      vivants.set(cle, { x: gx * PAS, y: gy * PAS, dx: 0, dy: 0, envol: 0, t: performance.now() + Math.random() * 30, vie: VIE * (0.75 + Math.random() * 0.4), coul: COULEURS[Math.floor(Math.random() * COULEURS.length)] });
+  const hasard = (t) => t[Math.floor(Math.random() * t.length)];
+  function allumer(gx, gy, now, vie) {
+    const cle = gx + ',' + gy;
+    if (vivants.has(cle)) return;
+    vivants.set(cle, { x: gx * PAS, y: gy * PAS, t: now, vie, coul: hasard(COULEURS) });
+  }
+  // Sous le curseur : chaque case de la bande a une chance de s'allumer, plus forte au centre.
+  function semer(x, y, now) {
+    const n = Math.ceil(RAYON / PAS), cx = Math.round(x / PAS), cy = Math.round(y / PAS);
+    for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+      const d = Math.hypot((cx + i) * PAS - x, (cy + j) * PAS - y);
+      if (d > RAYON || Math.random() > 0.5 * (1 - d / RAYON * 0.6)) continue;
+      allumer(cx + i, cy + j, now, 900 + Math.random() * 700);
     }
   }
+  function lancer() { if (!raf) raf = requestAnimationFrame(dessiner); }
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse' || muet()) { dernier = null; return; }
-    const p = { x: e.clientX, y: e.clientY };
-    // On sème le long du trajet depuis le dernier point, pour qu'un geste rapide laisse une traînée continue.
+    const p = { x: e.clientX, y: e.clientY }, now = performance.now();
     const d = dernier ? Math.hypot(p.x - dernier.x, p.y - dernier.y) : 0;
-    if (dernier && d < 3) return;
-    const pas = Math.max(1, Math.round(d / (PAS * 0.75)));
-    for (let i = 1; i <= pas; i++) {
-      const u = i / pas;
-      semer(dernier ? dernier.x + (p.x - dernier.x) * u : p.x, dernier ? dernier.y + (p.y - dernier.y) * u : p.y, 2);
-    }
-    dernier = p; tBouge = performance.now();
-    if (!raf) raf = requestAnimationFrame(dessiner);
+    if (dernier && d < 4) return;
+    // On sème le long du trajet depuis le dernier point : un geste rapide laisse une bande continue.
+    const pas = Math.max(1, Math.round(d / PAS));
+    for (let i = 1; i <= pas; i++) { const u = i / pas; semer(dernier ? dernier.x + (p.x - dernier.x) * u : p.x, dernier ? dernier.y + (p.y - dernier.y) * u : p.y, now); }
+    dernier = p; tBouge = now; onde = null;
+    clearTimeout(minuteur); minuteur = setTimeout(lancer, ARRET + 10);
+    lancer();
   }, { passive: true });
   addEventListener('pointerleave', () => { dernier = null; });
   function dessiner(now) {
+    // La souris vient de s'arrêter : l'onde part, une seule fois par arrêt.
+    if (dernier && !onde && now - tBouge > ARRET) {
+      onde = { x: dernier.x, y: dernier.y, t: now, r: RAYON * 0.5 };
+      // Le centre se vide : les carrés près du curseur s'éteignent plus tôt, au hasard.
+      vivants.forEach((q) => { const d = Math.hypot(q.x - onde.x, q.y - onde.y); if (d < RAYON + PAS) q.vie = Math.min(q.vie, now - q.t + 120 + Math.random() * (180 + d * 6)); });
+    }
+    if (onde && onde.t > 0) {
+      const u = Math.min(1, (now - onde.t) / ONDE), r = RAYON * 0.5 + (PORTEE - RAYON * 0.5) * (1 - Math.pow(1 - u, 2));
+      // Les cases entre l'ancien et le nouveau rayon s'allument (de moins en moins nombreuses en s'éloignant).
+      const n = Math.ceil(r / PAS) + 1, cx = Math.round(onde.x / PAS), cy = Math.round(onde.y / PAS);
+      for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+        const d = Math.hypot((cx + i) * PAS - onde.x, (cy + j) * PAS - onde.y);
+        if (d <= onde.r || d > r || Math.random() > 0.5 * (1 - u * 0.7)) continue;
+        allumer(cx + i, cy + j, now, 260 + Math.random() * 420);
+      }
+      onde.r = r;
+      if (u >= 1) onde.t = 0;   // terminée ; on n'en relance pas avant le prochain mouvement
+    }
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, innerWidth, innerHeight);
-    // La souris vient de s'arrêter : chaque carré encore allumé reçoit une direction, à l'opposé du curseur
-    // (un peu plus loin s'il est déjà loin), et reprend un peu de vie pour qu'on le voie s'étaler.
-    const arretee = dernier && now - tBouge > ARRET;
     vivants.forEach((q, cle) => {
-      if (arretee && !q.envol) {
-        let vx = q.x - dernier.x, vy = q.y - dernier.y; const d = Math.hypot(vx, vy);
-        if (d < 1) { const a = Math.random() * Math.PI * 2; vx = Math.cos(a); vy = Math.sin(a); } else { vx /= d; vy /= d; }
-        const loin = 20 + Math.min(d, 80) * 0.5 + Math.random() * 28;   // 20 à 90 px : un étalement autour de la traînée, pas une explosion
-        q.dx = vx * loin; q.dy = vy * loin; q.envol = now;
-        const reste = Math.max(0, q.t + q.vie - now);
-        q.t = now - 120; q.vie = Math.max(reste, 300) + 640;
-      }
       const u = (now - q.t) / q.vie;
       if (u >= 1) { vivants.delete(cle); return; }
-      if (u < 0) return;
-      // Allumé net, puis il rapetisse et s'efface en douceur (sortie adoucie), sans clignoter.
-      const f = u < 0.35 ? 1 : 1 - Math.pow((u - 0.35) / 0.65, 2);
-      const k = COTE * (0.4 + 0.6 * f);
-      c.globalAlpha = f;
+      // Net, sans fondu : la taille descend par paliers d'un pixel, puis le carré disparaît.
+      const k = Math.round(COTE - (COTE - COTE_MIN) * Math.min(1, u * 1.3));
       c.fillStyle = q.coul;
-      // L'écart s'ouvre vite puis ralentit (sortie adoucie).
-      const e = q.envol ? 1 - Math.pow(1 - Math.min(1, (now - q.envol) / 700), 3) : 0;
-      c.fillRect(q.x + q.dx * e - k / 2, q.y + q.dy * e - k / 2, k, k);
+      c.fillRect(Math.round(q.x - k / 2), Math.round(q.y - k / 2), k, k);
     });
-    c.globalAlpha = 1;
-    raf = vivants.size ? requestAnimationFrame(dessiner) : 0;
+    raf = (vivants.size || (onde && onde.t)) ? requestAnimationFrame(dessiner) : 0;
   }
-  // Si la souris s'arrête alors que plus rien n'anime la toile, on relance une image pour lancer l'écart.
-  addEventListener('pointermove', () => { clearTimeout(traineeCarres.t); traineeCarres.t = setTimeout(() => { if (!raf && vivants.size) raf = requestAnimationFrame(dessiner); }, ARRET + 10); }, { passive: true });
 })();
 </script>
 <script>
