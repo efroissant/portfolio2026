@@ -12574,6 +12574,39 @@
     #doc-beaconsfield .bf-ecran { height: 60svh; }
     #doc-beaconsfield .bf-url { transform: none; padding: 3px 12px; }
   }
+  /* GVQ, les trois tags : la carte d'hôtel (maquette Figma) pivote un peu et son tag tourne sur lui-même ; texte et
+     couleur changent quand il est de profil. Dessous, l'explication de chaque tag (un clic le choisit). */
+  html body #doc-gvq .zn .tg.tg { --tg: #4CAF50; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 48px 8%; overflow: hidden; }
+  html body #doc-gvq .zn .tg[data-tg="1"] { --tg: #03A9F4; }
+  html body #doc-gvq .zn .tg[data-tg="2"] { --tg: #F1A218; }
+  .tg__scene { --k: 1.1; perspective: 1100px; }
+  .tg__carte { box-sizing: border-box; display: flex; flex-direction: column; gap: calc(16px * var(--k)); width: calc(270px * var(--k)); height: calc(408px * var(--k)); padding: calc(16px * var(--k)); border: 1px solid rgba(0, 0, 0, .12); border-radius: calc(8px * var(--k)); background: #FFFFFF; color: rgba(0, 0, 0, .87); font: 400 calc(12px * var(--k))/1.66 Roboto, "Helvetica Neue", Arial, sans-serif; letter-spacing: .4px; box-shadow: 0 24px 48px rgba(28, 25, 23, .12); transform: rotateY(-14deg) rotateX(4deg) rotateZ(-1deg); transition: transform 1.1s cubic-bezier(.3, 1.3, .5, 1); }
+  .tg[data-tg="1"] .tg__carte { transform: rotateY(14deg) rotateX(3deg) rotateZ(1deg); }
+  .tg[data-tg="2"] .tg__carte { transform: rotateY(-6deg) rotateX(-6deg) rotateZ(1.5deg); }
+  .tg__photo { position: relative; flex: none; height: calc(183px * var(--k)); perspective: 500px; }
+  html body #doc-gvq .zn .tg .tg__photo img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; border: 0; border-radius: calc(4px * var(--k)); box-shadow: none; }
+  .tg__tag { position: absolute; top: calc(12px * var(--k)); left: calc(12px * var(--k)); padding: calc(2px * var(--k)) calc(8px * var(--k)); border-radius: 100px; background: #4CAF50; color: #FFFFFF; font-weight: 600; font-size: calc(14px * var(--k)); line-height: calc(18px * var(--k)); letter-spacing: .16px; white-space: nowrap; }
+  .tg__lieu { display: flex; justify-content: space-between; align-items: flex-start; }
+  .tg__lieu > div { display: flex; flex-direction: column; gap: calc(8px * var(--k)); }
+  .tg__lieu svg { flex: none; width: calc(24px * var(--k)); height: calc(24px * var(--k)); }
+  .tg__nom, .tg__prix b { font-weight: 500; font-size: calc(20px * var(--k)); line-height: 1.6; letter-spacing: .15px; }
+  .tg__nom { white-space: nowrap; }
+  .tg__prix { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: calc(8px * var(--k)); text-align: right; }
+  html body #doc-gvq .zn .tg .tg__textes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: none; margin: 0; padding: 0; list-style: none; }
+  html body #doc-gvq .zn .tg .tg__textes li { margin: 0; padding: 0; list-style: none; }
+  html body #doc-gvq .zn .tg .tg__textes li::before { content: none; }
+  html body #doc-gvq .zn .tg .tg__textes p { margin: 16px 0 0; font-size: 16px; line-height: 24px; color: #6F6B68; transition: color .4s; }
+  html body #doc-gvq .zn .tg .tg__textes li:has([aria-pressed="true"]) p { color: #1C1917; }
+  html body #doc-gvq .zn .tg .tg__bouton { height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #FFFFFF; color: #1C1917; font: 500 16px/32px "Geist", "Helvetica Neue", Arial, sans-serif; white-space: nowrap; cursor: pointer; transition: background .4s; }
+  html body #doc-gvq .zn .tg .tg__bouton[aria-pressed="true"] { background: var(--tg); }
+  html body #doc-gvq .zn .tg .tg__bouton:focus-visible { outline: 2px solid #1C1917; outline-offset: 2px; }
+  @media (max-width: 1023px) {
+    html body #doc-gvq .zn .tg.tg { gap: 40px; padding: 40px 16px 32px; }
+    .tg__scene { --k: 1; }
+    html body #doc-gvq .zn .tg .tg__textes { grid-template-columns: minmax(0, 1fr); }
+    html body #doc-gvq .zn .tg .tg__textes p { margin-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tg .tg__carte.tg__carte { transform: none; transition: none; } }
 </style>
 <script>
 /* Arrivée sur l'accueil (grand écran) : écran blanc, l'avatar, et le bonjour tapé au clavier (script « bonjourTape »). */
@@ -13783,11 +13816,24 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
             <h2><span class="zn__num">06</span>Mettre en avant sans tromper</h2>
             <ul>
               <li><b>Le problème.</b> Groupe Voyage Québec veut pousser ses hôtels partenaires. Mais un participant qui découvre après coup qu’une mise en avant était commerciale perd confiance dans toute la plateforme. Et un hôtel complet découvert au paiement, c’est une réservation abandonnée.</li>
-              <li><b>La solution.</b> Trois tags, un seul sens chacun. <b>Official Hotel</b>&nbsp;: l’hôtel partenaire, nommé comme tel. <b>Almost Gone</b>&nbsp;: il reste peu de chambres. <b>On Request</b>&nbsp;: la réservation doit être confirmée par l’hôtel.</li>
+              <li><b>La solution.</b> Trois tags, posés sur la photo de l’hôtel, là où l’œil arrive en premier. Une couleur et un seul sens chacun.</li>
               <li><b>Le principe.</b> Pas de fausse urgence&nbsp;: on ne l’affiche que si elle est vraie, et la relation commerciale est dite. On sert le client sans tromper le participant.</li>
             </ul>
           </section>
-          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-tags-920.jpg" srcset="gvq-tags-1500.jpg 2x" alt="Les trois tags et ce que chacun annonce au participant." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>3 / 5</span>Les trois tags et ce que chacun annonce au participant.</figcaption></figure>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau tg" data-tg="0">
+            <div class="tg__scene" aria-hidden="true">
+              <div class="tg__carte">
+                <div class="tg__photo"><img src="gvq-omni-720.jpg" alt="" width="720" height="960" loading="lazy" decoding="async" draggable="false"><span class="tg__tag">Official Hotel</span></div>
+                <div class="tg__lieu"><div><span class="tg__nom">Omni Hotel Montreal</span><span class="tg__petit">Montreal - 0,8km from the event</span></div><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21.175L10.55 19.855C5.4 15.185 2 12.105 2 8.325C2 5.245 4.42 2.825 7.5 2.825C9.24 2.825 10.91 3.635 12 4.915C13.09 3.635 14.76 2.825 16.5 2.825C19.58 2.825 22 5.245 22 8.325C22 12.105 18.6 15.185 13.45 19.865L12 21.175Z" fill="#000" fill-opacity=".12"/></svg></div>
+                <div class="tg__prix"><span>From <b>CA 195$</b> / night</span><span class="tg__petit">Or CA 406$ Total<br>Excludes Taxes &amp; Fees</span></div>
+              </div>
+            </div>
+            <ul class="tg__textes">
+              <li><button type="button" class="tg__bouton" aria-pressed="true">Official Hotel</button><p>Un hôtel partenaire de l’événement&nbsp;: meilleur tarif et meilleure commission. Ses chambres sont en allotement, il est donc mis en avant dès la première page de résultats. Les recherches montrent que les gens ne vont pas au-delà de la page&nbsp;3 pour choisir.</p></li>
+              <li><button type="button" class="tg__bouton" aria-pressed="false">On Request</button><p>Pas de disponibilité en ligne, mais on peut faire la demande. L’hôtel confirme sous 24&nbsp;h.</p></li>
+              <li><button type="button" class="tg__bouton" aria-pressed="false">Almost Gone</button><p>Moins de 5&nbsp;chambres disponibles aux dates demandées.</p></li>
+            </ul>
+          </div><figcaption><span>3 / 5</span>Les trois tags et ce que chacun annonce au participant.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
             <h2><span class="zn__num">07</span>En gardant les réflexes</h2>
@@ -25054,6 +25100,35 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   // Les autres pages se chargent en avance, quand la démo approche de l'écran : le changement d'onglet est instantané.
   const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); onglets.slice(1).forEach((b) => { const i = new Image(); i.src = 'beaconsfield-' + b.dataset.bf + '-1200.jpg'; }); } }, { rootMargin: '600px' });
   io.observe(demo);
+})();
+</script>
+<script>
+/* GVQ, les trois tags : toutes les 4,5 s, le tag fait un tour sur lui-même et passe au suivant.
+   En pause hors de l'écran et au survol ; un clic sur un tag arrête la boucle et le montre. */
+(function demoTags() {
+  const boite = document.querySelector('#doc-gvq .tg'); if (!boite) return;
+  const tag = boite.querySelector('.tg__tag'), boutons = [...boite.querySelectorAll('.tg__bouton')];
+  const COULEURS = ['#4CAF50', '#03A9F4', '#F1A218'];
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, tour = 0, vu = false, survol = false, choisi = calme;
+  function poser(n) { tag.textContent = boutons[n].textContent; tag.style.background = COULEURS[n]; }
+  async function aller(n) {
+    if (n === i) return;
+    i = n; const moi = ++tour;
+    boite.dataset.tg = n;
+    boutons.forEach((b, k) => b.setAttribute('aria-pressed', k === n));
+    if (calme) { poser(n); return; }
+    tag.getAnimations().forEach((a) => a.cancel());
+    await tag.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(90deg)' }], { duration: 320, easing: 'cubic-bezier(.5, 0, .9, .5)' }).finished.catch(() => {});
+    if (moi !== tour) return;
+    poser(n);   // de profil : on ne voit pas le changement
+    tag.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: 620, easing: 'cubic-bezier(.2, 1.5, .4, 1)' });
+  }
+  boutons.forEach((b, n) => b.addEventListener('click', () => { choisi = true; aller(n); }));
+  boite.addEventListener('pointerenter', (e) => { survol = e.pointerType === 'mouse'; });
+  boite.addEventListener('pointerleave', () => { survol = false; });
+  new IntersectionObserver((es) => { vu = es[es.length - 1].isIntersecting; }, { threshold: .4 }).observe(boite.querySelector('.tg__scene'));
+  setInterval(() => { if (vu && !survol && !choisi && !document.hidden) aller((i + 1) % boutons.length); }, 4500);
 })();
 </script>
 </body>
