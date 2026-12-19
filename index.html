@@ -12420,6 +12420,7 @@
   /* Démarrage : même numérotation de section que les études (pastille grise) */
   #doc-demarrage h2.uc__label .zn__num { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
   html body .zn .zn__panneau > video.zn__video-gvq--filtres { aspect-ratio: 2186 / 1412; background: #FFFFFF; }
+  html body .zn .zn__panneau > video.zn__video-gvq--attente { aspect-ratio: 1146 / 702; background: #FFFFFF; }
   html body .zn .zn__panneau > video.zn__video-gvq--agenda { aspect-ratio: 2124 / 1196; background: #FFFFFF; }
   /* Shoppers, audit : pastilles et chiffres deux fois plus grands */
   html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs .ecran-erreurs__point.ecran-erreurs__point.ecran-erreurs__point:not(#_):not(#_) { width: 56px; height: 56px; }
@@ -13757,7 +13758,7 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
             <h2><span class="zn__num">03</span>Mon rôle</h2>
             <p>J’ai conçu seul l’expérience d’Avenue, de l’accueil au paiement&nbsp;: le parcours, les interfaces et le prototype dans Figma. Je travaillais avec deux PO et une équipe de développement à distance, sans recherche terrain&nbsp;: chaque choix devait s’appuyer sur des réflexes que les gens ont déjà.</p>
           </section>
-          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-voyageurs-1440.jpg?v=2" alt="Accueil d’Avenue : le choix des voyageurs ouvert, chambre 1, adultes et enfants, avec les dates du 15 au 18 décembre déjà choisies." width="1440" height="1024" loading="lazy" decoding="async"></div><figcaption><span>1 / 5</span>Le choix des voyageurs, chambre par chambre.</figcaption></figure>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-voyageurs-1440.jpg?v=2" alt="Accueil d’Avenue : le choix des voyageurs ouvert, chambre 1, adultes et enfants, avec les dates du 15 au 18 décembre déjà choisies." width="1440" height="1024" loading="lazy" decoding="async"></div><figcaption><span>1 / 6</span>Le choix des voyageurs, chambre par chambre.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
             <h2><span class="zn__num">04</span>Un programme trop dense pour être lu</h2>
@@ -13767,34 +13768,44 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
               <li><b>Le principe.</b> Réduire la charge cognitive&nbsp;: on ne garde en tête qu’une journée à la fois. Et tout se parcourt au clavier, pour que l’agenda reste utilisable sans souris.</li>
             </ul>
           </section>
-          <figure class="zn__figure zn__revele"><div class="zn__panneau"><video class="zn__video-gvq zn__video-gvq--agenda" src="gvq-agenda.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Agenda d’Avenue : on fait défiler les sessions, on en ajoute une aux favoris avec le cœur et on coche celles auxquelles on veut s’inscrire." width="2124" height="1196"></video></div><figcaption><span>2 / 5</span>Un cœur pour garder une session en favori, une case pour s’y inscrire.</figcaption></figure>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><video class="zn__video-gvq zn__video-gvq--agenda" src="gvq-agenda.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Agenda d’Avenue : on fait défiler les sessions, on en ajoute une aux favoris avec le cœur et on coche celles auxquelles on veut s’inscrire." width="2124" height="1196"></video></div><figcaption><span>2 / 6</span>Un cœur pour garder une session en favori, une case pour s’y inscrire.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2><span class="zn__num">05</span>Mettre en avant sans tromper</h2>
+            <h2><span class="zn__num">05</span>Quand une conférence est pleine</h2>
+            <ul>
+              <li><b>Le problème.</b> Une conférence affiche complet. Sans autre option, le participant tombe sur une impasse, et doit revenir vérifier lui-même si une place s’est libérée.</li>
+              <li><b>La solution.</b> Un bouton <b>Join Waitlist</b>, directement sur la conférence. Un modal annonce ce qui va se passer&nbsp;: on rejoint la liste d’attente, et un courriel part si une place se libère. On confirme, et un toaster valide l’inscription.</li>
+              <li><b>Le principe.</b> Dire ce qui va se passer avant le clic, et confirmer que c’est fait juste après. Le participant reste dans son agenda, sans changer de page.</li>
+            </ul>
+          </section>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><video class="zn__video-gvq zn__video-gvq--attente" src="gvq-attente.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Agenda d’Avenue : on clique sur Join Waitlist pour une conférence complète, un modal demande de confirmer, puis un toaster annonce qu’on est sur la liste d’attente." width="1146" height="702"></video></div><figcaption><span>3 / 6</span>La liste d’attente&nbsp;: un clic, une confirmation, un toaster.</figcaption></figure>
+
+          <section class="zn__texte zn__revele">
+            <h2><span class="zn__num">06</span>Mettre en avant sans tromper</h2>
             <ul>
               <li><b>Le problème.</b> Groupe Voyage Québec veut pousser ses hôtels partenaires. Mais un participant qui découvre après coup qu’une mise en avant était commerciale perd confiance dans toute la plateforme. Et un hôtel complet découvert au paiement, c’est une réservation abandonnée.</li>
               <li><b>La solution.</b> Trois tags, un seul sens chacun. <b>Official Hotel</b>&nbsp;: l’hôtel partenaire, nommé comme tel. <b>Almost Gone</b>&nbsp;: il reste peu de chambres. <b>On Request</b>&nbsp;: la réservation doit être confirmée par l’hôtel.</li>
               <li><b>Le principe.</b> Pas de fausse urgence&nbsp;: on ne l’affiche que si elle est vraie, et la relation commerciale est dite. On sert le client sans tromper le participant.</li>
             </ul>
           </section>
-          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-tags-920.jpg" srcset="gvq-tags-1500.jpg 2x" alt="Les trois tags et ce que chacun annonce au participant." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>3 / 5</span>Les trois tags et ce que chacun annonce au participant.</figcaption></figure>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-tags-920.jpg" srcset="gvq-tags-1500.jpg 2x" alt="Les trois tags et ce que chacun annonce au participant." width="920" height="560" loading="lazy" decoding="async"></div><figcaption><span>4 / 6</span>Les trois tags et ce que chacun annonce au participant.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2><span class="zn__num">06</span>En gardant les réflexes</h2>
+            <h2><span class="zn__num">07</span>En gardant les réflexes</h2>
             <p><b>Ne pas réinventer ce que les gens savent déjà faire.</b> Une mise en page à la Booking ou Expedia&nbsp;: les gens gardent leurs réflexes et se concentrent sur leur choix.</p>
           </section>
-          <figure class="zn__figure zn__revele"><div class="zn__panneau"><video class="zn__video-gvq zn__video-gvq--filtres" src="gvq-filtres.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Résultats de recherche d’Avenue : on coche des filtres d’accessibilité et d’annulation, et la liste d’hôtels se met à jour." width="2186" height="1412"></video></div><figcaption><span>4 / 5</span>Les filtres d’accessibilité, cochés en direct.</figcaption></figure>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><video class="zn__video-gvq zn__video-gvq--filtres" src="gvq-filtres.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Résultats de recherche d’Avenue : on coche des filtres d’accessibilité et d’annulation, et la liste d’hôtels se met à jour." width="2186" height="1412"></video></div><figcaption><span>5 / 6</span>Les filtres d’accessibilité, cochés en direct.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
-            <h2><span class="zn__num">07</span>Ce qu’on a obtenu</h2>
+            <h2><span class="zn__num">08</span>Ce qu’on a obtenu</h2>
             <p>Le MVP a vendu avant d’exister. Groupe Voyage Québec reprend le travail sur la plateforme.</p>
           </section>
           <section class="zn__texte zn__revele">
-            <h2><span class="zn__num">08</span>Ce que je ferais autrement</h2>
+            <h2><span class="zn__num">09</span>Ce que je ferais autrement</h2>
             <p>Tester avec de vrais participants. Et mesurer les pages clés&nbsp;: le produit vend, il reste à prouver qu’il performe.</p>
           </section>
 
-          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-resultats-filtres-2000.jpg" alt="Résultats de recherche d’Avenue : 18 hôtels trouvés, avec à gauche les filtres de prix, de distance et d’équipements, et à droite les cartes d’hôtels." width="2000" height="1422" loading="lazy" decoding="async"></div><figcaption><span>5 / 5</span>Les résultats, filtrés par prix, distance et équipements.</figcaption></figure>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><img src="gvq-resultats-filtres-2000.jpg" alt="Résultats de recherche d’Avenue : 18 hôtels trouvés, avec à gauche les filtres de prix, de distance et d’équipements, et à droite les cartes d’hôtels." width="2000" height="1422" loading="lazy" decoding="async"></div><figcaption><span>6 / 6</span>Les résultats, filtrés par prix, distance et équipements.</figcaption></figure>
 
           <nav class="zn__suite zn__revele" aria-label="Autres études">
             <a href="#case/beaconsfield" data-zn-case="beaconsfield"><span>← Précédent</span>Centre Médical Beaconsfield</a>
