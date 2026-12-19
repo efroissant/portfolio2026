@@ -25103,14 +25103,14 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 })();
 </script>
 <script>
-/* GVQ, les trois tags : toutes les 4,5 s, le tag fait un tour sur lui-même et passe au suivant.
-   En pause hors de l'écran et au survol ; un clic sur un tag arrête la boucle et le montre. */
+/* GVQ, les trois tags : toutes les 3,5 s, le tag fait un tour sur lui-même et passe au suivant,
+   sans rien toucher, tant que la carte est à l'écran. Un clic sur un tag y va tout de suite, puis la boucle continue. */
 (function demoTags() {
   const boite = document.querySelector('#doc-gvq .tg'); if (!boite) return;
   const tag = boite.querySelector('.tg__tag'), boutons = [...boite.querySelectorAll('.tg__bouton')];
   const COULEURS = ['#4CAF50', '#03A9F4', '#F1A218'];
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, tour = 0, vu = false, survol = false, choisi = calme;
+  let i = 0, tour = 0, vu = false, minuteur = 0;
   function poser(n) { tag.textContent = boutons[n].textContent; tag.style.background = COULEURS[n]; }
   async function aller(n) {
     if (n === i) return;
@@ -25124,11 +25124,9 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     poser(n);   // de profil : on ne voit pas le changement
     tag.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: 620, easing: 'cubic-bezier(.2, 1.5, .4, 1)' });
   }
-  boutons.forEach((b, n) => b.addEventListener('click', () => { choisi = true; aller(n); }));
-  boite.addEventListener('pointerenter', (e) => { survol = e.pointerType === 'mouse'; });
-  boite.addEventListener('pointerleave', () => { survol = false; });
-  new IntersectionObserver((es) => { vu = es[es.length - 1].isIntersecting; }, { threshold: .4 }).observe(boite.querySelector('.tg__scene'));
-  setInterval(() => { if (vu && !survol && !choisi && !document.hidden) aller((i + 1) % boutons.length); }, 4500);
+  function boucler() { clearInterval(minuteur); if (vu && !calme) minuteur = setInterval(() => aller((i + 1) % boutons.length), 3500); }
+  boutons.forEach((b, n) => b.addEventListener('click', () => { aller(n); boucler(); }));
+  new IntersectionObserver((es) => { vu = es[es.length - 1].isIntersecting; boucler(); }, { threshold: .25 }).observe(boite.querySelector('.tg__scene'));
 })();
 </script>
 </body>
