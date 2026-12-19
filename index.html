@@ -12420,7 +12420,7 @@
   /* Démarrage : même numérotation de section que les études (pastille grise) */
   #doc-demarrage h2.uc__label .zn__num { display: inline-block; margin-right: 8px; padding: 0 8px; border-radius: 8px; background: #EFEFEB; font-variant-numeric: tabular-nums; }
   html body .zn .zn__panneau > video.zn__video-gvq--filtres { aspect-ratio: 2186 / 1412; background: #FFFFFF; }
-  html body .zn .zn__panneau > video.zn__video-gvq--attente { aspect-ratio: 1146 / 702; background: #FFFFFF; }
+  html body .zn .zn__panneau > video.zn__video-gvq--attente { aspect-ratio: 1144 / 706; background: #FFFFFF; }
   html body .zn .zn__panneau > video.zn__video-gvq--agenda { aspect-ratio: 2124 / 1196; background: #FFFFFF; }
   /* Shoppers, audit : pastilles et chiffres deux fois plus grands */
   html body .stage #doc-loblaw .zn .zn__panneau--audit .ecran-erreurs .ecran-erreurs__point.ecran-erreurs__point.ecran-erreurs__point:not(#_):not(#_) { width: 56px; height: 56px; }
@@ -13773,12 +13773,12 @@ if (!location.hash && matchMedia('(min-width: 1024px)').matches && !matchMedia('
           <section class="zn__texte zn__revele">
             <h2><span class="zn__num">05</span>Quand une conférence est pleine</h2>
             <ul>
-              <li><b>Le problème.</b> Une conférence affiche complet. Sans autre option, le participant tombe sur une impasse, et doit revenir vérifier lui-même si une place s’est libérée.</li>
-              <li><b>La solution.</b> Un bouton <b>Join Waitlist</b>, directement sur la conférence. Un modal annonce ce qui va se passer&nbsp;: on rejoint la liste d’attente, et un courriel part si une place se libère. On confirme, et un toaster valide l’inscription.</li>
-              <li><b>Le principe.</b> Dire ce qui va se passer avant le clic, et confirmer que c’est fait juste après. Le participant reste dans son agenda, sans changer de page.</li>
+              <li><b>Le problème.</b> Une conférence affiche complet. Si l’agenda s’arrête là, le participant est dans une impasse&nbsp;: il abandonne, ou revient vérifier lui-même si une place s’est libérée.</li>
+              <li><b>La solution.</b> La conférence reste à sa place dans la journée, mais grisée, avec un tag rouge <b>Fully Booked</b>. Un seul bouton ressort&nbsp;: <b>Join Waitlist</b>. Au clic, un modal explique la suite&nbsp;: on est ajouté à la liste d’attente, et un courriel est envoyé si une place se libère. On confirme, et un toaster vert valide l’inscription.</li>
+              <li><b>Le principe.</b> Ne jamais laisser quelqu’un devant une porte fermée. On montre ce qui est complet, on propose une autre issue, on annonce ce qui va se passer avant de valider et on confirme juste après, sans quitter l’agenda.</li>
             </ul>
           </section>
-          <figure class="zn__figure zn__revele"><div class="zn__panneau"><video class="zn__video-gvq zn__video-gvq--attente" src="gvq-attente.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Agenda d’Avenue : on clique sur Join Waitlist pour une conférence complète, un modal demande de confirmer, puis un toaster annonce qu’on est sur la liste d’attente." width="1146" height="702"></video></div><figcaption><span>3 / 6</span>La liste d’attente&nbsp;: un clic, une confirmation, un toaster.</figcaption></figure>
+          <figure class="zn__figure zn__revele"><div class="zn__panneau"><video class="zn__video-gvq zn__video-gvq--attente" src="gvq-attente.mp4?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Agenda d’Avenue : une conférence est grisée avec le tag Fully Booked. On clique sur Join Waitlist, un modal demande de confirmer, puis un toaster annonce qu’on est sur la liste d’attente." width="1144" height="706"></video></div><figcaption><span>3 / 6</span>Conférence complète&nbsp;: on rejoint la liste d’attente, on confirme, un toaster valide.</figcaption></figure>
 
           <section class="zn__texte zn__revele">
             <h2><span class="zn__num">06</span>Mettre en avant sans tromper</h2>
