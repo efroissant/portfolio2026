@@ -25177,16 +25177,19 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const REPOS = 0.16;                        // ce qu'il en reste quand la souris est arrêtée
   const COTE = 2 * (RAYON + DX + BW);        // la zone redessinée, un peu plus large que l'effet
   const ENCRES = ['#00FFFF', '#FF00FF', '#FFFF00'];
+  const APLATS = ['#5CFFFF', '#5CFFFF', '#FF33FF', '#FF33FF', '#FFFF33', '#FFFF33', '#66FF33', '#FF3322', '#0A0AFF'];   // les blocs pleins : surtout cyan, magenta et jaune
+  const PLEINS = 0.6;                        // la part des blocs cassés qui prennent une couleur pleine
+  const AUTOUR = 20;                         // ces blocs restent à 20 px au plus d'un texte ou d'une image
   const cv = document.createElement('canvas');
   cv.className = 'glitch-accueil'; cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:58;display:none;width:' + COTE + 'px;height:' + COTE + 'px';
   document.body.append(cv);
   const c = cv.getContext('2d'), toile = () => { const t = document.createElement('canvas'); return { t, x: t.getContext('2d') }; };
-  const source = toile(), couches = ENCRES.map(toile);
+  const source = toile(), negatif = toile(), couches = ENCRES.map(toile);
   let dpr = 0;
   function taille() {
     const d = Math.min(2, devicePixelRatio || 1); if (d === dpr) return; dpr = d;
-    [cv, source.t, ...couches.map((k) => k.t)].forEach((t) => { t.width = t.height = COTE * dpr; });
+    [cv, source.t, negatif.t, ...couches.map((k) => k.t)].forEach((t) => { t.width = t.height = COTE * dpr; });
   }
   let pause = 0;   // pendant que les textes tournent au chargement, pas de glitch
   addEventListener('horloge-depart', (e) => { pause = performance.now() + e.detail.duree + 100; });
@@ -25252,6 +25255,9 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
       }
     });
     if (!plein) return false;
+    // Le négatif : posé en « screen » sur une couleur, il y découpe les lettres en blanc.
+    negatif.x.globalCompositeOperation = 'source-over'; negatif.x.drawImage(source.t, 0, 0);
+    negatif.x.globalCompositeOperation = 'difference'; negatif.x.fillStyle = '#FFFFFF'; negatif.x.fillRect(0, 0, COTE * dpr, COTE * dpr);
     // Trois copies, une par encre : superposées en « multiply » sans décalage, elles redonnent l'image exacte.
     couches.forEach((k, i) => {
       k.x.globalCompositeOperation = 'source-over'; k.x.drawImage(source.t, 0, 0);
@@ -25259,6 +25265,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     });
     return true;
   }
+  const pres = (x, y) => liste.some(({ r }) => r.right > x - AUTOUR && r.left < x + BW + AUTOUR && r.bottom > y - AUTOUR && r.top < y + BH + AUTOUR);
   const alea = (n) => (Math.random() * 2 - 1) * n;
   let souris = null, force = 0, raf = 0, derniere = 0;
   function eteindre() { cv.style.display = 'none'; }
@@ -25283,6 +25290,15 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
       c.globalCompositeOperation = 'source-over'; c.fillStyle = '#FFFFFF'; c.fillRect(bx, by, BW, BH);
       c.globalCompositeOperation = 'multiply';
       couches.forEach((k) => c.drawImage(k.t, ox + alea(DX * .3) * a, oy + alea(DY * .3) * a, COTE, COTE));   // et chaque encre un peu plus
+      // Une couleur pleine sur tout le bloc ou sur un morceau : les lettres y restent foncées, ou s'y découpent en blanc.
+      if (Math.random() < PLEINS && pres(gx * BW, gy * BH)) {
+        const part = Math.random() < .6 ? 1 : .3 + Math.random() * .4, l = BW * part, decoupe = Math.random() < .45;
+        const px = Math.random() < .5 ? bx : bx + BW - l;
+        c.beginPath(); c.rect(px, by, l, BH); c.clip();
+        c.globalCompositeOperation = decoupe ? 'source-over' : 'multiply';
+        c.fillStyle = APLATS[Math.floor(Math.random() * APLATS.length)]; c.fillRect(px, by, l, BH);
+        if (decoupe) { c.globalCompositeOperation = 'screen'; c.drawImage(negatif.t, ox, oy, COTE, COTE); }
+      }
       c.restore();
     }
   }
