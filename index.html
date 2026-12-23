@@ -24980,6 +24980,8 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
    Quand la souris s'arrête, une onde part du curseur : un anneau de carrés s'allume de plus en plus loin pendant
    que le centre se vide, et l'amas se disperse. Des gris foncés. Seulement sur l'accueil, ni au doigt, ni quand les animations sont réduites. */
 (function traineeCarres() {
+  const VISIBLE = false;   // cachée : le glitch suit la souris à sa place. Mettre true pour la retrouver.
+  if (!VISIBLE) return;
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const stage = document.getElementById('stage');
   const cv = document.createElement('canvas');
