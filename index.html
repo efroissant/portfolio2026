@@ -23133,7 +23133,8 @@ window.creerChamps = function creerChamps(W, H, Z) {
 </script>
 <script>
 /* Vignette GVQ : la recherche d'Avenue se remplit seule (lieu tapé, dates choisies, voyageurs
-   comptés), puis trois hôtels montent avec leurs tags et un cœur s'allume. En boucle, sans curseur.
+   comptés) au-dessus d'une photo de conférence, puis la photo s'efface, trois hôtels montent avec leurs tags
+   et un cœur s'allume. En boucle, sans curseur. Photo : Headway, Unsplash (gvq-conference-1400.jpg).
    Les cartes d'hôtel viennent du fichier Figma « GVQ-UI-complet » (gvq-hotel-1 à 3). */
 window.creerAvenue = function creerAvenue(W, H, Z) {
   Z = Z || 1;
@@ -23142,6 +23143,7 @@ window.creerAvenue = function creerAvenue(W, H, Z) {
   const POL = 'Geist, "Helvetica Neue", Arial, sans-serif';
   // Les cartes d'hôtel, telles que dessinées dans Figma (GVQ-UI-complet, 270 × 408).
   const CARTES = ['gvq-hotel-1.png', 'gvq-hotel-2.png', 'gvq-hotel-3.png'].map((src) => { const im = new Image(); im.src = src; return im; });
+  const SALLE = new Image(); SALLE.src = 'gvq-conference-1400.jpg';
   const CW = 780, PAD = 44;
   const LIEU = 'Montreal, QC';
   const CYCLE = 9800, FINAL = 7600;
@@ -23213,6 +23215,15 @@ window.creerAvenue = function creerAvenue(W, H, Z) {
     c.fillStyle = go > 0 ? 'rgb(' + Math.round(214 - 190 * go) + ',' + Math.round(211 - 100 * go) + ',' + Math.round(209 + 13 * go) + ')' : '#D6D3D1'; c.fill();
     c.strokeStyle = '#FFFFFF'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round';
     c.beginPath(); c.moveTo(bx - 11, by); c.lineTo(bx + 11, by); c.moveTo(bx + 3, by - 8); c.lineTo(bx + 11, by); c.lineTo(bx + 3, by + 8); c.stroke();
+    // la photo de conférence sous les champs : elle s'efface au clic sur la flèche, et revient en fin de boucle
+    const ps = Math.max(1 - sort((t - 4850) / 400), sort((t - 9100) / 600));
+    if (ps > 0.001 && SALLE.complete && SALLE.naturalWidth) {
+      const py = sy + 80 + 36, zoom = 1 + (t < 6000 ? 0.05 * cl(t / 5200) : 0);   // un zoom très lent, pour qu'elle vive
+      const lw = SALLE.naturalWidth / zoom, lh = lw * HH / IW;
+      c.save(); c.globalAlpha = ps; rr(X0 + PAD, py, IW, HH, 16); c.clip();
+      c.drawImage(SALLE, (SALLE.naturalWidth - lw) / 2, SALLE.naturalHeight - lh, lw, lh, X0 + PAD, py, IW, HH);
+      c.restore();
+    }
     // le petit calendrier sous « Dates »
     const cal = t < 1950 ? 0 : sort((t - 1950) / 250) * (1 - sort((t - 2950) / 220));
     if (cal > 0.001) {
@@ -23251,7 +23262,7 @@ window.creerAvenue = function creerAvenue(W, H, Z) {
   }
   const pret = Promise.all([
     document.fonts ? document.fonts.load('400 27px Geist').catch(() => {}) : null,
-    ...CARTES.map((im) => (im.decode ? im.decode().catch(() => {}) : null)),
+    ...[SALLE, ...CARTES].map((im) => (im.decode ? im.decode().catch(() => {}) : null)),
   ]);
   return { cv, image, CYCLE, FINAL, pret, taille: (w, h) => { W = w; H = h; cv.width = w; cv.height = h; } };
 };
