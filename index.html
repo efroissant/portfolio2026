@@ -12574,8 +12574,8 @@
     #doc-beaconsfield .bf-ecran { height: 60svh; }
     #doc-beaconsfield .bf-url { transform: none; padding: 3px 12px; }
   }
-  /* GVQ, les trois tags : la carte d'hôtel (maquette Figma) pivote un peu et son tag tourne sur lui-même ; texte et
-     couleur changent quand il est de profil. Dessous, l'explication de chaque tag (un clic le choisit). */
+  /* GVQ, les trois tags : la carte d'hôtel (maquette Figma) pivote un peu ; le texte et la
+     couleur de son tag changent. Dessous, l'explication de chaque tag (un clic le choisit). */
   html body #doc-gvq .zn .tg.tg { --tg: #4CAF50; display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 48px 8%; overflow: hidden; }
   html body #doc-gvq .zn .tg[data-tg="1"] { --tg: #03A9F4; }
   html body #doc-gvq .zn .tg[data-tg="2"] { --tg: #F1A218; }
@@ -12585,7 +12585,7 @@
   .tg[data-tg="2"] .tg__carte { transform: rotateY(-6deg) rotateX(-6deg) rotateZ(1.5deg); }
   .tg__photo { position: relative; flex: none; height: calc(183px * var(--k)); perspective: 500px; }
   html body #doc-gvq .zn .tg .tg__photo img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; border: 0; border-radius: calc(4px * var(--k)); box-shadow: none; }
-  .tg__tag { position: absolute; top: calc(12px * var(--k)); left: calc(12px * var(--k)); padding: calc(2px * var(--k)) calc(8px * var(--k)); border-radius: 100px; background: #4CAF50; color: #FFFFFF; font-weight: 600; font-size: calc(14px * var(--k)); line-height: calc(18px * var(--k)); letter-spacing: .16px; white-space: nowrap; }
+  .tg__tag { position: absolute; top: calc(12px * var(--k)); left: calc(12px * var(--k)); padding: calc(2px * var(--k)) calc(8px * var(--k)); border-radius: 100px; background: #4CAF50; color: #FFFFFF; font-weight: 600; font-size: calc(14px * var(--k)); line-height: calc(18px * var(--k)); letter-spacing: .16px; white-space: nowrap; box-sizing: border-box; overflow: hidden; transition: background-color .4s; }
   .tg__lieu { display: flex; justify-content: space-between; align-items: flex-start; }
   .tg__lieu > div { display: flex; flex-direction: column; gap: calc(8px * var(--k)); }
   .tg__lieu svg { flex: none; width: calc(24px * var(--k)); height: calc(24px * var(--k)); }
@@ -25106,7 +25106,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 })();
 </script>
 <script>
-/* GVQ, les trois tags : toutes les 3,5 s, le tag fait un tour sur lui-même et passe au suivant,
+/* GVQ, les trois tags : toutes les 3,5 s, le texte et la couleur du tag passent au suivant (le tag lui-même ne bouge pas),
    sans rien toucher, tant que la carte est à l'écran. Un clic sur un tag y va tout de suite, puis la boucle continue. */
 (function demoTags() {
   const boite = document.querySelector('#doc-gvq .tg'); if (!boite) return;
@@ -25121,11 +25121,16 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     boite.dataset.tg = n;
     boutons.forEach((b, k) => b.setAttribute('aria-pressed', k === n));
     if (calme) { poser(n); return; }
-    tag.getAnimations().forEach((a) => a.cancel());
-    await tag.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(90deg)' }], { duration: 320, easing: 'cubic-bezier(.5, 0, .9, .5)' }).finished.catch(() => {});
-    if (moi !== tour) return;
-    poser(n);   // de profil : on ne voit pas le changement
-    tag.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: 620, easing: 'cubic-bezier(.2, 1.5, .4, 1)' });
+    // Le tag ne bouge pas : l'ancien texte s'efface, le nouveau apparaît, et la couleur et la largeur glissent de l'un à l'autre.
+    const encre = (de, a, d) => tag.animate([{ color: de }, { color: a }], { duration: d, easing: 'ease-out', fill: 'forwards' });
+    const avant = tag.offsetWidth, sortie = encre('#FFFFFF', 'rgba(255, 255, 255, 0)', 140);
+    await sortie.finished.catch(() => {});
+    if (moi !== tour) { sortie.cancel(); return; }
+    poser(n);
+    const apres = tag.offsetWidth;
+    tag.animate([{ width: avant + 'px' }, { width: apres + 'px' }], { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    const entree = encre('rgba(255, 255, 255, 0)', '#FFFFFF', 260);
+    entree.onfinish = () => { sortie.cancel(); entree.cancel(); };
   }
   function boucler() { clearInterval(minuteur); if (vu && !calme) minuteur = setInterval(() => aller((i + 1) % boutons.length), 3500); }
   boutons.forEach((b, n) => b.addEventListener('click', () => { aller(n); boucler(); }));
