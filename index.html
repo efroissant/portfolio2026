@@ -25153,5 +25153,143 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   });
 })();
 </script>
+<script>
+/* Glitch de l'accueil : autour de la souris, l'image se casse en blocs décalés et ses couleurs se séparent
+   (cyan, magenta, jaune), comme une vidéo mal compressée. Fort quand la souris bouge, il se calme quand elle s'arrête
+   pour laisser lire. On redessine sur un petit canvas ce qui est sous le curseur (textes, photo, horloge, boutons),
+   puis on recopie des blocs décalés par-dessus. Le vrai contenu ne change pas et reste cliquable.
+   Seulement sur l'accueil, à la souris, et jamais quand les animations sont réduites. */
+(function glitchAccueil() {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = document.getElementById('stage'), racine = document.querySelector('.accueil-v2'), html = document.documentElement;
+  if (!stage || !racine) return;
+  const bonjour = racine.querySelector('.accueil-v2__bonjour'), horloge = racine.querySelector('.accueil-v2__horloge');
+  const RAYON = 112, BW = 40, BH = 16;       // la zone autour du curseur, et la taille d'un bloc
+  const DX = 40, DY = 16;                    // le décalage le plus grand
+  const CADENCE = 70;                        // ms entre deux images du glitch : saccadé exprès
+  const REPOS = 0.16;                        // ce qu'il en reste quand la souris est arrêtée
+  const COTE = 2 * (RAYON + DX + BW);        // la zone redessinée, un peu plus large que l'effet
+  const ENCRES = ['#00FFFF', '#FF00FF', '#FFFF00'];
+  const cv = document.createElement('canvas');
+  cv.className = 'glitch-accueil'; cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;z-index:58;display:none;width:' + COTE + 'px;height:' + COTE + 'px';
+  document.body.append(cv);
+  const c = cv.getContext('2d'), toile = () => { const t = document.createElement('canvas'); return { t, x: t.getContext('2d') }; };
+  const source = toile(), couches = ENCRES.map(toile);
+  let dpr = 0;
+  function taille() {
+    const d = Math.min(2, devicePixelRatio || 1); if (d === dpr) return; dpr = d;
+    [cv, source.t, ...couches.map((k) => k.t)].forEach((t) => { t.width = t.height = COTE * dpr; });
+  }
+  let pause = 0;   // pendant que les textes tournent au chargement, pas de glitch
+  addEventListener('horloge-depart', (e) => { pause = performance.now() + e.detail.duree + 100; });
+  const muet = () => !!location.hash || performance.now() < pause || ['bio-ouverte', 'a-un-doc', 'menu-v2-ouvert'].some((k) => stage.classList.contains(k))
+    || html.classList.contains('intro-tape') || !!(bonjour && bonjour.style.transform) || !!document.querySelector('#page-projets:not([hidden])')
+    || !!(horloge && horloge.matches(':hover'));   // l'horloge a déjà son propre effet au survol
+
+  // Ce qu'il y a à redessiner, mesuré au plus quatre fois par seconde.
+  let liste = [], mesure = 0; const icones = new Map();
+  function icone(svg, coul) {
+    const cle = coul + svg.innerHTML; let im = icones.get(cle);
+    if (!im) {
+      const k = svg.cloneNode(true); k.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); k.style.color = coul;
+      im = new Image(); im.src = 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(k)); icones.set(cle, im);
+    }
+    return im;
+  }
+  function mesurer(now) {
+    if (now - mesure < 250) return; mesure = now; liste = [];
+    const opacite = (el) => { let o = 1; for (let x = el; x && x !== stage; x = x.parentElement) { const st = getComputedStyle(x); if (st.visibility === 'hidden' || st.display === 'none') return 0; o *= +st.opacity; } return o; };
+    racine.querySelectorAll('.accueil-v2__rond').forEach((b) => {
+      const o = opacite(b), r = b.getBoundingClientRect(); if (o < .05 || !r.width) return;
+      liste.push({ g: 'rond', r, o, coul: getComputedStyle(b).backgroundColor });
+    });
+    racine.querySelectorAll('.accueil-v2__photo').forEach((im) => { const o = opacite(im), r = im.getBoundingClientRect(); if (o > .05 && r.width && im.complete) liste.push({ g: 'photo', r, o, im }); });
+    racine.querySelectorAll('.horloge__cadran').forEach((el) => { const o = opacite(el), r = el.getBoundingClientRect(); if (o > .05 && r.width) liste.push({ g: 'cadran', r, o, el }); });
+    racine.querySelectorAll('.accueil-v2__rond svg, .accueil-v2__suite svg').forEach((svg) => { const o = opacite(svg), r = svg.getBoundingClientRect(); if (o > .05 && r.width) liste.push({ g: 'icone', r, o, im: icone(svg, getComputedStyle(svg).color) }); });
+    const marche = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT), plage = document.createRange(), vus = new Map();
+    for (let n = marche.nextNode(); n; n = marche.nextNode()) {
+      if (!n.data.trim() || n.parentElement.closest('svg, .accueil-v2__projets')) continue;
+      const el = n.parentElement;
+      if (!vus.has(el)) { const st = getComputedStyle(el); vus.set(el, { o: opacite(el), coul: st.color, police: st.fontStyle + ' ' + st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily, ls: st.letterSpacing }); }
+      const st = vus.get(el); if (st.o < .05) continue;
+      for (const m of n.data.matchAll(/\S+/g)) {
+        plage.setStart(n, m.index); plage.setEnd(n, m.index + m[0].length);
+        const r = plage.getBoundingClientRect(); if (r.width) liste.push({ g: 'mot', r, t: m[0], ...st });
+      }
+    }
+  }
+  // Redessine la zone (coin haut gauche en X, Y) ; répond faux s'il n'y a rien à casser ici.
+  function photographier(X, Y) {
+    const x = source.x; let plein = false;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.globalAlpha = 1; x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, COTE, COTE);
+    x.translate(-X, -Y);
+    liste.forEach((q) => {
+      const r = q.r; if (r.right < X || r.left > X + COTE || r.bottom < Y || r.top > Y + COTE) return;
+      plein = true; x.globalAlpha = q.o;
+      if (q.g === 'mot') { x.font = q.police; if ('letterSpacing' in x) x.letterSpacing = q.ls === 'normal' ? '0px' : q.ls; x.fillStyle = q.coul; x.fillText(q.t, r.left, r.top + x.measureText(q.t).fontBoundingBoxAscent); }
+      else if (q.g === 'rond') { x.fillStyle = q.coul; x.beginPath(); x.roundRect(r.left, r.top, r.width, r.height, r.height / 2); x.fill(); }
+      else if (q.g === 'photo') { x.save(); x.beginPath(); x.arc(r.left + r.width / 2, r.top + r.height / 2, r.width / 2, 0, 7); x.clip(); x.drawImage(q.im, r.left, r.top, r.width, r.height); x.restore(); }
+      else if (q.g === 'icone') { if (q.im.complete && q.im.naturalWidth) x.drawImage(q.im, r.left, r.top, r.width, r.height); }
+      else {
+        x.save(); x.translate(r.left, r.top); x.scale(r.width / 100, r.height / 100); x.lineCap = 'round';
+        q.el.querySelectorAll('circle, line').forEach((f) => {
+          const st = getComputedStyle(f), v = (a) => +f.getAttribute(a);
+          x.save(); x.beginPath();
+          if (f.tagName === 'circle') { x.arc(v('cx'), v('cy'), v('r'), 0, 7); if (st.fill !== 'none') { x.fillStyle = st.fill; x.fill(); } }
+          else { const a = /rotate\(([-\d.]+)deg\)/.exec(f.style.transform || ''); x.translate(50, 50); x.rotate((a ? +a[1] : 0) * Math.PI / 180); x.translate(-50, -50); x.moveTo(v('x1'), v('y1')); x.lineTo(v('x2'), v('y2')); }
+          if (st.stroke !== 'none') { x.strokeStyle = st.stroke; x.lineWidth = parseFloat(st.strokeWidth); x.stroke(); }
+          x.restore();
+        });
+        x.restore();
+      }
+    });
+    if (!plein) return false;
+    // Trois copies, une par encre : superposées en « multiply » sans décalage, elles redonnent l'image exacte.
+    couches.forEach((k, i) => {
+      k.x.globalCompositeOperation = 'source-over'; k.x.drawImage(source.t, 0, 0);
+      k.x.globalCompositeOperation = 'lighten'; k.x.fillStyle = ENCRES[i]; k.x.fillRect(0, 0, COTE * dpr, COTE * dpr);
+    });
+    return true;
+  }
+  const alea = (n) => (Math.random() * 2 - 1) * n;
+  let souris = null, force = 0, raf = 0, derniere = 0;
+  function eteindre() { cv.style.display = 'none'; }
+  function image(now) {
+    raf = 0;
+    if (!souris || muet()) { eteindre(); force = 0; return; }
+    raf = requestAnimationFrame(image);
+    if (now - derniere < CADENCE) return;
+    derniere = now; force = Math.max(REPOS, force * 0.86);
+    taille(); mesurer(now);
+    const X = Math.round(souris.x - COTE / 2), Y = Math.round(souris.y - COTE / 2);
+    if (!photographier(X, Y)) { eteindre(); return; }
+    cv.style.display = 'block'; cv.style.transform = 'translate(' + X + 'px,' + Y + 'px)';
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, cv.width, cv.height); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Les blocs sont calés sur la page (pas sur la souris) : ils restent en place quand elle passe.
+    for (let gy = Math.floor((souris.y - RAYON) / BH); gy * BH < souris.y + RAYON; gy++) for (let gx = Math.floor((souris.x - RAYON) / BW); gx * BW < souris.x + RAYON; gx++) {
+      const d = Math.hypot((gx + .5) * BW - souris.x, (gy + .5) * BH - souris.y) / RAYON;
+      if (d > 1 || Math.random() > force * 0.85 * (1 - d * d)) continue;
+      const bx = gx * BW - X, by = gy * BH - Y, a = 0.35 + 0.65 * force;
+      const ox = alea(DX * .7) * a, oy = alea(DY * .7) * a;   // tout le bloc glisse
+      c.save(); c.beginPath(); c.rect(bx, by, BW, BH); c.clip();
+      c.globalCompositeOperation = 'source-over'; c.fillStyle = '#FFFFFF'; c.fillRect(bx, by, BW, BH);
+      c.globalCompositeOperation = 'multiply';
+      couches.forEach((k) => c.drawImage(k.t, ox + alea(DX * .3) * a, oy + alea(DY * .3) * a, COTE, COTE));   // et chaque encre un peu plus
+      c.restore();
+    }
+  }
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const v = souris ? Math.hypot(e.clientX - souris.x, e.clientY - souris.y) : 0;
+    souris = { x: e.clientX, y: e.clientY };
+    force = Math.min(1, force + v / 90);
+    if (!raf) raf = requestAnimationFrame(image);
+  }, { passive: true });
+  html.addEventListener('pointerleave', () => { souris = null; });
+  // Ce qui se passe sous la souris change (menu, défilement, étude) : on remesure tout de suite.
+  ['click', 'wheel', 'resize'].forEach((t) => addEventListener(t, () => { mesure = 0; }, { passive: true }));
+})();
+</script>
 </body>
 </html>
