@@ -24983,7 +24983,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const stage = document.getElementById('stage');
   const cv = document.createElement('canvas');
   cv.className = 'trainee-carres'; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59';
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:59;filter:blur(.7px)';
   document.body.append(cv);
   const c = cv.getContext('2d');
   const PAS = 16;              // la grille (multiple de 8)
@@ -24991,7 +24991,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   const COTE = 9, COTE_MIN = 5, TRAIT = 2;   // des « + » : leur taille, et l'épaisseur du trait
   const ARRET = 80;            // ms sans mouvement : la souris est arrêtée
   const ONDE = 700, PORTEE = 128;   // l'onde de dispersion : sa durée, et jusqu'où elle va
-  const COULEURS = ['#1C1917', '#3A3633', '#57534E', '#78716C', '#A8A29E', '#C9C5C1'];   // des nuances de gris, du presque noir au gris clair
+  const COULEURS = ['#7D7772', '#918B86', '#A8A29E', '#B9B4AF', '#C9C5C1', '#D6D3D1'];   // des nuances de gris pâles
   const vivants = new Map();   // une case de la grille → son carré
   let dpr = 1, raf = 0, dernier = null, tBouge = 0, onde = null, minuteur = 0;
   function taille() { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; }
