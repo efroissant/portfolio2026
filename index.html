@@ -20661,7 +20661,7 @@ document.querySelectorAll('.dossier--cartes').forEach((d) => {
     const departs = aiguilles.map((g) => angleDe(g.a));
     const cibles = departs.map((a, i) => a + (((vrais[i] - a) % 360) + 360) % 360 + tours[i] * 360);
     aiguilles.forEach((g) => { g.a.style.transition = 'none'; });
-    dispatchEvent(new CustomEvent('horloge-depart', { detail: { duree: D } }));   // les textes tournent en même temps
+    dispatchEvent(new CustomEvent('horloge-depart', { detail: { duree: D } }));   // le glitch attend que l'accueil soit posé
     const doux = (x) => 1 - Math.pow(1 - x, 3);
     function pas(t) {
       const x = Math.min(1, (t - t0) / D), e = doux(x);
@@ -25138,29 +25138,6 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 })();
 </script>
 <script>
-/* Au chargement, tous les textes de l'accueil font un tour sur eux-mêmes pendant que les aiguilles tournent.
-   Tous partent et se posent exactement en même temps qu'elles : la cascade d'arrivée s'arrête là, et ce qui n'était pas
-   encore visible apparaît en tournant. */
-(function textesTournent() {
-  addEventListener('horloge-depart', (e) => {
-    const D = e.detail.duree;
-    const textes = [...document.querySelectorAll('.accueil-v2__bonjour p > span, .horloge__texte > span, .accueil-v2__intro p:not(.est-decoupe), .accueil-v2__ligne, .accueil-v2__suite, .accueil-v2__chiffres dt, .accueil-v2__chiffres dd, .nav-index__nom')];
-    const arrivees = (el) => [el, el.parentElement, el.closest('.accueil-v2__horloge')].filter(Boolean).flatMap((x) => x.getAnimations()).filter((a) => a.animationName === 'bonjour-arrivee' || a.effect.getKeyframes().some((k) => /translateY/.test(k.transform || '')));   // y compris la 2e ligne, lancée par l'intro
-    const opacite = (el) => { let o = 1; for (let x = el; x && x !== document.body; x = x.parentElement) o *= +getComputedStyle(x).opacity; return o; };
-    const visibles = textes.filter((el) => el.offsetWidth);
-    const avant = visibles.map(opacite), cible = (el) => +getComputedStyle(el).opacity;
-    visibles.forEach((el) => arrivees(el).forEach((a) => a.finish()));
-    visibles.forEach((el, n) => {
-      if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';   // un texte « inline » ne peut pas pivoter
-      const vue = 'perspective(' + (el.offsetHeight > 40 ? 2000 : 500) + 'px) ';   // un paragraphe entier (mobile) : perspective douce, il reste dans l'écran
-      el.animate([{ transform: vue + 'rotateX(-360deg)', backfaceVisibility: 'visible' }, { transform: vue + 'rotateX(0deg)', backfaceVisibility: 'visible' }],
-        { duration: D, easing: 'cubic-bezier(.215, .61, .355, 1)' });   // le même ralenti que les aiguilles
-      if (avant[n] < .95) el.animate([{ opacity: avant[n] }, { opacity: cible(el) }], { duration: 350, easing: 'ease-out' });
-    });
-  });
-})();
-</script>
-<script>
 /* Glitch de l'accueil : autour de la souris, l'image se casse en blocs décalés et ses couleurs se séparent
    (cyan, magenta, jaune), comme une vidéo mal compressée. Fort quand la souris bouge, il se calme quand elle s'arrête
    pour laisser lire. On redessine sur un petit canvas ce qui est sous le curseur (textes, photo, horloge, boutons),
@@ -25191,7 +25168,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     const d = Math.min(2, devicePixelRatio || 1); if (d === dpr) return; dpr = d;
     [cv, source.t, negatif.t, ...couches.map((k) => k.t)].forEach((t) => { t.width = t.height = COTE * dpr; });
   }
-  let pause = 0;   // pendant que les textes tournent au chargement, pas de glitch
+  let pause = 0;   // pendant que l'accueil arrive au chargement, pas de glitch
   addEventListener('horloge-depart', (e) => { pause = performance.now() + e.detail.duree + 100; });
   const muet = () => !!location.hash || performance.now() < pause || ['bio-ouverte', 'a-un-doc', 'menu-v2-ouvert'].some((k) => stage.classList.contains(k))
     || html.classList.contains('intro-tape') || !!(bonjour && bonjour.style.transform) || !!document.querySelector('#page-projets:not([hidden])')
