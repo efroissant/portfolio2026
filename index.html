@@ -20661,6 +20661,7 @@ document.querySelectorAll('.dossier--cartes').forEach((d) => {
     const departs = aiguilles.map((g) => angleDe(g.a));
     const cibles = departs.map((a, i) => a + (((vrais[i] - a) % 360) + 360) % 360 + tours[i] * 360);
     aiguilles.forEach((g) => { g.a.style.transition = 'none'; });
+    dispatchEvent(new CustomEvent('horloge-depart', { detail: { duree: D } }));   // les textes tournent en même temps
     const doux = (x) => 1 - Math.pow(1 - x, 3);
     function pas(t) {
       const x = Math.min(1, (t - t0) / D), e = doux(x);
@@ -25127,6 +25128,24 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   function boucler() { clearInterval(minuteur); if (vu && !calme) minuteur = setInterval(() => aller((i + 1) % boutons.length), 3500); }
   boutons.forEach((b, n) => b.addEventListener('click', () => { aller(n); boucler(); }));
   new IntersectionObserver((es) => { vu = es[es.length - 1].isIntersecting; boucler(); }, { threshold: .25 }).observe(boite.querySelector('.tg__scene'));
+})();
+</script>
+<script>
+/* Au chargement, tous les textes de l'accueil font un tour sur eux-mêmes pendant que les aiguilles tournent.
+   Chaque ligne part dès qu'elle apparaît (les arrivées sont en cascade) ; toutes se posent en même temps que les aiguilles. */
+(function textesTournent() {
+  addEventListener('horloge-depart', (e) => {
+    const D = e.detail.duree;
+    const textes = [...document.querySelectorAll('.accueil-v2__bonjour p > span, .horloge__texte > span, .accueil-v2__intro p:not(.est-decoupe), .accueil-v2__ligne, .accueil-v2__suite, .accueil-v2__chiffres dt, .accueil-v2__chiffres dd, .nav-index__nom')];
+    // Ce qui reste à attendre avant que l'élément (ou son parent) commence à apparaître.
+    const attente = (el) => Math.max(0, ...[el, el.parentElement].flatMap((x) => x.getAnimations()).map((a) => (a.effect.getTiming().delay || 0) - (a.currentTime || 0)));
+    textes.filter((el) => el.offsetWidth).map((el) => [el, Math.min(attente(el), D - 700)]).forEach(([el, retard]) => {
+      if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';   // un texte « inline » ne peut pas pivoter
+      const vue = 'perspective(' + (el.offsetHeight > 40 ? 2000 : 500) + 'px) ';   // un paragraphe entier (mobile) : perspective douce, il reste dans l'écran
+      el.animate([{ transform: vue + 'rotateX(-360deg)', backfaceVisibility: 'visible' }, { transform: vue + 'rotateX(0deg)', backfaceVisibility: 'visible' }],
+        { duration: D - retard, delay: retard, easing: 'cubic-bezier(.215, .61, .355, 1)' });   // le même ralenti que les aiguilles
+    });
+  });
 })();
 </script>
 </body>
