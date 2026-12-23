@@ -23374,7 +23374,8 @@ window.creerUpside = function creerUpside(W, H, Z) {
 };
 </script>
 <script>
-/* Vignette Croquis : le dessin au fusain se refait sous les yeux.
+/* Vignette Croquis : deux dessins se refont sous les yeux, l'un après l'autre : le pied (étude d'observation,
+   cours à Syn Studio), puis la statue.
    Esquisse le long des contours, puis hachures en couches (d'abord dans un sens, puis croisées),
    et le vrai dessin se pose à la fin. Chaque trait révèle les pixels du dessin lui-même.
    Le dessin s'accumule : image(t) garde son état et repart de zéro quand t revient en arrière. */
@@ -23382,15 +23383,17 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
   Z = Z || 1.2;   // le dessin remplit la largeur du carré ; ses marges blanches estompées sont rognées
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d');
-  const img = new Image(); img.src = 'dessin-crayon.jpg';
-  const DESSIN = 3800, CYCLE = 7400, FINAL = 5000;
-  let iw, ih, ech, ox, oy, motif, cdfBord, cdfOmbre, angles, graine, curseur, dernierT = -1, reste = 0;
+  // z : le cadrage propre à chaque dessin (le pied occupe toute sa feuille, on le recule un peu).
+  const DESSINS = [{ src: 'dessin-pied-880.jpg', z: .8 }, { src: 'dessin-crayon.jpg', z: 1 }];
+  const DESSIN = 3800, TOUR = 7400, CYCLE = TOUR * DESSINS.length, FINAL = 5000;
+  let feuille = -1, img, iw, ih, ech, ox, oy, k0 = 1, motif, cdfBord, cdfOmbre, angles, graine, curseur, dernierT = -1, reste = 0;
   const alea = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
   const lisse = (u) => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
 
-  const pret = new Promise((ok) => { img.onload = ok; img.onerror = ok; }).then(() => {
+  function preparer(d) {
+    img = d.img; if (!img.naturalWidth) return;
     iw = img.naturalWidth; ih = img.naturalHeight;
-    ech = Math.min(W / iw, H / ih) * Z; ox = (W - iw * ech) / 2; oy = (H - ih * ech) / 2;
+    ech = Math.min(W / iw, H / ih) * Z * d.z; k0 = iw / 640; ox = (W - iw * ech) / 2; oy = (H - ih * ech) / 2;
     const off = document.createElement('canvas'); off.width = iw; off.height = ih;
     const co = off.getContext('2d'); co.drawImage(img, 0, 0);
     const px = co.getImageData(0, 0, iw, ih).data;
@@ -23411,7 +23414,14 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     }
     const cumul = (a) => { const r = new Float32Array(a.length); let s = 0; for (let i = 0; i < a.length; i++) { s += a[i]; r[i] = s; } return r; };
     cdfBord = { c: cumul(bord), gw, P }; cdfOmbre = { c: cumul(ombre), gw, P };
-  });
+    d.etat = { img, iw, ih, ech, ox, oy, k0, motif, cdfBord, cdfOmbre, angles };
+  }
+  const pret = Promise.all(DESSINS.map((d) => new Promise((ok) => { d.img = new Image(); d.img.onload = ok; d.img.onerror = ok; d.img.src = d.src; }))).then(() => DESSINS.forEach(preparer));
+  function prendre(n) {   // changer de feuille : on repart d'une page blanche
+    if (n === feuille || !DESSINS[n].etat) return;
+    feuille = n; dernierT = -1;
+    ({ img, iw, ih, ech, ox, oy, k0, motif, cdfBord, cdfOmbre, angles } = DESSINS[n].etat);
+  }
 
   function tirer(cdf) {
     const r = alea() * cdf.c[cdf.c.length - 1];
@@ -23426,6 +23436,7 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
     return best;
   }
   function trait(x, y, a, long, larg, alpha) {
+    long *= k0; larg *= k0;   // même trait à l'écran, quelle que soit la taille du fichier
     const dx = Math.cos(a) * long / 2, dy = Math.sin(a) * long / 2, nx = -Math.sin(a), ny = Math.cos(a);
     for (let s = 0; s < 3; s++) {
       const o = (s - 1) * larg * .45 + (alea() - .5) * larg * .3, courbe = (alea() - .5) * long * .12;
@@ -23445,7 +23456,8 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
 
   function image(t) {
     if (!cdfOmbre) { papier(); return; }
-    if (t >= DESSIN) { fini(lisse((t - (CYCLE - 700)) / 700)); dernierT = t; return; }   // tenu, puis s'efface en blanc
+    t = Math.max(0, t); prendre(Math.floor(t / TOUR) % DESSINS.length); t %= TOUR;
+    if (t >= DESSIN) { fini(lisse((t - (TOUR - 700)) / 700)); dernierT = t; return; }   // tenu, puis s'efface en blanc
     if (dernierT < 0 || t < dernierT || dernierT >= DESSIN) recommencer();
     c.setTransform(ech, 0, 0, ech, ox, oy); c.strokeStyle = motif; c.lineCap = 'round';
     // Nombre de traits proportionnel au temps écoulé (même densité à 30 ou 60 images/s).
@@ -24105,10 +24117,10 @@ window.creerCroquis = function creerCroquis(W, H, Z) {
       <span class="pp__lien">Lire l’étude →</span>
     </a></li>
     <li style="--k: 4"><div class="pp__carte" aria-disabled="true">
-      <span class="pp__panneau"><span class="pp__ecran" data-anime="croquis"><img src="dessin-crayon.jpg" alt="" loading="lazy" decoding="async" draggable="false"></span></span>
+      <span class="pp__panneau"><span class="pp__ecran" data-anime="croquis"><img src="dessin-pied-880.jpg" alt="" loading="lazy" decoding="async" draggable="false"></span></span>
       <span class="pp__ligne">Croquis <span>· Illustration</span></span>
-      <span class="pp__texte">Études de pieds, au crayon.</span>
-      <span class="pp__tags"><span>Dessin</span><span>Crayon</span></span>
+      <span class="pp__texte">Études au crayon, dont un pied dessiné d’observation dans un cours à Syn Studio, une école d’art.</span>
+      <span class="pp__tags"><span>Dessin</span><span>Crayon</span><span>Observation</span></span>
       <span class="pp__lien pp__lien--avenir">Bientôt</span>
     </div></li>
     </ul>
